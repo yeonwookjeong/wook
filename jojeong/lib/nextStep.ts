@@ -2,7 +2,7 @@
 // page first where there is one, the paid report after (무료 → 무료 → 유료). The pages and their steps live here,
 // so a new free page is one more line. Each click is counted as `to:<from>` as well as `to_saju`, for the
 // owner's dashboard (which page actually sends people on).
-export const STEP_FROM = ["king", "court", "minister", "sinbun", "reading", "gukjeong", "ranking", "samjae", "today", "ilju", "column", "sinsal", "byeoseul"] as const;
+export const STEP_FROM = ["king", "court", "minister", "sinbun", "reading", "gukjeong", "ranking", "samjae", "today", "ilju", "column", "sinsal", "byeoseul", "december"] as const;
 export type StepFrom = (typeof STEP_FROM)[number];
 // The free pages that carry a result card to save or send (components/SaveCard.tsx), counted per page.
 export const SHARE_FROM: StepFrom[] = ["sinbun", "reading", "ilju", "sinsal"];
@@ -22,6 +22,7 @@ export const STEP_LABEL: Record<StepFrom, string> = {
   column: "사주 이야기 (칼럼)",
   sinsal: "신살 유형 테스트",
   byeoseul: "벼슬길",
+  december: "내 12월 피할 날, 잡을 날",
 };
 
 export type Step = { href: string; title: string; line?: string; seal?: string; kicker?: string; free?: boolean };
@@ -69,6 +70,12 @@ export const STEPS = {
     ask: "살은 여덟 글자 위에 얹힌 표시예요",
     main: { href: "/reports/sinbun", seal: "身分", kicker: "무료", title: "조선에 태어났다면 나는? 내 호패 받기", line: "백 가지가 넘는 삶 가운데 하나, 상아부터 나무까지 다섯 가지 호패로", free: true },
     more: [{ href: "/reports/gukjeong", title: "내 사주 무료 풀이" }, { href: "/reports/pyeongsaeng", title: "평생 사주" }],
+  }),
+  // A month's days lead on to the year ahead, read from the same eight characters.
+  december: (): Steps => ({
+    ask: "12월 다음은, 2027년 한 해",
+    main: { href: "/reports/gukjeong", seal: "國運", kicker: "무료", title: "내 사주, 2027년 열두 달까지", line: "여덟 글자와 만세력, 그리고 내년 달마다의 흐름", free: true },
+    more: [{ href: "/reports/yeonun", title: "연운, 해마다의 운" }, { href: "/reports/pyeongsaeng", title: "평생 사주" }],
   }),
   // A day pillar is two of the eight characters: the step is the other six.
   ilju: (name: string): Steps => ({

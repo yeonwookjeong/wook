@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/sinsal", 0.7),
     page("/ranking", 0.7),
     page("/byeoseul", 0.7),
+    page("/december", 0.7),
     page("/star", 0.7),
     page("/column", 0.7),
     page("/news", 0.4),
