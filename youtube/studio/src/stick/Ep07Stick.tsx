@@ -19,14 +19,14 @@ const H = 520;
 const X = (x: number) => (x * 1080) / 768;
 const Y = (y: number) => (y * 1920) / 1376;
 
-const ME: Look = { kind: "man", accent: "#3e8e7e" };
-const ELDER: Look = { kind: "old", accent: "#8a6a4a" };
-const BOSS: Look = { kind: "man", accent: "#c8322a" };
-const NEW: Look = { kind: "woman", accent: "#26386b" };
-const FRIENDS: Look[] = [{ kind: "man", accent: "#f2c14e" }, { kind: "woman", accent: "#e2574c" }];
+export const ME: Look = { kind: "man", accent: "#3e8e7e" };
+export const ELDER: Look = { kind: "old", accent: "#8a6a4a" };
+export const BOSS: Look = { kind: "man", accent: "#c8322a" };
+export const NEW: Look = { kind: "woman", accent: "#26386b" };
+export const FRIENDS: Look[] = [{ kind: "man", accent: "#f2c14e" }, { kind: "woman", accent: "#e2574c" }];
 
 // ---------------------------------------------------------------- 소품 (상표 없음)
-const Glass: React.FC<{ x: number; y: number; fill?: number; rot?: number; s?: number }> = ({ x, y, fill = 0, rot = 0, s = 1 }) => (
+export const Glass: React.FC<{ x: number; y: number; fill?: number; rot?: number; s?: number }> = ({ x, y, fill = 0, rot = 0, s = 1 }) => (
   <svg width={1} height={1} style={{ position: "absolute", left: x, top: y, overflow: "visible" }}>
     <g transform={`rotate(${rot}) scale(${s})`}>
       <path d="M-17,-40 L17,-40 L13,0 L-13,0 Z" fill="#eef6f4" fillOpacity={0.75} stroke={INK} strokeWidth={4.5} strokeLinejoin="round" />
@@ -36,7 +36,7 @@ const Glass: React.FC<{ x: number; y: number; fill?: number; rot?: number; s?: n
   </svg>
 );
 // 병: (x,y)는 병목 끝. rot 0 = 똑바로, 120쯤이면 따르는 각도
-const Bottle: React.FC<{ x: number; y: number; rot?: number; s?: number }> = ({ x, y, rot = 0, s = 1 }) => (
+export const Bottle: React.FC<{ x: number; y: number; rot?: number; s?: number }> = ({ x, y, rot = 0, s = 1 }) => (
   <svg width={1} height={1} style={{ position: "absolute", left: x, top: y, overflow: "visible" }}>
     <g transform={`rotate(${rot}) scale(${s})`}>
       <path d="M-9,0 L9,0 L9,30 Q26,44 26,66 L26,170 Q26,180 16,180 L-16,180 Q-26,180 -26,170 L-26,66 Q-26,44 -9,30 Z" fill="#5fae7a" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
@@ -46,10 +46,10 @@ const Bottle: React.FC<{ x: number; y: number; rot?: number; s?: number }> = ({ 
     </g>
   </svg>
 );
-const Stream: React.FC<{ x0: number; y0: number; x1: number; y1: number; on: boolean }> = ({ x0, y0, x1, y1, on }) =>
+export const Stream: React.FC<{ x0: number; y0: number; x1: number; y1: number; on: boolean }> = ({ x0, y0, x1, y1, on }) =>
   on ? <svg width={1} height={1} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}><path d={`M${x0},${y0} Q${x0 + 6},${(y0 + y1) / 2} ${x1},${y1}`} stroke="#bfe3ea" strokeWidth={7} fill="none" strokeLinecap="round" /></svg> : null;
 // 고개 홱 돌릴 때 속도선
-const Swish: React.FC<{ x: number; y: number; f: number; at: number; dir: 1 | -1 }> = ({ x, y, f, at, dir }) => {
+export const Swish: React.FC<{ x: number; y: number; f: number; at: number; dir: 1 | -1 }> = ({ x, y, f, at, dir }) => {
   const a = f - at;
   if (a < 0 || a > 10) return null;
   return (
@@ -59,7 +59,7 @@ const Swish: React.FC<{ x: number; y: number; f: number; at: number; dir: 1 | -1
   );
 };
 // "짠" 별
-const Clink: React.FC<{ x: number; y: number; f: number; at: number }> = ({ x, y, f, at }) => {
+export const Clink: React.FC<{ x: number; y: number; f: number; at: number }> = ({ x, y, f, at }) => {
   const a = f - at;
   if (a < 0 || a > 16) return null;
   const k = a / 16;
@@ -72,7 +72,7 @@ const Clink: React.FC<{ x: number; y: number; f: number; at: number }> = ({ x, y
 
 // ---------------------------------------------------------------- 사람 + 손 위치
 type P = { look: Look; x: number; floor: number; flip?: boolean; base: Pose; hR?: [number, number]; hL?: [number, number]; id: string; h?: number };
-const Person: React.FC<P> = ({ look, x, floor, flip, base, hR, hL, id, h = H }) => {
+export const Person: React.FC<P> = ({ look, x, floor, flip, base, hR, hL, id, h = H }) => {
   const pose: Pose = { ...base };
   if (hR) pose.armR = reachArm(base, x, floor, h, flip, hR[0], hR[1]);
   if (hL) pose.armL = reachArm(base, x, floor, h, flip, hL[0], hL[1]);
@@ -86,21 +86,21 @@ const mouthOf = (x: number, floor: number, h: number, flip?: boolean, out = 0.1)
 // ---------------------------------------------------------------- 화면 고정 UI (카메라와 무관, 화면 좌표)
 const TITLE: Record<Lang, [string, string]> = { en: ["In Korea,", "Don't Let Them See You Drink"], es: ["En Corea,", "Que no te vean beber"] };
 // 영상 내내 위에 고정되는 제목 띠 (중간에 들어온 사람도 무슨 영상인지 바로 알게)
-const TitleBar: React.FC<{ lang: Lang }> = ({ lang }) => (
+export const TitleBar: React.FC<{ lang: Lang }> = ({ lang }) => (
   <div style={{ position: "absolute", left: 0, right: 0, top: 96, height: 172, background: "rgba(42,28,36,0.88)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 2 }}>
     <span style={{ fontFamily: sans, fontWeight: 900, fontSize: 52, color: "#fff", lineHeight: 1.1 }}>{TITLE[lang][0]}</span>
     <span style={{ fontFamily: sans, fontWeight: 900, fontSize: 60, color: "#ffd23a", lineHeight: 1.1 }}>{TITLE[lang][1]}</span>
   </div>
 );
 // 한국어 말풍선: 한국어 + 로마자 + 번역. (x,y) = 꼬리 끝(말하는 사람 머리 위). anchor: 상자를 꼬리 기준 왼쪽(r)/오른쪽(l)/가운데(c)에
-type Line = { ko: string; rom: string; tr: Record<Lang, string> };
-const SAY: Record<string, Line> = {
+export type Line = { ko: string; rom: string; tr: Record<Lang, string> };
+export const SAY: Record<string, Line> = {
   take: { ko: "자, 한 잔 받아", rom: "Ja, han jan bada", tr: { en: "Here, have a glass", es: "Toma, un vaso" } },
   pour: { ko: "제가 한 잔 올릴게요", rom: "Jega han jan ollilgeyo", tr: { en: "Let me pour for you", es: "Déjeme servirle" } },
   eoheo: { ko: "어허!", rom: "Eoheo!", tr: { en: "Uh-uh!", es: "¡Ey!" } },
   jjan: { ko: "짠!", rom: "Jjan!", tr: { en: "Cheers!", es: "¡Salud!" } },
 };
-const Say: React.FC<{ line: Line; lang: Lang; x: number; y: number; f: number; at: number; until?: number; anchor?: "l" | "r" | "c" }> = ({ line, lang, x, y, f, at, until = 1e9, anchor = "c" }) => {
+export const Say: React.FC<{ line: Line; lang: Lang; x: number; y: number; f: number; at: number; until?: number; anchor?: "l" | "r" | "c" }> = ({ line, lang, x, y, f, at, until = 1e9, anchor = "c" }) => {
   if (f < at || f >= until) return null;
   const k = spring({ frame: f - at, fps: FPS, config: { damping: 11, stiffness: 240 } });
   const out = interpolate(f, [until - 4, until], [1, 0], cl);
@@ -119,7 +119,7 @@ const Say: React.FC<{ line: Line; lang: Lang; x: number; y: number; f: number; a
   );
 };
 // WRONG WAY / RIGHT WAY 띠 도장
-const WayTag: React.FC<{ ok: boolean; lang: Lang; x: number; y: number; f: number; at: number; until?: number }> = ({ ok, lang, x, y, f, at, until = 1e9 }) => {
+export const WayTag: React.FC<{ ok: boolean; lang: Lang; x: number; y: number; f: number; at: number; until?: number }> = ({ ok, lang, x, y, f, at, until = 1e9 }) => {
   if (f < at || f >= until) return null;
   const k = spring({ frame: f - at, fps: FPS, from: 1.9, to: 1, config: { damping: 14, stiffness: 320 } });
   const word = ok ? (lang === "es" ? "ASÍ SÍ ✓" : "RIGHT WAY ✓") : (lang === "es" ? "ASÍ NO ✗" : "WRONG WAY ✗");

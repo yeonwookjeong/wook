@@ -17,6 +17,7 @@ import { Ep04Stick } from "./stick/Ep04Stick";
 import { Ep05Stick } from "./stick/Ep05Stick";
 import { Ep06Stick } from "./stick/Ep06Stick";
 import { Ep07Stick } from "./stick/Ep07Stick";
+import { Ep07Pov } from "./stick/Ep07Pov";
 import { Ep04V2, EP04V2_TOTAL } from "./ep04m/Ep04V2";
 import { Ep01M, EP01M_TOTAL } from "./ep01m/Ep01M";
 import { Ep05, EP05, Ep05Check } from "./ep05/Ep05";
@@ -56,6 +57,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Ep01M" component={Ep01M} durationInFrames={EP01M_TOTAL} fps={30} width={1080} height={1920} />
       <Composition id="Ep04V2" component={Ep04V2} durationInFrames={EP04V2_TOTAL.en} fps={30} width={1080} height={1920} defaultProps={{ lang: "en" as const }} />
       <Composition id="Ep04V2Es" component={Ep04V2} durationInFrames={EP04V2_TOTAL.es} fps={30} width={1080} height={1920} defaultProps={{ lang: "es" as const }} />
+      <Composition id="Ep07P" component={Ep07Pov} durationInFrames={EP07.en.total} fps={30} width={1080} height={1920} defaultProps={{ lang: "en" as const }} />
+      <Composition id="Ep07PEs" component={Ep07Pov} durationInFrames={EP07.es.total} fps={30} width={1080} height={1920} defaultProps={{ lang: "es" as const }} />
       <Composition id="Ep07S" component={Ep07Stick} durationInFrames={EP07.en.total} fps={30} width={1080} height={1920} defaultProps={{ lang: "en" as const }} />
       <Composition id="Ep07SEs" component={Ep07Stick} durationInFrames={EP07.es.total} fps={30} width={1080} height={1920} defaultProps={{ lang: "es" as const }} />
       <Composition id="Ep06S" component={Ep06Stick} durationInFrames={EP06.en.total} fps={30} width={1080} height={1920} defaultProps={{ lang: "en" as const }} />
