@@ -112,14 +112,14 @@ const BAZHAI: Record<number, Star[]> = {
 };
 const STAR_SCORE: Record<Star, number> = { 생기: 100, 천의: 90, 연년: 84, 복위: 72, 화해: 42, 육살: 34, 오귀: 26, 절명: 14 };
 export const STAR_LINE: Record<Star, string> = {
-  생기: "기운이 살아나는 방향이에요. 옛 방위 풀이에서 가장 좋게 보는 쪽이에요",
+  생기: "기운이 살아나는 방향이에요. 여덟 방향 가운데 가장 좋게 보는 쪽이에요",
   천의: "몸과 마음을 돌보는 방향이에요",
   연년: "사람과 오래 가는 방향이에요",
   복위: "편안히 머무는 방향이에요",
   화해: "작은 마찰이 생기기 쉬운 방향이에요",
   육살: "어수선해지기 쉬운 방향이에요",
   오귀: "말이 많아지기 쉬운 방향이에요",
-  절명: "옛 방위 풀이에서 가장 피하라고 하는 쪽이에요",
+  절명: "여덟 방향 가운데 가장 피하라고 하는 쪽이에요",
 };
 export const starAt = (g: Gua, dirIndex: number): Star => BAZHAI[g.n][dirIndex];
 export const goodStars = (g: Gua) => DIRS.map((d, i) => ({ dir: d.name, star: starAt(g, i) })).filter((x) => STAR_SCORE[x.star] >= 72);
