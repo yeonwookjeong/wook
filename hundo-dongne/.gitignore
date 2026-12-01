@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.ait
+.env*.local
+*.tsbuildinfo
+node_modules
+__pycache__/

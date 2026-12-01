@@ -41,7 +41,9 @@ export default function SinsalNote({ gift }: { gift: number }) {
     // Right as the page opens (대표님 11/14: 홈에 들어오자마자), but never over someone typing: if a field already has
     // the cursor, this visit is skipped and the notice waits for the next one. Never over a reading on screen.
     const t = setTimeout(() => {
+      // A reading is on screen: not now (명당, 약속 명당: once the form is gone).
       if (path.startsWith("/reports/")) return;
+      if ((path === "/myeongdang" || path === "/yaksok") && !document.querySelector('input[name="birth"]')) return;
       const el = document.activeElement;
       if (el && /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) return;
       try {

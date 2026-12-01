@@ -52,6 +52,7 @@ const CHIPS: { href: string; hanja: string; label: string }[] = [
   { href: "/sinsal", hanja: "神煞", label: "신살 유형" },
   { href: "/byeoseul", hanja: "官路", label: "벼슬길" },
   { href: "/star", hanja: "同柱", label: "같은 일주 유명인" },
+  { href: "/myeongdang", hanja: "明堂", label: "내 사주 명당" },
 ];
 
 const SHOW_COUNT_FROM = 100;
