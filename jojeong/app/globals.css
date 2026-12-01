@@ -134,3 +134,30 @@ p, li, dd, blockquote {
   from { transform: translateX(0); }
   to { transform: translateX(calc(-50% - 6px)); }
 }
+
+/* The site's native modals (components/Modal.tsx). The box itself is drawn by the child; the <dialog> only places
+   it: a sheet at the bottom on a phone, in the middle from sm up. Scroll behind is held here, per the guide, never by
+   locking html or body: the dialog and its backdrop both contain overscroll. */
+dialog.site-modal {
+  margin: auto auto max(0.75rem, env(safe-area-inset-bottom));
+  width: calc(100% - 1.5rem);
+  max-width: 400px;
+  max-height: calc(100dvh - 1.5rem);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  overflow: auto;
+}
+@media (min-width: 640px) {
+  dialog.site-modal { margin: auto; }
+}
+dialog.site-modal:modal {
+  overscroll-behavior: contain;
+}
+dialog.site-modal::backdrop {
+  background: rgb(11 17 24 / 0.6);
+  backdrop-filter: blur(2px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}

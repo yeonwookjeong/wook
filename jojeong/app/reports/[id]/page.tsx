@@ -18,6 +18,7 @@ import OrderLink from "@/components/OrderLink";
 import DecadeTable from "@/components/DecadeTable";
 import DomainCard from "@/components/DomainCard";
 import FreeReading from "@/components/FreeReading";
+import LifeOffer from "@/components/LifeOffer";
 import ShareResult from "@/components/ShareResult";
 import AskCard from "@/components/AskCard";
 import ChannelCard from "@/components/ChannelCard";
@@ -46,9 +47,10 @@ import { newYearOf, newYearProduct, sajuYear, thisYear, yearDetail, yearOf, year
 import { josa } from "@/lib/josa";
 import { hanjaKo } from "@/lib/saju";
 import { ownedCourts } from "@/lib/load";
-import { ADULT_ONLY, FIXED_RELATION, FREE_LOCK, isAdult, isOpen, isPair, PRICE, productById, saleLabel, saleNow, YEONUN_PAST_TOC, type Product, type ProductId } from "@/lib/products";
+import { ADULT_ONLY, basePrice, FIXED_RELATION, FREE_LOCK, priceFor, isAdult, isOpen, isPair, PRICE, productById, saleLabel, saleNow, YEONUN_PAST_TOC, type Product, type ProductId } from "@/lib/products";
 import { chaptersFor, chaptersForRel, isV8, REPORT_SPECS, yearChaptersFor } from "@/lib/reportPrompts";
 import { pricingNow } from "@/lib/pricing";
+import { homeReviews } from "@/lib/feedback";
 import CalendarButton from "@/components/CalendarButton";
 import { PairYearsFigure, YearsAheadFigure } from "@/components/PaidFigures";
 import { BondFigure, BondMonthsFigure } from "@/app/ask/Figures";
@@ -718,11 +720,18 @@ async function OpenReport({
           return hits.length >= 2 ? <PastCheck name={name} hits={hits} /> : null;
         })()}
         {fullIntro}
-        <Link href={`/reports/pyeongsaeng${query ? `?${query}` : ""}`} className="doc-paper mt-4 block px-5 py-4">
-          <span className="block text-[12px] font-bold text-seal">命 書, 평생 사주</span>
-          <b className="mt-1 block font-myeongjo text-lg">잠긴 이유와 시기, 이 사주로 13장에 걸쳐 풀어 드려요</b>
-          <span className="mt-1 block text-[13px] text-ink-soft">나는 어떤 사람인지부터 앞으로 10년, 꼭 잡아야 할 기회까지 →</span>
-        </Link>
+        {await (async () => {
+          // The decision point: the price and what buyers wrote, right on the card (2026-12-01).
+          const pr = await pricingNow();
+          return (
+            <LifeOffer
+              href={`/reports/pyeongsaeng${query ? `?${query}` : ""}`}
+              price={priceFor("pyeongsaeng", pr)}
+              regular={basePrice("pyeongsaeng", pr)}
+              reviews={await homeReviews().catch(() => [])}
+            />
+          );
+        })()}
         {self && <AskCard from="free" lead="풀이를 보고 생긴 고민, 정 훈도에게 묻기" />}
         {self && <ChannelCard from="free" />}
         {shareEnd}

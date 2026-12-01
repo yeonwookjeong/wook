@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import AskLink from "./AskLink";
+import Modal from "./Modal";
 import { trackEvent } from "./VisitBeacon";
 
 // The one notice, as soon as a page opens: one of the two free games at random, 왕이 될 사주 or the 신분 감정's 호패
@@ -27,6 +28,9 @@ export default function SinsalNote({ gift }: { gift: number }) {
     const onKing = path.startsWith("/king") || path.startsWith("/court");
     try {
       if (QUIET.some((q) => path.startsWith(q)) || location.search.includes("order=")) return;
+      // Someone who came from a post's link (utm_) came for what the post promised: that page is theirs, no notice
+      // in front of it. A column is read straight from search, so nothing stands over it either.
+      if (location.search.includes("utm_") || path.startsWith("/column")) return;
       if (sessionStorage.getItem(SEEN)) return;
     } catch {
       return;
@@ -53,27 +57,12 @@ export default function SinsalNote({ gift }: { gift: number }) {
     }, 700);
     return () => clearTimeout(t);
   }, [path]);
-  useEffect(() => {
-    if (!show) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setShow(null);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [show]);
   if (!show) return null;
   const close = () => setShow(null);
   const king = show === "king";
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-[#0b1118]/60 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-[2px] sm:items-center"
-      role="dialog"
-      aria-modal="true"
-      aria-label={king ? "왕이 될 사주" : "조선 신분 감정"}
-      onClick={close}
-    >
-      <div
-        className="relative w-full max-w-[400px] animate-rise overflow-hidden rounded-3xl bg-[#0f2236] text-hanji shadow-[0_20px_50px_rgb(0_0_0/0.45),inset_0_0_0_1px_rgb(212_175_95/0.4)]"
-        onClick={(e) => e.stopPropagation()}
-      >
+    <Modal label={king ? "왕이 될 사주" : "조선 신분 감정"} onClose={close}>
+      <div className="relative w-full animate-rise overflow-hidden rounded-3xl bg-[#0f2236] text-hanji shadow-[0_20px_50px_rgb(0_0_0/0.45),inset_0_0_0_1px_rgb(212_175_95/0.4)]">
         {/* The throne before the 일월오봉도 as the notice's picture (대표님 11/14: 훈도 말고 왕의 상징; 그림 public/king). */}
         <div className={`relative flex justify-center px-4 pt-5 ${king ? "" : "bg-[radial-gradient(circle_at_50%_30%,#6b3a1c,transparent_70%)]"}`}>
           {king ? (
@@ -92,7 +81,7 @@ export default function SinsalNote({ gift }: { gift: number }) {
         </div>
         <div className="relative mt-4 px-5 pb-4 text-center">
           <p className="font-myeongjo text-[12px] font-bold tracking-[0.3em] text-[#d4af5f]">{king ? "無 料, 왕이 될 사주" : "無 料, 조선 신분 감정"}</p>
-          <h2 className="mt-1 font-myeongjo text-[21px] leading-snug font-extrabold">{king ? "나랑 같은 일주 왕은 누구일까" : "조선에 태어났다면 나는 어떤 호패를 찼을까"}</h2>
+          <h1 className="mt-1 font-myeongjo text-[21px] leading-snug font-extrabold">{king ? "나랑 같은 일주 왕은 누구일까" : "조선에 태어났다면 나는 어떤 호패를 찼을까"}</h1>
           <p className="mt-2 text-[14px] leading-relaxed break-keep text-hanji/85">
             {king
               ? "조선 왕 27명의 생일을 실록에서 찾았어요. 생일만 넣으면 나와 일주가 같은 왕, 내가 어떤 왕이었을지, 친구 중 누가 가장 잘 맞는지 알려 드려요."
@@ -101,6 +90,7 @@ export default function SinsalNote({ gift }: { gift: number }) {
           <Link
             href={king ? "/king" : "/reports/sinbun"}
             onClick={close}
+            data-autofocus
             className="mt-4 block rounded-2xl bg-[#d4af5f] py-3 font-myeongjo text-[16px] font-extrabold text-[#0f2236] shadow-[0_5px_0_#9c7a2e]"
           >
             {king ? "나랑 같은 일주 왕 찾기" : "내 호패 보기"}
@@ -115,6 +105,6 @@ export default function SinsalNote({ gift }: { gift: number }) {
           </button>
         </div>
       </div>
-    </div>
+    </Modal>
   );
 }
