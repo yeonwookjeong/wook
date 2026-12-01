@@ -82,6 +82,52 @@ const Person: React.FC<P> = ({ look, x, floor, flip, base, hR, hL, id, h = H }) 
 // 머리 중심 = 발에서 0.77h 위, 반지름 0.15h. 입은 머리 아래쪽 앞
 const mouthOf = (x: number, floor: number, h: number, flip?: boolean, out = 0.1) => [x + (flip ? -1 : 1) * out * h, floor - h * 0.7] as [number, number];
 
+
+// ---------------------------------------------------------------- 화면 고정 UI (카메라와 무관, 화면 좌표)
+const TITLE: Record<Lang, [string, string]> = { en: ["In Korea,", "Don't Let Them See You Drink"], es: ["En Corea,", "Que no te vean beber"] };
+// 영상 내내 위에 고정되는 제목 띠 (중간에 들어온 사람도 무슨 영상인지 바로 알게)
+const TitleBar: React.FC<{ lang: Lang }> = ({ lang }) => (
+  <div style={{ position: "absolute", left: 0, right: 0, top: 96, height: 172, background: "rgba(42,28,36,0.88)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 2 }}>
+    <span style={{ fontFamily: sans, fontWeight: 900, fontSize: 52, color: "#fff", lineHeight: 1.1 }}>{TITLE[lang][0]}</span>
+    <span style={{ fontFamily: sans, fontWeight: 900, fontSize: 60, color: "#ffd23a", lineHeight: 1.1 }}>{TITLE[lang][1]}</span>
+  </div>
+);
+// 한국어 말풍선: 한국어 + 로마자 + 번역. (x,y) = 꼬리 끝(말하는 사람 머리 위). anchor: 상자를 꼬리 기준 왼쪽(r)/오른쪽(l)/가운데(c)에
+type Line = { ko: string; rom: string; tr: Record<Lang, string> };
+const SAY: Record<string, Line> = {
+  take: { ko: "자, 한 잔 받아", rom: "Ja, han jan bada", tr: { en: "Here, have a glass", es: "Toma, un vaso" } },
+  pour: { ko: "제가 한 잔 올릴게요", rom: "Jega han jan ollilgeyo", tr: { en: "Let me pour for you", es: "Déjeme servirle" } },
+  eoheo: { ko: "어허!", rom: "Eoheo!", tr: { en: "Uh-uh!", es: "¡Ey!" } },
+  jjan: { ko: "짠!", rom: "Jjan!", tr: { en: "Cheers!", es: "¡Salud!" } },
+};
+const Say: React.FC<{ line: Line; lang: Lang; x: number; y: number; f: number; at: number; until?: number; anchor?: "l" | "r" | "c" }> = ({ line, lang, x, y, f, at, until = 1e9, anchor = "c" }) => {
+  if (f < at || f >= until) return null;
+  const k = spring({ frame: f - at, fps: FPS, config: { damping: 11, stiffness: 240 } });
+  const out = interpolate(f, [until - 4, until], [1, 0], cl);
+  const tx = anchor === "c" ? "-50%" : anchor === "r" ? "calc(-100% + 70px)" : "-70px";
+  return (
+    <div style={{ opacity: Math.min(1, (f - at + 1) / 3) * out }}>
+      <svg width={1} height={1} style={{ position: "absolute", left: x, top: y, overflow: "visible" }}>
+        <path d={`M${anchor === "r" ? -46 : anchor === "l" ? 6 : -20},-46 L0,0 L${anchor === "r" ? -6 : anchor === "l" ? 46 : 20},-46 Z`} fill="#fffdf6" stroke={INK} strokeWidth={6} strokeLinejoin="round" transform={`scale(${k})`} />
+      </svg>
+      <div style={{ position: "absolute", left: x, top: y - 40, transform: `translate(${tx}, -100%) scale(${0.6 + 0.4 * k})`, transformOrigin: "50% 100%", background: "#fffdf6", border: `6px solid ${INK}`, borderRadius: 30, padding: "16px 30px 18px", whiteSpace: "nowrap", textAlign: "center", boxShadow: "6px 8px 0 rgba(42,28,36,0.22)" }}>
+        <div style={{ fontFamily: sans, fontWeight: 900, fontSize: 70, color: INK, lineHeight: 1.15 }}>{line.ko}</div>
+        <div style={{ fontFamily: sans, fontWeight: 700, fontStyle: "italic", fontSize: 36, color: "#7a6a5e", lineHeight: 1.3 }}>{line.rom}</div>
+        <div style={{ fontFamily: sans, fontWeight: 800, fontSize: 42, color: "#3e8e7e", lineHeight: 1.25 }}>{line.tr[lang]}</div>
+      </div>
+    </div>
+  );
+};
+// WRONG WAY / RIGHT WAY 띠 도장
+const WayTag: React.FC<{ ok: boolean; lang: Lang; x: number; y: number; f: number; at: number; until?: number }> = ({ ok, lang, x, y, f, at, until = 1e9 }) => {
+  if (f < at || f >= until) return null;
+  const k = spring({ frame: f - at, fps: FPS, from: 1.9, to: 1, config: { damping: 14, stiffness: 320 } });
+  const word = ok ? (lang === "es" ? "ASÍ SÍ ✓" : "RIGHT WAY ✓") : (lang === "es" ? "ASÍ NO ✗" : "WRONG WAY ✗");
+  return (
+    <div style={{ position: "absolute", left: x, top: y, transform: `translate(-50%, -50%) scale(${k}) rotate(${ok ? -5 : -8}deg)`, opacity: Math.min(1, (f - at + 1) / 3), background: ok ? "#2f8f5b" : "#c8322a", border: "8px solid #fffdf6", outline: `5px solid ${INK}`, borderRadius: 10, padding: "8px 34px", fontFamily: sans, fontWeight: 900, fontSize: 76, color: "#fffdf6", whiteSpace: "nowrap", letterSpacing: 1 }}>{word}</div>
+  );
+};
+
 // ---------------------------------------------------------------- 장면
 type SP = { f: number; dur: number; n: number; lang: Lang; cb: number[] };
 // 포장마차 자리: 왼쪽 = 나, 오른쪽 = 상대. 식탁 윗면 y≈1311
@@ -105,13 +151,17 @@ const Drinker: React.FC<{ f: number; lift: number; turn: boolean; at: number; id
   );
 };
 
-const S0: React.FC<SP> = ({ cb, f }) => {
-  // "In Korea, at a drinking table," 마주 앉음 → "don't let them" 잔을 드는데 멈칫 → "see you drink." 홱 돌려 가리고 마심
+const S0: React.FC<SP> = ({ cb, f, lang }) => {
+  // "In Korea," 마주 앉음 → "at a drinking table," 상대를 보며 그냥 마심 = WRONG WAY → "don't let them / see you drink." 홱 돌려 가리고 마심 = RIGHT WAY
   const c = (k: number) => cbAt(cb, k);
-  const lift = interpolate(f, [c(2), c(2) + 8], [0, 0.45], cl) + interpolate(f, [c(3), c(3) + 10], [0, 0.55], cl);
   const turn = f >= c(3);
+  const lift = turn ? interpolate(f, [c(3), c(3) + 10], [0.7, 1], cl) : interpolate(f, [c(1) + 2, c(1) + 12], [0, 0.7], cl);
   return (
-    <Stage bg="m07/pocha.png" cam={{ z: lerp(1.15, 1.35, f / (cb[cb.length - 1] || 1)), fx: 540, fy: 1330 }}>
+    <Stage bg="m07/pocha.png" cam={{ z: lerp(1.15, 1.35, f / (cb[cb.length - 1] || 1)), fx: 540, fy: 1330 }}
+      ui={<>
+        <WayTag ok={false} lang={lang} x={560} y={660} f={f} at={c(1) + 14} until={c(3)} />
+        <WayTag ok lang={lang} x={560} y={660} f={f} at={c(3) + 6} />
+      </>}>
       <Person id="e0" look={ELDER} x={PR.x} floor={PR.floor} flip base={stand(f + 5)} hR={[G_THEM[0], G_THEM[1] - 18]} />
       <Glass x={G_THEM[0]} y={G_THEM[1]} fill={1} />
       <Drinker f={f} lift={lift} turn={turn} at={c(3)} id="m0" />
@@ -145,7 +195,7 @@ const S1: React.FC<SP> = ({ cb, f }) => {
   );
 };
 // 따르기: 병을 든 사람(pourer)이 잔(cup) 위로 기울임. twoHands면 다른 손으로 병 아래를 받침
-const PourScene: React.FC<{ f: number; dur: number; meGives: boolean; tiltAt: number }> = ({ f, dur, meGives, tiltAt }) => {
+const PourScene: React.FC<{ f: number; dur: number; meGives: boolean; tiltAt: number; lang: Lang; sayUntil: number }> = ({ f, dur, meGives, tiltAt, lang, sayUntil }) => {
   const tilt = ease(interpolate(f, [tiltAt, tiltAt + 10], [0, 1], cl));
   const fillK = interpolate(f, [tiltAt + 10, dur - 6], [0, 1], cl);
   const cup: [number, number] = meGives ? [610, TABLE_Y - 70] : [470, TABLE_Y - 70];
@@ -160,7 +210,8 @@ const PourScene: React.FC<{ f: number; dur: number; meGives: boolean; tiltAt: nu
   const receiverX = meGives ? PR.x - 40 : PL.x + 40;
   const recFlip = meGives;
   return (
-    <Stage bg="m07/pocha.png" cam={{ z: 1.35, fx: 540, fy: TABLE_Y - 120 }}>
+    <Stage bg="m07/pocha.png" cam={{ z: 1.35, fx: 540, fy: TABLE_Y - 120 }}
+      ui={meGives ? <Say line={SAY.pour} lang={lang} x={240} y={890} f={f} at={4} until={sayUntil} anchor="l" /> : <Say line={SAY.take} lang={lang} x={840} y={890} f={f} at={4} until={sayUntil} anchor="r" />}>
       <Person id="po" look={meGives ? ME : ELDER} x={pourerX} floor={PL.floor} flip={pourerFlip} base={stand(f)} hR={bodyMid} hL={meGives ? butt : butt} />
       <Person id="re" look={meGives ? ELDER : ME} x={receiverX} floor={PL.floor} flip={recFlip} base={stand(f + 4)} hR={[cup[0] + (recFlip ? 14 : -14), cup[1] - 20]} hL={[cup[0] + (recFlip ? -16 : 16), cup[1] + 4]} />
       <Glass x={cup[0]} y={cup[1]} fill={fillK} />
@@ -169,8 +220,8 @@ const PourScene: React.FC<{ f: number; dur: number; meGives: boolean; tiltAt: nu
     </Stage>
   );
 };
-const S2: React.FC<SP> = ({ cb, f, dur }) => <PourScene f={f} dur={dur} meGives={false} tiltAt={cbAt(cb, 1)} />;
-const S3: React.FC<SP> = ({ cb, f, dur }) => <PourScene f={f} dur={dur} meGives tiltAt={cbAt(cb, 1) - 10} />;
+const S2: React.FC<SP> = ({ cb, f, dur, lang }) => <PourScene f={f} dur={dur} meGives={false} tiltAt={cbAt(cb, 1)} lang={lang} sayUntil={cbAt(cb, 2)} />;
+const S3: React.FC<SP> = ({ cb, f, dur, lang }) => <PourScene f={f} dur={dur} meGives tiltAt={cbAt(cb, 1) - 10} lang={lang} sayUntil={cbAt(cb, 1) + 10} />;
 const S4: React.FC<SP> = ({ cb, f, lang }) => {
   // "One more rule:" 내가 병을 들어 내 잔으로 → "never fill your own glass." 멈춤 + NO 도장 → "Someone else fills it" 상대가 병을 가져가 내 잔 채움 → "you fill theirs" 내가 채움 + 짠
   const c = (k: number) => cbAt(cb, k);
@@ -197,7 +248,11 @@ const S4: React.FC<SP> = ({ cb, f, lang }) => {
   const clinkAt = cb[cb.length - 1] - 10;
   return (
     <Stage bg="m07/pocha.png" cam={{ z: 1.5, fx: 540, fy: TABLE_Y - 40 }}
-      ui={phase === 0 && f >= c(1) ? <Stamp word={lang === "es" ? "¡NO!" : "NO!"} x={540} y={760} f={f} at={c(1) + 2} /> : undefined}>
+      ui={<>
+        {phase === 0 && f >= c(1) && <Stamp word={lang === "es" ? "¡NO!" : "NO!"} x={400} y={830} f={f} at={c(1) + 2} />}
+        <Say line={SAY.eoheo} lang={lang} x={790} y={760} f={f} at={c(1)} until={c(2)} anchor="r" />
+        <Say line={SAY.jjan} lang={lang} x={540} y={720} f={f} at={clinkAt - 4} />
+      </>}>
       <Person id="m4" look={ME} x={meX} floor={PL.floor} base={meBase} hR={holder === "me" ? grip : [myCup[0], myCup[1] - 18]} />
       <Person id="e4" look={ELDER} x={elX} floor={PR.floor} flip base={elBase} hR={holder === "them" ? grip : [theirCup[0], theirCup[1] - 18]} />
       <Glass x={myCup[0]} y={myCup[1]} fill={fillMine} />
@@ -208,7 +263,7 @@ const S4: React.FC<SP> = ({ cb, f, lang }) => {
     </Stage>
   );
 };
-const S5: React.FC<SP> = ({ cb, f }) => {
+const S5: React.FC<SP> = ({ cb, f, lang }) => {
   // 친구 셋이 편하게 짠 → "But the first drink with someone new?" 새 사람 등장 → "Head turns." 셋 다 홱
   const c = (k: number) => cbAt(cb, k);
   const comeIn = ease(interpolate(f, [c(2), c(3)], [0, 1], cl));
@@ -219,7 +274,7 @@ const S5: React.FC<SP> = ({ cb, f }) => {
   const looks = [ME, FRIENDS[0], FRIENDS[1]];
   const cheers = f < c(2);
   return (
-    <Stage bg="m07/pocha.png" cam={{ z: 1.1, fx: 540, fy: 1300 }}>
+    <Stage bg="m07/pocha.png" cam={{ z: 1.1, fx: 540, fy: 1300 }} ui={<Say line={SAY.jjan} lang={lang} x={540} y={1010} f={f} at={6} until={cbAt(cb, 1)} />}>
       {seats.map((x, i) => {
         const flip = turned ? !flips[i] : flips[i];
         const m = mouthOf(x, PL.floor, H * 0.95, flip, 0.14);
@@ -257,10 +312,10 @@ const PRE = 18;
 const sfxOf = (i: number, cb: number[]): Fx[] => {
   const c = (k: number) => cbAt(cb, k);
   switch (i) {
-    case 0: return [["ding", 4, 0.3], ["whoosh", c(3), 0.45]];
+    case 0: return [["thud", c(1) + 14, 0.45], ["whoosh", c(3), 0.45], ["ding", c(3) + 6, 0.4]];
     case 1: return [["pop", c(1), 0.35], ["pop", c(2), 0.35], ["whoosh", c(3), 0.5]];
-    case 2: return [["ding", c(1) + 10, 0.25], ["pop", c(2), 0.4]];
-    case 3: return [["ding", c(1), 0.25], ["pop", c(1) + 4, 0.4]];
+    case 2: return [["pop", 4, 0.25], ["ding", c(1) + 10, 0.25], ["pop", c(2), 0.4]];
+    case 3: return [["pop", 4, 0.25], ["ding", c(1), 0.25], ["pop", c(1) + 4, 0.4]];
     case 4: return [["thud", c(1) + 4, 0.5], ["whoosh", c(2), 0.35], ["ding", cb[cb.length - 1] - 10, 0.45]];
     case 5: return [["ding", 10, 0.45], ["pop", c(3) - 4, 0.3], ["whoosh", c(4), 0.55]];
     case 6: return [["pop", 7, 0.35], ["pop", 13, 0.35], ["pop", 19, 0.35], ["ding", c(1) + 9, 0.45]];
@@ -307,6 +362,7 @@ export const Ep07Stick: React.FC<{ lang?: Lang }> = ({ lang = "en" }) => {
       {b.VO.sentences.map((v, i) => (
         <Sequence key={v.id} from={b.starts[i]} layout="none"><Audio src={staticFile(v.file)} /></Sequence>
       ))}
+      <TitleBar lang={lang} />
     </AbsoluteFill>
   );
 };
