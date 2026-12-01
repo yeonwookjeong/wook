@@ -12,3 +12,9 @@
 - 사진 타일은 '기본측량성과 이외'라 국토지리원 콘텐츠 이용규약(PDL1.0)으로 출처 표기만으로 이용. 가공했으면 가공 사실도 표기
 - 표기 예: 출처: 국토지리원 공중사진(1945~1950) 가공 / 지리원 타일 목록 https://maps.gsi.go.jp/development/ichiran.html
 - www.gsi.go.jp 접속은 TLS 구형 재협상 허용이 필요 (OPENSSL_CONF로 UnsafeLegacyRenegotiation)
+
+# PLATEAU 3D 도시 모델 (2026-12-01 확인)
+- 목록 API: api.plateauview.mlit.go.jp/datacatalog/plateau-datasets → 미나토구 13103 bldg lod1/2/3 (텍스처 포함) 3D Tiles
+- 도쿄타워 포함 (measuredHeight 332.1m, 텍스처 있음)
+- 이용 조건: PDL1.0, CC BY 4.0 호환. 출처 표기 + 가공 사실 표기. 예) 출처: 국토교통성 PLATEAU 3D 도시 모델(가공)
+- 렌더: three.js 0.170 + 3d-tiles-renderer 0.4.6 (GLTFExtensionsPlugin rtc+draco, ReorientationPlugin up +y), 바닥은 국토지리원 seamlessphoto

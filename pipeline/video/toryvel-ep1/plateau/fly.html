@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;width:540px;height:960px;overflow:hidden;background:#000}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/":"/node_modules/three/","3d-tiles-renderer":"/node_modules/3d-tiles-renderer/src/index.js","3d-tiles-renderer/plugins":"/node_modules/3d-tiles-renderer/src/plugins/index.js"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { TilesRenderer } from '3d-tiles-renderer';
+import { ReorientationPlugin, GLTFExtensionsPlugin } from '3d-tiles-renderer/plugins';
+import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
+const W=540,H=960;
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);r.setPixelRatio(1);
+r.outputColorSpace=THREE.SRGBColorSpace;document.body.appendChild(r.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color('#b9c6cf');scene.fog=new THREE.Fog('#b9c6cf',500,1700);
+scene.add(new THREE.HemisphereLight('#ffffff','#8a8070',1.6));const sun=new THREE.DirectionalLight('#fff4e0',1.6);sun.position.set(-400,800,300);scene.add(sun);
+const cam=new THREE.PerspectiveCamera(50,W/H,1,8000);
+const tiles=new TilesRenderer('/tiles/tileset.json');
+const draco=new DRACOLoader().setDecoderPath('/node_modules/three/examples/jsm/libs/draco/gltf/');
+tiles.registerPlugin(new GLTFExtensionsPlugin({rtc:true,dracoLoader:draco}));
+tiles.registerPlugin(new ReorientationPlugin({lat:35.6586*Math.PI/180,lon:139.7454*Math.PI/180,height:0,up:'+y'}));
+tiles.errorTarget=2;tiles.setCamera(cam);tiles.setResolutionFromRenderer(cam,r);
+scene.add(tiles.group);
+let ground=null;
+const ease=x=>x<0?0:x>1?1:x*x*(3-2*x),lerp=(a,b,x)=>a+(b-a)*x;
+window.TOTAL=8.0;
+function setCam(t){const a=ease(t/8);
+  const ang=lerp(-0.9,-0.25,a), dist=lerp(1500,420,a), h=lerp(520,230,a);
+  cam.position.set(Math.sin(ang)*dist,h,Math.cos(ang)*dist);cam.lookAt(0,lerp(120,170,a),0);cam.updateMatrixWorld();}
+window.isReady=()=>true;
+window.setTop=()=>{cam.position.set(0,2500,0.01);cam.lookAt(0,0,0);cam.updateMatrixWorld();};
+window.renderAt=async function(t){setCam(t);
+  const t0=performance.now();for(let k=0;k<400;k++){tiles.update();await new Promise(res=>setTimeout(res,50));const st=tiles.stats||{};if(k>6&&(st.downloading||0)===0&&(st.parsing||0)===0)break;if(performance.now()-t0>45000)break;}
+  if(!ground){const tex=new THREE.TextureLoader().load('/ground.jpg');tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
+    const g=new THREE.Mesh(new THREE.PlaneGeometry(3974.8,3948.0),new THREE.MeshBasicMaterial({map:tex}));
+    g.rotation.x=-Math.PI/2;g.position.set(-434.1,window.GY??38,-349.1);scene.add(g);ground=g;
+    await new Promise(res=>setTimeout(res,800));}
+  r.render(scene,cam);return tiles.loadProgress;};
+</script></body></html>
