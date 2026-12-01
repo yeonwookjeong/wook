@@ -76,7 +76,7 @@ export const STEPS = {
   myeongdang: (): Steps => ({
     ask: "왜 하필 그 기운이 모자랄까요",
     main: { href: "/reports/pyeongsaeng", seal: "八字", kicker: "무료", title: "내 사주 전체 보기, 무엇이 많고 무엇이 모자란지", line: "성향 지도, 돈과 사랑과 일 판정, 10년 흐름까지", free: true },
-    more: [{ href: "/reports/taekil", title: "이사 날짜 잡기 (택일)" }, { href: "/sinsal", title: "신살 유형 테스트" }],
+    more: [{ href: "/sinsal", title: "신살 유형 테스트" }, { href: "/king", title: "왕이 될 사주" }],
   }),
   // Where to meet leads on to where to live.
   yaksok: (): Steps => ({

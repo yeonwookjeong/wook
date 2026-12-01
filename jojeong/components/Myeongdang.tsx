@@ -3,11 +3,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { josa } from "@/lib/josa";
 import type { Person } from "@/lib/pairToken";
-import { sajuYear } from "@/lib/yeonun";
 import {
-  byCode, dirsOf, dongsOf, elName, goodStars, guaOf, label, loadDongs, localPlaces, lookAlikes, MAP,
-  moveCheck, needOf, nickOf, PLACE_KIND, proj, rankOf, scoreAll, SIDOS, tagsOf, topPlaces, weatherOf, weekendPlan, whyOf,
-  type DongData, type Gua, type Need, type Region, type Scored,
+  byCode, dirsOf, dongsOf, elName, label, loadDongs, localPlaces, lookAlikes, MAP,
+  needOf, nickOf, PLACE_KIND, proj, rankOf, scoreAll, SIDOS, tagsOf, topPlaces, weatherOf, weekendPlan, whyOf,
+  type DongData, type Need, type Region, type Scored,
 } from "@/lib/place";
 import { ShareLinkButton } from "./ShareButtons";
 
@@ -104,8 +103,7 @@ export function Rows({ list, onPick, home, short, right }: { list: Scored[]; onP
 
 function Result({ me, home, onMove }: { me: Person; home: Region; onMove: () => void }) {
   const need = useMemo(() => needOf(me.pillars), [me]);
-  const gua = useMemo(() => guaOf(me), [me]);
-  const all = useMemo(() => (need ? scoreAll(home, need, gua) : []), [home, need, gua]);
+  const all = useMemo(() => (need ? scoreAll(home, need, null) : []), [home, need]);
   const local = useMemo(() => localPlaces(all, home), [all, home]);
   const top = useMemo(() => topPlaces(all), [all]);
   const weekend = useMemo(() => weekendPlan(me, all), [me, all]);
@@ -170,7 +168,7 @@ function Result({ me, home, onMove }: { me: Person; home: Region; onMove: () => 
       <section className={CARD}>
         <p className="text-[14px] leading-relaxed">
           {me.name}님 사주는 {elName(need.heavy)} 기운이 가장 많아요. 그래서 <b className="text-seal">{elName(need.yong)}</b> 기운이 넉넉한 땅이 가장 잘 맞고, 그다음은{" "}
-          <b>{elName(need.hee)}</b> 기운이에요. <GuaLine gua={gua} />
+          <b>{elName(need.hee)}</b> 기운이에요.
         </p>
         <p className={`mt-2 ${QUIET}`}>
           사는 곳 <b className="text-ink">{label(home)}</b>{" "}
@@ -199,7 +197,7 @@ function Result({ me, home, onMove }: { me: Person; home: Region; onMove: () => 
           })()}
         </svg>
         <div id="picked" className="scroll-mt-4">
-          {picked ? <Picked r={picked} all={all} need={need} gua={gua} home={home} /> : <p className={`mt-2 text-center ${QUIET}`}>회사나 이사 후보 동네를 눌러 보세요. 순위와 이유가 나와요.</p>}
+          {picked ? <Picked r={picked} all={all} need={need} home={home} /> : <p className={`mt-2 text-center ${QUIET}`}>궁금한 동네를 눌러 보세요. 나와 얼마나 맞는지 나와요.</p>}
         </div>
       </section>
 
@@ -256,24 +254,15 @@ function Result({ me, home, onMove }: { me: Person; home: Region; onMove: () => 
       </section>
 
       <p className={`mt-5 px-1 ${QUIET}`}>
-        땅의 산과 물로 기운을 보는 건 풍수에서 쓰는 생활 방법이에요. 이 점수만으로 이사나 직장을 정하진 마시고, 비슷한 두 곳 중에 고를 때 참고하세요. 행정구역은{" "}
+        내 사주와 동네의 산, 물, 날씨를 견줘 보는 재미 풀이예요. 행정구역은{" "}
         {MAP.asOf.replace(/-/g, ".")} 기준이에요.
       </p>
     </>
   );
 }
 
-function GuaLine({ gua }: { gua: Gua | null }) {
-  if (!gua) return <>성별을 넣으면 이사하기 좋은 방향까지 같이 봐요.</>;
-  return (
-    <>
-      태어난 해와 성별로 보는 옛 방위 풀이로는 이사는 <b>{goodStars(gua).map((g) => `${g.dir}쪽`).join(", ")}</b>이 길해요.
-    </>
-  );
-}
-
 const BAR_NAME = ["나무", "불", "흙", "쇠", "물"];
-function Picked({ r, all, need, gua, home }: { r: Scored; all: Scored[]; need: Need; gua: Gua | null; home: Region }) {
+function Picked({ r, all, need, home }: { r: Scored; all: Scored[]; need: Need; home: Region }) {
   const rk = rankOf(all, r.code);
   if (!rk || !r.ground)
     return (
@@ -319,13 +308,6 @@ function Picked({ r, all, need, gua, home }: { r: Scored; all: Scored[]; need: N
           {l}
         </p>
       ))}
-      <p className={sub}>이사 방향 점검 ({label(home)}에서)</p>
-      {moveCheck(r, need, sajuYear()).map((l) => (
-        <p key={l} className={QUIET}>
-          {l}
-        </p>
-      ))}
-      {!gua && <p className={QUIET}>성별을 넣으면 이사하기 좋은 방향까지 같이 봐요.</p>}
     </div>
   );
 }
