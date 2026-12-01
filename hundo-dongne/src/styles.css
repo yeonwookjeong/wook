@@ -459,3 +459,6 @@ ul {
 .chips .chip { display: inline-flex; font-size: 14px; padding: 6px 10px; }
 .chips .chip.mine { background: var(--hanji-deep); }
 .tone { font-size: 12px; padding: 2px 6px; border-radius: 6px; background: #f3e3d8; color: #b3261e; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; border-radius: 14px; background: var(--hanji-deep); }
+.tabs button { padding: 10px 0; border: 0; border-radius: 10px; background: transparent; font-weight: 700; color: #62564c; }
+.tabs button.on { background: #fff; color: #b3261e; box-shadow: 0 1px 3px rgb(0 0 0 / 0.08); }

@@ -127,6 +127,7 @@ function Result({ me, home, mate, onMove, onForget }: { me: Person; home: Region
   const top = useMemo(() => topPlaces(all), [all]);
   const local = useMemo(() => localPlaces(all, home), [all, home]);
   const [allLocal, setAllLocal] = useState(false);
+  const [tab, setTab] = useState<"place" | "meet">("place");
   const alike = useMemo(() => (need ? lookAlikes(all, need) : []), [all, need]);
   const [picked, setPicked] = useState<Scored | null>(null);
   const [toast, setToast] = useState("");
@@ -145,8 +146,28 @@ function Result({ me, home, mate, onMove, onForget }: { me: Person; home: Region
   const save = async (card: Card, name: string) => say((await saveCard(card, name)) === "saved" ? "사진첩에 저장했어요" : "저장하지 못했어요");
   const rankShade = new Map(all.map((r) => [r.code, shade(r.score)]));
 
+  const tabs = (
+    <div className="tabs" role="tablist">
+      <button role="tab" aria-selected={tab === "place"} className={tab === "place" ? "on" : ""} onClick={() => setTab("place")}>
+        내 명당 동네
+      </button>
+      <button role="tab" aria-selected={tab === "meet"} className={tab === "meet" ? "on" : ""} onClick={() => setTab("meet")}>
+        약속 명당
+      </button>
+    </div>
+  );
+  if (tab === "meet")
+    return (
+      <section className="stack">
+        {tabs}
+        <MeetBox me={me} home={home} all={all} onPick={() => {}} say={say} />
+        {toast && <p className="toast">{toast}</p>}
+      </section>
+    );
+
   return (
     <section className="stack">
+      {tabs}
       {first && (
         <div className="card hero">
           <p className="kicker">내 사주 명당</p>
@@ -278,8 +299,6 @@ function Result({ me, home, mate, onMove, onForget }: { me: Person; home: Region
           닮은 동네는 마음이 편하지만, 모자란 기운을 채워 주진 않아요. 쉬러 가기 좋은 곳이고, 살기엔 위의 TOP5가 더 잘 맞아요.
         </p>
       </div>
-
-      <MeetBox me={me} home={home} all={all} onPick={setPicked} say={say} />
 
       <PairBox me={me} home={home} mate={mate} pair={pair} onSave={save} say={say} />
 

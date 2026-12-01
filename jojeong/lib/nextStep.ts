@@ -2,7 +2,7 @@
 // page first where there is one, the paid report after (무료 → 무료 → 유료). The pages and their steps live here,
 // so a new free page is one more line. Each click is counted as `to:<from>` as well as `to_saju`, for the
 // owner's dashboard (which page actually sends people on).
-export const STEP_FROM = ["king", "court", "minister", "sinbun", "reading", "gukjeong", "ranking", "samjae", "today", "ilju", "column", "sinsal", "myeongdang"] as const;
+export const STEP_FROM = ["king", "court", "minister", "sinbun", "reading", "gukjeong", "ranking", "samjae", "today", "ilju", "column", "sinsal", "myeongdang", "yaksok"] as const;
 export type StepFrom = (typeof STEP_FROM)[number];
 // The free pages that carry a result card to save or send (components/SaveCard.tsx), counted per page.
 export const SHARE_FROM: StepFrom[] = ["sinbun", "reading", "ilju", "sinsal"];
@@ -22,6 +22,7 @@ export const STEP_LABEL: Record<StepFrom, string> = {
   column: "사주 이야기 (칼럼)",
   sinsal: "신살 유형 테스트",
   myeongdang: "내 사주 명당",
+  yaksok: "약속 명당",
 };
 
 export type Step = { href: string; title: string; line?: string; seal?: string; kicker?: string; free?: boolean };
@@ -75,6 +76,12 @@ export const STEPS = {
     ask: "왜 하필 그 기운이 모자랄까요",
     main: { href: "/reports/pyeongsaeng", seal: "八字", kicker: "무료", title: "내 사주 전체 보기, 무엇이 많고 무엇이 모자란지", line: "성향 지도, 돈과 사랑과 일 판정, 10년 흐름까지", free: true },
     more: [{ href: "/reports/taekil", title: "이사 날짜 잡기 (택일)" }, { href: "/sinsal", title: "신살 유형 테스트" }],
+  }),
+  // Where to meet leads on to where to live.
+  yaksok: (): Steps => ({
+    ask: "만날 곳 다음엔, 살 곳은?",
+    main: { href: "/myeongdang", seal: "明堂", kicker: "무료", title: "내 사주 명당, 우리 지역에서 나와 맞는 동네", line: "사는 곳 근처 1위 동네와 그 안의 동까지", free: true },
+    more: [{ href: "/reports/gunghap", title: "궁합" }],
   }),
   // A day pillar is two of the eight characters: the step is the other six.
   ilju: (name: string): Steps => ({

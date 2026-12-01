@@ -31,7 +31,7 @@ export default function SinsalNote({ gift }: { gift: number }) {
     }
     const t = setTimeout(() => {
       // A reading is on screen: not now.
-      if (path.startsWith("/reports/") && !document.querySelector('input[name="birth"]')) return;
+      if ((path.startsWith("/reports/") || path === "/myeongdang" || path === "/yaksok") && !document.querySelector('input[name="birth"]')) return;
       try {
         localStorage.setItem(SEEN, "1");
       } catch {}

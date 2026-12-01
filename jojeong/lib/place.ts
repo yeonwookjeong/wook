@@ -169,7 +169,15 @@ export function groundOf(code: string): number[] | null {
 }
 
 // A place for this chart: the 용신 counts most, then the 희신; the 기신 and what feeds it count against.
-const weightsOf = (n: Need) => [0, 1, 2, 3, 4].map((e) => (e === n.yong ? 1 : e === n.hee ? 0.6 : e === n.gi ? -0.8 : e === (n.gi + 4) % 5 ? -0.3 : 0.15));
+// On top: an element the chart holds none of (비어 있는 기운) is worth filling unless it is the 기신 or feeds it, and
+// one the chart is crowded with (four or more of the eight) is worth a little less. This tells apart charts that
+// share a 용신, 희신 and 기신, which alone would send them all to the same place.
+const weightsOf = (n: Need) =>
+  [0, 1, 2, 3, 4].map((e) => {
+    const bad = e === n.gi || e === (n.gi + 4) % 5;
+    const base = e === n.yong ? 1 : e === n.hee ? 0.6 : e === n.gi ? -0.8 : bad ? -0.3 : 0.15;
+    return base + (n.elements[e] === 0 && !bad ? 0.25 : 0) - (n.elements[e] >= 4 && e !== n.yong ? 0.15 : 0);
+  });
 // 배산임수: mountains behind and water before, both strong for Korea (48 of the 256).
 const isBaesan = (g: number[]) => g[0] >= 0.65 && g[4] >= 0.6;
 function fitOf(g: number[], n: Need): number {
@@ -234,14 +242,20 @@ export function topPlaces(all: Scored[], k = 5): Scored[] {
   return out;
 }
 
-// 우리 지역: the places of home's own 시도, ranked. A 시도 with few places (세종, 제주, 대전, 울산) takes in its
-// nearest neighbours until there are six, so the list is never one or two lines.
+// 우리 지역: where the reader actually gets about. A 특별시, 광역시, 세종 or 제주 resident gets that city's own 구 and 군
+// (within 40 km, so 인천's far islands stay out); anyone in a 도 gets the places within 35 km of home, across 시도
+// borders, named after their own 시 or 군. Either way at least six where there are: the nearest within 60 km are added
+// when the city is small (an island such as 제주 keeps its own few rather than reach over the sea).
+const METRO = new Set(["서울", "부산", "대구", "인천", "대전", "울산", "세종", "제주"]);
+const cityOf = (r: Region) => (METRO.has(r.sido) ? r.sido : r.name.startsWith("광주 ") ? "광주" : null);
 export function localPlaces(all: Scored[], home: Region, min = 6): { list: Scored[]; area: string; mixed: boolean } {
   const list = ranked(all);
-  const own = list.filter((r) => r.sido === home.sido);
-  if (own.length >= min) return { list: own, area: home.sido, mixed: false };
-  const near = list.filter((r) => r.sido !== home.sido).sort((a, b) => a.km - b.km).slice(0, min - own.length);
-  return { list: [...own, ...near].sort(order), area: `${home.sido} 근처`, mixed: true };
+  const city = cityOf(home);
+  const own = city ? list.filter((r) => cityOf(r) === city && (r.km <= 40 || r.code === home.code)) : list.filter((r) => r.km <= 35 || r.code === home.code);
+  const near = list.filter((r) => !own.includes(r) && r.km <= 60).sort((a, b) => a.km - b.km).slice(0, Math.max(0, min - own.length));
+  const out = [...own, ...near].sort(order);
+  const area = city && !near.length ? city : `${city ?? home.name.split(" ")[0]} 근처`;
+  return { list: out, area, mixed: new Set(out.map((r) => r.sido)).size > 1 || !city };
 }
 
 export function rankOf(all: Scored[], code: string): { rank: number; of: number } | null {
@@ -265,7 +279,7 @@ function groundReason(r: Scored, e: number): string {
     return `한 해 평균 기온이 ${c.temp.toFixed(1)}도인 따뜻한 곳이에요`;
   }
   if (e === 2) return `논밭이 땅의 ${Math.round(u.farm)}%예요`;
-  if (e === 3) return u.factory >= 5 ? `공장 땅이 ${Math.round(u.factory)}%예요` : "바위산이 많아요";
+  if (e === 3) return u.factory >= 8 ? `공장과 일터 땅이 ${Math.round(u.factory)}%로 쇠를 다루는 곳이에요` : l.rock >= 10 ? `가파른 바위 비탈이 땅의 ${l.rock}%예요` : "단단한 땅과 일터가 고루 있어요";
   if (l.dam.length) return `${l.dam.join(", ")}가 있어요`;
   if (l.sea >= 10) return "바다에 닿아 있어요";
   if (waterOf(l) === 0.6 * pRain(c.rain)) return `비가 한 해 ${Math.round(c.rain).toLocaleString()}mm 오는 촉촉한 곳이에요`;
@@ -449,10 +463,10 @@ function dongPctOf(d: DongData): DongPct {
 }
 function dongWhy(row: DongRow, e: number): string {
   const [, mt, top, rock, flat, sea, flow, river] = row;
-  if (e === 0) return top >= 150 ? `산자락 동네예요. 가장 높은 곳이 ${top}m쯤이에요` : `언덕이 땅의 ${mt}%예요`;
+  if (e === 0) return top >= 150 ? `산자락 동네예요. 가장 높은 곳이 ${top}m쯤이에요` : mt >= 10 ? `언덕이 땅의 ${mt}%예요` : "나무와 공원이 기댈 만한 동네예요";
   if (e === 1) return "볕과 불빛이 도는 동네예요";
-  if (e === 2) return `평평한 땅이 ${flat}%예요`;
-  if (e === 3) return `가파른 바위 비탈이 ${rock}%예요`;
+  if (e === 2) return flat >= 10 ? `평평한 땅이 ${flat}%예요` : "흙을 밟을 만한 너른 땅이 있어요";
+  if (e === 3) return rock >= 10 ? `가파른 바위 비탈이 ${rock}%예요` : "일터와 단단한 땅이 모인 쪽이에요";
   if (sea >= 10) return "바다에 닿아 있어요";
   if (river >= 1 || flow >= 10000) return "큰 강이 곁을 흘러요";
   return flow >= 100 ? "물길이 모여 흘러요" : "물기가 도는 동네예요";

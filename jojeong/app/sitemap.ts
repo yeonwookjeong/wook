@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/samjae", 0.6),
     page("/sinsal", 0.7),
     page("/myeongdang", 0.7),
+    page("/yaksok", 0.6),
     page("/ranking", 0.7),
     page("/column", 0.7),
     page("/news", 0.4),
