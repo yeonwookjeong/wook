@@ -253,6 +253,8 @@ export function localPlaces(all: Scored[], home: Region, min = 6): { list: Score
   const city = cityOf(home);
   const own = city ? list.filter((r) => cityOf(r) === city && (r.km <= 40 || r.code === home.code)) : list.filter((r) => r.km <= 35 || r.code === home.code);
   const near = list.filter((r) => !own.includes(r) && r.km <= 60).sort((a, b) => a.km - b.km).slice(0, Math.max(0, min - own.length));
+  // An island far from everything (울릉) still gets a few to compare with, over the sea.
+  if (own.length + near.length < 2) near.push(...list.filter((r) => !own.includes(r)).sort((a, b) => a.km - b.km).slice(0, min - own.length));
   const out = [...own, ...near].sort(order);
   const area = city && !near.length ? city : `${city ?? home.name.split(" ")[0]} 근처`;
   return { list: out, area, mixed: new Set(out.map((r) => r.sido)).size > 1 || !city };
@@ -310,7 +312,8 @@ export function whyOf(r: Scored, n: Need): string[] {
   if (!r.ground) return [];
   const g = r.ground;
   const w = weightsOf(n);
-  const gives = [0, 1, 2, 3, 4].filter((e) => w[e] > 0 && g[e] >= 0.4).sort((a, b) => w[b] - w[a] || g[b] - g[a]);
+  // Led by what actually lifted this place most (weight times strength), so a place first for its 희신 says so.
+  const gives = [0, 1, 2, 3, 4].filter((e) => w[e] > 0 && g[e] >= 0.4).sort((a, b) => w[b] * g[b] - w[a] * g[a]);
   const out: string[] = [];
   const say = (e: number) =>
     `${e === n.yong ? "가장 필요한" : e === n.hee ? "두 번째로 필요한" : "도움이 되는"} ${elName(e)} 기운이 넉넉한 땅이에요. ${groundReason(r, e)}`;
@@ -318,6 +321,7 @@ export function whyOf(r: Scored, n: Need): string[] {
   else out.push(`필요한 ${elName(n.yong)} 기운이 조금 드는 무난한 땅이에요`);
   if (r.baesan) out.push(LAND[r.code]?.dam.length ? `산과 ${LAND[r.code].dam.join(", ")}가 함께 있는 배산임수 자리라 기운이 모여요` : "산과 물이 함께 있는 배산임수 자리라 기운이 모여요");
   else if (gives[1] !== undefined) out.push(say(gives[1]));
+  if (g[n.gi] <= 0.2 && out.length < 3) out.push(`넘치면 버거운 ${elName(n.gi)} 기운은 적어서 편안한 곳이에요`);
   if (g[n.gi] >= 0.7) out.push(`다만 넘치면 버거운 ${elName(n.gi)} 기운도 센 곳이에요. ${groundReason(r, n.gi)}`);
   if (spaOf(r) >= 5) out.push(`온천이 ${spaOf(r)}곳 있어 물과 불이 만나는 동네예요`);
   return out;
