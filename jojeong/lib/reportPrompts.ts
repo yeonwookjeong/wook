@@ -135,6 +135,11 @@ const summaryOf = (rows: string) => `- 마지막 장을 다 쓴 뒤, 아래 요�
 ## [한눈에] 이 보고서를 한 줄로 담은 헤드라인
 ${rows}
 - 요약은 앞 장에서 한 말과 어긋나지 않게, 새 내용 없이 앞 장을 압축한다.`;
+// 평생 사주 5장 (대표님 12/1, 후기 "직업적인 부분이 좀 더 자세했으면"): the big picture of work stays, plus the one
+// role this chart shines in with two jobs of today; the rest of the job report (roles 2 and 3, company or own,
+// when to move) stays the job report's, and the chapter says where it goes on.
+const LIFE_WORK = `- 5장 '어떤 일을 해야 잘 풀릴까': 큰 틀의 일하는 방식에 더해, 이 사람이 맡으면 빛나는 역할 하나를 행동으로 그린 한 문장으로 쓴다(예: "흩어진 일을 모아 판을 굴리는 사람"). 역할은 가장 강한 기운에서 나온다. 그 역할이 쓰이는 요즘 직업을 두 개 예로 들고, 왜 이 사람에게 맞는지 사주를 쉬운 말로 한 번 짚는다. 역할 2·3순위, 회사형과 독립형, 옮기기 좋은 때는 쓰지 않는다(직업 보고서의 몫).
+- 5장 마지막 줄은 이 문장으로 끝낸다: "어울리는 일 세 가지, 회사형일까 독립형일까, 옮기기 좋은 때는 '직업, 적성'에서 이어 풀어 드려요."`;
 const SUMMARY_LIFE = summaryOf(`[한 줄 요약] 이 사람을 한 문장으로
 [돈] 평생 돈이 들어오는 방식
 [일] 가장 빛나는 일의 모양
@@ -167,7 +172,7 @@ const GUNGHAP_V8 = `${FOCUS.gunghap}
 ${SUMMARY_PAIR}`;
 const FOCUS_V8: Partial<Record<ProductId, string>> = {
   ...FOCUS_V7,
-  pyeongsaeng: `${FOCUS_V7.pyeongsaeng}\n${SUMMARY_LIFE}`,
+  pyeongsaeng: `${FOCUS_V7.pyeongsaeng}\n${LIFE_WORK}\n${SUMMARY_LIFE}`,
   yeonae: `${FOCUS_V7.yeonae}\n${SUMMARY_LOVE}`,
   yeonun: `${FOCUS_V7.yeonun}\n${SUMMARY_YEAR}`,
   gunghap: GUNGHAP_V8,
