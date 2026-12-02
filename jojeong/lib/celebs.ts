@@ -1,4 +1,5 @@
 import RAW from "./celebs.json";
+import KEEP_LIST from "./celebKeep.json";
 import POP from "./celebPop.json";
 import { gunghapScore } from "./couple";
 import type { Person } from "./pairToken";
@@ -35,6 +36,10 @@ const NOTE: Record<string, string> = {
   "엄정화/1969": "", "아이유/1993": "가수", "박성훈/2002": "ENHYPEN", "에반/2001": "", "지석진/1966": "", "김정민/1968": "", "박준형/1969": "god", "허가윤/1990": "포미닛", "오연서/1987": "", "제시/1988": "", "박재범/1987": "",
 };
 const ROWS = RAW as unknown as [string, number, string, number, number, number, number, number, number, number][];
+// Only names people know (대표님 12/02: 안 유명한 사람들을 없애고 온전한 순위), lib/celebKeep.json, built 2026-12-02: the
+// first 1,200 of the Wikidata list (250 for a name known only as an athlete or mostly abroad), anyone with a 한국어
+// 위키백과 article of 40,000 bytes or more, the hand-picked 방송·유튜버 rows, and the kings. Ranked lists are by score alone.
+const KEEP = new Set(KEEP_LIST as string[]);
 const EXTRA = new Set(EXTRA_ROWS.map(([name, year]) => `${name}/${year}`));
 const CELEBS: Celeb[] = [
   ...ROWS.map(([name, bits, note, year, ys, yb, ms, mb, ds, db], fame) => ({
@@ -57,7 +62,7 @@ const CELEBS: Celeb[] = [
     key: `${name}/${year}/extra`,
   })),
 ]
-  .filter((c) => !EXCLUDE.has(c.key) && !(EXTRA.has(c.key)))
+  .filter((c) => !EXCLUDE.has(c.key) && !EXTRA.has(c.key) && KEEP.has(c.key.replace(/\/extra$/, "")))
   .sort((a, b) => a.fame - b.fame);
 export const CELEB_COUNT = CELEBS.length;
 
@@ -199,15 +204,15 @@ export function starBoard(me: Pillars): StarBoard {
     .map(({ c, same }) => ({ ...hit(c), same }));
   const scored = CELEBS.map((c) => ({ c, score: gunghapScore(asPerson(me), asPerson(c.p), "친구") }));
   // 백년지기 and above, the best-known first: 차은우 as a 백년지기 says more than an unknown name as 천생연분.
-  // 백년지기 and above: the 30 best-known, then the highest score first (대표님 12/02: 1위가 가장 잘 맞는 사람이어야),
-  // the better known first among equal scores; one varied tie per line.
+  // 백년지기 and above by score alone (대표님 12/02: 1위가 가장 잘 맞는 사람이어야), the better known first among equal
+  // scores; one varied tie per line.
   const best = varied(
     me,
     scored
-      .filter((x) => x.score >= 85)
-      .sort(byKnown)
-      .slice(0, 30)
-      .sort((a, b) => b.score - a.score || byKnown(a, b)),
+      // The kings stay in the 같은 일주 list but not in a ranking of people to get along with today.
+      .filter((x) => x.score >= 85 && !x.c.tags.includes("역사 인물"))
+      .sort((a, b) => b.score - a.score || byKnown(a, b))
+      .slice(0, 30),
   ).map(({ c, score, why }) => ({ ...hit(c), score, title: titleOf(score), pct: topPct(score), why }));
   const worst = scored
     .filter((x) => x.score <= 63)
