@@ -72,6 +72,8 @@ const EXCLUDE = new Set([
   "기성용/1989",
   "심석희/1997",
   "MC몽/1979",
+  // a president's spouse (politics stays out, like the politicians).
+  "김정숙/1954",
 ]);
 // The name people know (Wikidata gives the legal or English-order label) and the group they are known for
 // (Wikidata's first membership is sometimes a sub-unit or a one-off project).
