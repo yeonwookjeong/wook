@@ -53,7 +53,7 @@ export default async function StarPage() {
         </section>
       )}
       <p className="mt-10 text-center text-[11.5px] leading-relaxed text-ink-soft/80">
-        유명인의 생일은 위키데이터 공개 자료이옵니다. 태어난 시가 알려지지 않아 여섯 글자로만 보았고, 재미로 보는 궁합이옵니다.
+        유명인의 생일은 위키데이터와 위키백과의 공개 자료이옵니다. 태어난 시가 알려지지 않아 여섯 글자로만 보았고, 재미로 보는 궁합이옵니다.
         <br />
         목록에서 빼 달라는 요청은 문의하기로 주시면 바로 내리옵니다.
       </p>
