@@ -1,12 +1,11 @@
 "use client";
 
-import Link from "next/link";
-import { useState } from "react";
-import type { CelebTag, Hit, StarBoard as Board } from "@/lib/celebs";
+import { useRef, useState } from "react";
+import { searchMatchAction } from "@/app/star/actions";
+import type { Hit, StarBoard as Board } from "@/lib/celebs";
 
 // 나와 같은 일주 유명인 (대표님 11/20: 같은 일주가 본 놀이, 궁합은 연결 상품): same 일주 first, then 사주 쌍둥이,
-// then the ten best 궁합 as a taste (대표님 12/02: TOP 10, "궁합" 말 대신 잘 통하는) and the paid 궁합 report. One set of category tabs. Names only, never a photo.
-const TABS: ("전체" | CelebTag)[] = ["전체", "아이돌", "배우", "가수", "방송·유튜버", "운동선수", "역사 인물"];
+// then the ten best 궁합 as a taste (대표님 12/02: TOP 10, "궁합" 말 대신 잘 통하는) and the paid 궁합 report. One name search, no category tabs. Names only, never a photo.
 
 const sub = (h: Hit) => [h.tags.includes("역사 인물") ? h.note : h.note || h.tags[0], h.tags.includes("역사 인물") ? "" : `${h.year}년생`].filter(Boolean).join(", ");
 
@@ -58,19 +57,63 @@ function Ranked({ list, n, foe }: { list: Hit[]; n: number; foe?: boolean }) {
   );
 }
 
+// 이름으로 찾아 나와 얼마나 잘 맞는지 (대표님 12/02): type a name, the five best-known matches each with the title,
+// 상위 or 하위 n%, and one line of why.
+function MatchSearch() {
+  const [q, setQ] = useState("");
+  const [found, setFound] = useState<Hit[] | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  return (
+    <section className="mt-6">
+      <h2 className="font-myeongjo text-[19px] font-extrabold">좋아하는 유명인과 나는 얼마나 잘 맞을까</h2>
+      <input
+        type="search"
+        value={q}
+        placeholder="유명인 이름을 넣어 보시옵소서"
+        aria-label="유명인 이름"
+        onChange={(e) => {
+          const v = e.target.value;
+          setQ(v);
+          if (timer.current) clearTimeout(timer.current);
+          if (!v.trim()) return setFound(null);
+          timer.current = setTimeout(() => searchMatchAction(v).then(setFound).catch(() => setFound([])), 250);
+        }}
+        className="mt-3 w-full rounded-xl border border-gold/40 bg-white px-4 py-3 text-[16px] text-ink outline-none placeholder:text-ink-soft/60 focus:border-seal"
+      />
+      {found && (
+        <ul className="mt-2 flex flex-col gap-2">
+          {found.length === 0 && <li className="px-1 text-[13px] text-ink-soft">이 이름은 명단에서 찾지 못했사옵니다.</li>}
+          {found.map((h) => (
+            <li key={`${h.name}-${h.year}`} className="rounded-[14px] bg-[#fffaf0] px-4 py-3 shadow-[inset_0_0_0_1px_rgb(134_96_26/0.16)]">
+              <div className="flex items-baseline gap-2">
+                <b className="text-[16px]">{h.name}</b>
+                <span className="text-[12px] text-ink-soft">{sub(h)}</span>
+                <span className={`ml-auto shrink-0 rounded-md px-2 py-0.5 font-myeongjo text-[12.5px] font-extrabold ${h.low ? "bg-ink/10 text-ink" : h.title === "천생연분" ? "bg-seal text-white" : "bg-gold/15 text-gold"}`}>{h.title}</span>
+              </div>
+              <p className="mt-1 text-[12.5px] leading-snug text-ink-soft">
+                <b className={h.low ? "text-ink" : "text-seal"}>
+                  {h.low ? "하위" : "상위"} {h.pct}%
+                </b>
+                {h.why && h.why.length > 0 && `, ${h.why.join(", ")}`}
+              </p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
 export default function StarBoard({ board, ilju, letters }: { board: Board; ilju: string; letters: { label: string; ch: string }[] }) {
-  const [tab, setTab] = useState<(typeof TABS)[number]>("전체");
   const [nSame, setNSame] = useState(30);
   const [nTwin, setNTwin] = useState(8);
-  const pick = (l: Hit[]) => (tab === "전체" ? l : l.filter((h) => h.tags.includes(tab)));
-  const best = pick(board.best);
-  const same = pick(board.sameIlju);
-  const twins = pick(board.twins);
-  const choose = (t: (typeof TABS)[number]) => {
-    setTab(t);
-    setNSame(30);
-    setNTwin(8);
-  };
+  // Numbered by the score itself (대표님 12/02: 1위가 가장 잘 맞는 사람이어야): the 100 best-known at 백년지기 and
+  // above, then the highest score first, the better known first among equal scores (sort is stable).
+  const best = board.best
+    .slice(0, 100)
+    .sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
+  const same = board.sameIlju;
+  const twins = board.twins;
 
   return (
     <div className="mt-6">
@@ -88,20 +131,8 @@ export default function StarBoard({ board, ilju, letters }: { board: Board; ilju
         <p className="mt-3 text-[12px] text-ink-soft">태어난 시 없이 여섯 글자로 맞대어 보았사옵니다</p>
       </section>
 
-      <div className="sticky top-0 z-10 -mx-4 mt-5 overflow-x-auto bg-hanji/95 px-4 py-2 backdrop-blur [scrollbar-width:none]">
-        <div className="flex w-max gap-1.5">
-          {TABS.map((t) => (
-            <button
-              key={t}
-              type="button"
-              onClick={() => choose(t)}
-              className={`rounded-full px-3.5 py-1.5 text-[13px] font-bold ${tab === t ? "bg-ink text-white" : "bg-white/70 text-ink-soft shadow-[inset_0_0_0_1px_rgb(134_96_26/0.25)]"}`}
-            >
-              {t}
-            </button>
-          ))}
-        </div>
-      </div>
+      {/* One search box instead of category tabs (대표님 12/02: 검색창이 있으면 나눌 필요 없다). */}
+      <MatchSearch />
 
       <section className="mt-4">
         <h2 className="font-myeongjo text-[19px] font-extrabold">
@@ -167,16 +198,6 @@ export default function StarBoard({ board, ilju, letters }: { board: Board; ilju
         벗에게 보내기
       </button>
 
-      <section className="mt-6 rounded-[14px] bg-[#1d2a3a] px-5 py-5 text-center text-[#f3e3b8]">
-        <p className="font-myeongjo text-[17px] font-extrabold">유명인 말고, 내 사람과는 어떨까</p>
-        <p className="mt-1.5 text-[13px] leading-relaxed text-[#f3e3b8]/80">
-          두 사람의 생일을 나란히 놓고
-          <br />왜 끌리고 어디서 부딪히는지 풀어 드리옵니다
-        </p>
-        <Link href="/reports/gunghap" className="mt-3 inline-block rounded-full bg-[#f3e3b8] px-5 py-2.5 text-[14px] font-extrabold text-[#1d2a3a]">
-          궁합 보기
-        </Link>
-      </section>
     </div>
   );
 }

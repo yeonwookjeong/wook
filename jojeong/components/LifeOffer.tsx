@@ -10,20 +10,33 @@ export default function LifeOffer({
   price,
   regular,
   reviews,
+  product = "평생 사주",
+  hanja = "命 書",
+  head = "잠긴 이유와 시기, 이 사주로 13장에 걸쳐 풀어 드려요",
+  line = "나는 어떤 사람인지부터 앞으로 10년, 꼭 잡아야 할 기회까지",
+  cta = "평생 사주 이어 보기",
 }: {
   href: string;
   price: number;
   regular?: number | null;
   reviews: HomeReview[];
+  // The same card for another report (the 궁합 at the end of /star, 대표님 12/02).
+  product?: string;
+  hanja?: string;
+  head?: string;
+  line?: string;
+  cta?: string;
 }) {
-  // Only the life report's own reviews: another report's words (a 궁합 about a fight) do not sell this one.
-  const picks = reviews.filter((r) => r.product === "평생 사주" && r.text.length <= SHORT).slice(0, 2);
+  // Only this report's own reviews: another report's words (a 궁합 about a fight) do not sell this one.
+  const picks = reviews.filter((r) => r.product === product && r.text.length <= SHORT).slice(0, 2);
   const won = (n: number) => `${n.toLocaleString("ko-KR")}원`;
   return (
     <div className="doc-paper mt-4 px-5 py-4">
-      <span className="block text-[12px] font-bold text-seal">命 書, 평생 사주</span>
-      <b className="mt-1 block font-myeongjo text-lg leading-snug">잠긴 이유와 시기, 이 사주로 13장에 걸쳐 풀어 드려요</b>
-      <span className="mt-1 block text-[13px] text-ink-soft">나는 어떤 사람인지부터 앞으로 10년, 꼭 잡아야 할 기회까지</span>
+      <span className="block text-[12px] font-bold text-seal">
+        {hanja}, {product}
+      </span>
+      <b className="mt-1 block font-myeongjo text-lg leading-snug">{head}</b>
+      <span className="mt-1 block text-[13px] text-ink-soft">{line}</span>
       {picks.length > 0 && (
         <ul className="mt-3 grid gap-1.5">
           {picks.map((r, i) => (
@@ -38,7 +51,7 @@ export default function LifeOffer({
         href={href}
         className="mt-3 flex items-center justify-between rounded-2xl bg-seal px-4 py-3 font-myeongjo text-hanji shadow-[0_4px_0_#7d1a14]"
       >
-        <span className="text-[15px] font-extrabold">평생 사주 이어 보기</span>
+        <span className="text-[15px] font-extrabold">{cta}</span>
         <span className="flex items-baseline gap-1.5">
           {regular && regular > price && <s className="text-[12px] text-hanji/70">{won(regular)}</s>}
           <b className="text-[17px] tabular-nums">{won(price)}</b>

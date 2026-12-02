@@ -32,7 +32,7 @@ const NAME: Record<string, string> = { "제니 김/1996": "제니", "티파니 �
 const NOTE: Record<string, string> = {
   "보아/1986": "", "모모/1996": "트와이스", "티파니 영/1989": "소녀시대", "전소미/2001": "아이오아이", "공민지/1994": "2NE1",
   "이하이/1996": "", "조미연/1997": "아이들", "김희철/1983": "슈퍼주니어", "방찬/1997": "스트레이 키즈", "소연/1987": "티아라",
-  "엄정화/1969": "", "허가윤/1990": "포미닛", "오연서/1987": "", "제시/1988": "", "박재범/1987": "",
+  "엄정화/1969": "", "아이유/1993": "가수", "허가윤/1990": "포미닛", "오연서/1987": "", "제시/1988": "", "박재범/1987": "",
 };
 const ROWS = RAW as unknown as [string, number, string, number, number, number, number, number, number, number][];
 const EXTRA = new Set(EXTRA_ROWS.map(([name, year]) => `${name}/${year}`));
@@ -118,8 +118,24 @@ export const sameLetters = (a: Pillars, b: Pillars) => {
   return x.reduce((n: number, v, i) => n + (v === y[i] ? 1 : 0), 0);
 };
 
-export type Hit = { name: string; tags: CelebTag[]; note: string; year: number; score?: number; title?: string; pct?: number; why?: string[]; same?: number };
+export type Hit = { name: string; tags: CelebTag[]; note: string; year: number; score?: number; title?: string; pct?: number; why?: string[]; same?: number; low?: boolean };
 const hit = (c: Celeb): Hit => ({ name: c.name, tags: c.tags, note: c.note, year: c.year });
+
+// 이름으로 찾아 나와 얼마나 잘 맞는지 (대표님 12/02): the names that start with or hold what was typed, the better known
+// first, each with its title and where it stands among real pairs (상위 n%, or 하위 n% for a pair that grinds).
+export function searchMatch(me: Pillars, q: string, n = 5): Hit[] {
+  const t = q.replace(/\s+/g, "").toLowerCase();
+  if (!t) return [];
+  const norm = (c: Celeb) => c.name.replace(/\s+/g, "").toLowerCase();
+  return CELEBS.filter((c) => norm(c).includes(t))
+    .sort((a, b) => Number(!norm(a).startsWith(t)) - Number(!norm(b).startsWith(t)) || known(a) - known(b))
+    .slice(0, n)
+    .map((c) => {
+      const score = gunghapScore(asPerson(me), asPerson(c.p), "친구");
+      const foe = foeOf(score);
+      return { ...hit(c), score, title: foe ?? titleOf(score), pct: foe ? bottomPct(score) : topPct(score), low: Boolean(foe), why: foe ? clashes(me, c.p) : reasons(me, c.p) };
+    });
+}
 
 export type StarBoard = {
   sameIlju: Hit[]; // same day pillar, most known first
