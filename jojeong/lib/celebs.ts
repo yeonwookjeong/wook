@@ -3,6 +3,7 @@ import POP from "./celebPop.json";
 import { gunghapScore } from "./couple";
 import type { Person } from "./pairToken";
 import { halfCombine } from "./rels";
+import { EXTRA_ROWS, extraPillars } from "./celebsExtra";
 import { matchPillars, type Pillars } from "./saju";
 
 // 나와 같은 일주 유명인 (2026-11-17 대표님): public figures' six letters (scripts/celebs.mts, Wikidata), matched with
@@ -10,20 +11,54 @@ import { matchPillars, type Pillars } from "./saju";
 // (lib/couple.ts, as friends: no hour, no spouse star) placed among real pairs as 상위 n%, with a title.
 // No photos: a name with a birth year and a field, nothing more.
 
-export const CELEB_TAGS = ["아이돌", "배우", "가수", "운동선수", "역사 인물"] as const;
+export const CELEB_TAGS = ["아이돌", "배우", "가수", "운동선수", "역사 인물", "방송·유튜버"] as const;
 export type CelebTag = (typeof CELEB_TAGS)[number];
 
-export type Celeb = { name: string; tags: CelebTag[]; note: string; year: number; p: Pillars; fame: number };
+export type Celeb = { name: string; tags: CelebTag[]; note: string; year: number; p: Pillars; fame: number; key: string };
 
+// Left out (대표님 12/02): anyone with a criminal conviction or fine (drugs, drunk driving, sex crimes, gambling, fraud
+// and the like; MC몽 for 공무집행방해). Controversy without a conviction stays in. "Same 일주 as" is a light game.
+const EXCLUDE = new Set([
+  "승리/1990", "정준영/1989", "최종훈/1990", "태일/1994", "유아인/1986", "김호중/1991", "박유천/1986", "강인/1985", "남태현/1994",
+  "버벌진트/1980", "오재원/1985", "신정환/1975", "이서원/1997", "길/1977", "호란/1979", "비아이/1996", "T.O.P/1987", "곽도원/1974",
+  "신혜성/1979", "이루/1983", "안재욱/1971", "장미인애/1984", "양현석/1970", "강정호/1987", "황의조/1992", "하정우/1978", "전인권/1954",
+  "이경영/1960", "최민수/1962", "엄태웅/1974", "MC몽/1979",
+  // Politics stays out entirely: a president's spouse, and office or party found in Wikidata.
+  "김정숙/1954", "이용/1978", "진종오/1979", "정은경/1965", "김응용/1941",
+]);
+// The name people know (Wikidata gives the legal or English-order label) and the group they are known for
+// (Wikidata's first membership is sometimes a sub-unit or a one-off project).
+const NAME: Record<string, string> = { "제니 김/1996": "제니", "티파니 영/1989": "티파니", "김남준/1994": "RM", "박산다라/1984": "산다라박" };
+const NOTE: Record<string, string> = {
+  "보아/1986": "", "모모/1996": "트와이스", "티파니 영/1989": "소녀시대", "전소미/2001": "아이오아이", "공민지/1994": "2NE1",
+  "이하이/1996": "", "조미연/1997": "아이들", "김희철/1983": "슈퍼주니어", "방찬/1997": "스트레이 키즈", "소연/1987": "티아라",
+  "엄정화/1969": "", "허가윤/1990": "포미닛", "오연서/1987": "", "제시/1988": "", "박재범/1987": "",
+};
 const ROWS = RAW as unknown as [string, number, string, number, number, number, number, number, number, number][];
-const CELEBS: Celeb[] = ROWS.map(([name, bits, note, year, ys, yb, ms, mb, ds, db], fame) => ({
-  name,
-  tags: CELEB_TAGS.filter((_, i) => bits & (1 << i)),
-  note,
-  year,
-  p: { yearStem: ys, yearBranch: yb, monthStem: ms, monthBranch: mb, dayStem: ds, dayBranch: db, hourBranch: null },
-  fame,
-}));
+const EXTRA = new Set(EXTRA_ROWS.map(([name, year]) => `${name}/${year}`));
+const CELEBS: Celeb[] = [
+  ...ROWS.map(([name, bits, note, year, ys, yb, ms, mb, ds, db], fame) => ({
+    name: NAME[`${name}/${year}`] ?? name,
+    tags: CELEB_TAGS.filter((_, i) => bits & (1 << i)),
+    note: NOTE[`${name}/${year}`] ?? note.replace(/\s*\(.*\)$/, ""),
+    year,
+    p: { yearStem: ys, yearBranch: yb, monthStem: ms, monthBranch: mb, dayStem: ds, dayBranch: db, hourBranch: null },
+    fame,
+    key: `${name}/${year}`,
+  })),
+  // Just ahead of the row already at their rank.
+  ...EXTRA_ROWS.map(([name, year, month, day, bits, note, rank]) => ({
+    name,
+    tags: CELEB_TAGS.filter((_, i) => bits & (1 << i)),
+    note,
+    year,
+    p: extraPillars(year, month, day),
+    fame: rank - 0.5,
+    key: `${name}/${year}/extra`,
+  })),
+]
+  .filter((c) => !EXCLUDE.has(c.key) && !(EXTRA.has(c.key)))
+  .sort((a, b) => a.fame - b.fame);
 export const CELEB_COUNT = CELEBS.length;
 
 const asPerson = (pillars: Pillars) => ({ name: "", pillars, gender: null, birthYear: null, daeun: [] }) as unknown as Person;
@@ -93,22 +128,33 @@ export type StarBoard = {
   worst: Hit[]; // 티격태격 and below, most known first
 };
 
+// How well known, for ordering: the list comes in Wikidata's order (how many language editions have the page), which
+// lifts footballers well past where Korean readers would put them (기유일주 opened with 윤석영). Outside the very top,
+// a name that is only an athlete (or mostly known abroad) counts as four times further down (대표님 11/21, 공개 전 손보기).
+const ATHLETE_ONLY = (c: Celeb) => c.tags.length === 1 && c.tags[0] === "운동선수";
+// A spaced name with no group (제나 우슈코비츠, 스티븐 연) is mostly known abroad: pushed down the same way.
+const ABROAD = (c: Celeb) => c.name.includes(" ") && !c.note;
+const known = (c: Celeb) => ((ATHLETE_ONLY(c) || ABROAD(c)) && c.fame >= 40 ? c.fame * 4 : c.fame);
+const byKnown = (a: { c: Celeb }, b: { c: Celeb }) => known(a.c) - known(b.c);
+
 export function starBoard(me: Pillars): StarBoard {
-  const sameIlju = CELEBS.filter((c) => c.p.dayStem === me.dayStem && c.p.dayBranch === me.dayBranch).map(hit);
+  const sameIlju = CELEBS.filter((c) => c.p.dayStem === me.dayStem && c.p.dayBranch === me.dayBranch)
+    .sort((a, b) => known(a) - known(b))
+    .map(hit);
   const twins = CELEBS.map((c) => ({ c, same: sameLetters(me, c.p) }))
     .filter((x) => x.same >= 4)
-    .sort((a, b) => b.same - a.same || a.c.fame - b.c.fame)
+    .sort((a, b) => b.same - a.same || byKnown(a, b))
     .map(({ c, same }) => ({ ...hit(c), same }));
   const scored = CELEBS.map((c) => ({ c, score: gunghapScore(asPerson(me), asPerson(c.p), "친구") }));
   // 백년지기 and above, the best-known first: 차은우 as a 백년지기 says more than an unknown name as 천생연분.
   const best = scored
     .filter((x) => x.score >= 85)
-    .sort((a, b) => a.c.fame - b.c.fame)
+    .sort(byKnown)
     .slice(0, 300)
     .map(({ c, score }) => ({ ...hit(c), score, title: titleOf(score), pct: topPct(score), why: reasons(me, c.p) }));
   const worst = scored
     .filter((x) => x.score <= 63)
-    .sort((a, b) => a.c.fame - b.c.fame)
+    .sort(byKnown)
     .slice(0, 300)
     .map(({ c, score }) => ({ ...hit(c), score, title: foeOf(score)!, pct: bottomPct(score), why: clashes(me, c.p) }));
   return { sameIlju, twins, best, worst };

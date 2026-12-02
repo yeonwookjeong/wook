@@ -12,8 +12,6 @@ export const metadata: Metadata = {
   title: "나와 같은 일주 유명인, 아이돌 배우 운동선수 가운데 나와 같은 날 기둥",
   description: "생일만 넣으면 나와 같은 일주로 태어난 아이돌, 배우, 가수, 운동선수, 역사 인물을 찾아 드려요. 여섯 글자 가운데 넷 이상 같은 사주 쌍둥이도 보여 드려요.",
   alternates: { canonical: "/star" },
-  // 대표님 시험 기간 (11/17): 메뉴와 사이트맵에 없고 검색에도 안 나오게. 공개할 때 지운다.
-  robots: { index: false, follow: false },
 };
 
 export default async function StarPage() {
@@ -53,7 +51,7 @@ export default async function StarPage() {
         </section>
       )}
       <p className="mt-10 text-center text-[11.5px] leading-relaxed text-ink-soft/80">
-        유명인의 생일은 위키데이터 공개 자료이옵니다. 태어난 시가 알려지지 않아 여섯 글자로만 보았고, 재미로 보는 궁합이옵니다.
+        유명인의 생일은 위키데이터와 위키백과의 공개 자료이옵니다. 태어난 시가 알려지지 않아 여섯 글자로만 보았고, 재미로 보는 궁합이옵니다.
         <br />
         목록에서 빼 달라는 요청은 문의하기로 주시면 바로 내리옵니다.
       </p>

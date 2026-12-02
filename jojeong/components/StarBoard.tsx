@@ -5,10 +5,16 @@ import { useState } from "react";
 import type { CelebTag, Hit, StarBoard as Board } from "@/lib/celebs";
 
 // 나와 같은 일주 유명인 (대표님 11/20: 같은 일주가 본 놀이, 궁합은 연결 상품): same 일주 first, then 사주 쌍둥이,
-// then three best 궁합 as a taste and the paid 궁합 report. One set of category tabs. Names only, never a photo.
-const TABS: ("전체" | CelebTag)[] = ["전체", "아이돌", "배우", "가수", "운동선수", "역사 인물"];
+// then the ten best 궁합 as a taste (대표님 12/02: TOP 10, "궁합" 말 대신 잘 통하는) and the paid 궁합 report. One set of category tabs. Names only, never a photo.
+const TABS: ("전체" | CelebTag)[] = ["전체", "아이돌", "배우", "가수", "방송·유튜버", "운동선수", "역사 인물"];
 
 const sub = (h: Hit) => [h.tags.includes("역사 인물") ? h.note : h.note || h.tags[0], h.tags.includes("역사 인물") ? "" : `${h.year}년생`].filter(Boolean).join(", ");
+
+// 와/과 after a name: 과 when the last syllable closes on a consonant.
+const wa = (w: string) => {
+  const c = w.charCodeAt(w.length - 1) - 0xac00;
+  return c >= 0 && c < 11172 && c % 28 ? "과" : "와";
+};
 
 function More({ shown, total, onMore }: { shown: number; total: number; onMore: () => void }) {
   if (shown >= total) return null;
@@ -140,13 +146,28 @@ export default function StarBoard({ board, ilju, letters }: { board: Board; ilju
 
       {best.length > 0 && (
         <section className="mt-9">
-          <h2 className="font-myeongjo text-[19px] font-extrabold">덤으로, 나와 궁합이 빼어난 유명인</h2>
-          <p className="mt-1 text-[13px] text-ink-soft">실제 사람 두 명을 짝지은 경우와 견주어, 상위 몇 %인지 칭호로 드리옵니다</p>
-          <Ranked list={best} n={3} />
+          <h2 className="font-myeongjo text-[19px] font-extrabold">사주로 보면 나와 잘 통하는 유명인 TOP 10</h2>
+          <p className="mt-1 text-[13px] text-ink-soft">두 분의 여섯 글자가 얼마나 잘 맞물리는지, 실제 사람 둘을 짝지은 경우와 견주어 상위 몇 %인지 드리옵니다</p>
+          <Ranked list={best} n={10} />
         </section>
       )}
 
-      <section className="mt-10 rounded-[14px] bg-[#1d2a3a] px-5 py-5 text-center text-[#f3e3b8]">
+      {/* 유입 (대표님 11/21: 완성하고 내자): the result names two famous faces, the easiest thing to pass to a friend. */}
+      <button
+        type="button"
+        onClick={() => {
+          const top = board.sameIlju.slice(0, 2).map((h) => h.name).join(", ");
+          const text = `나는 ${ilju}일주${top ? `, ${top}${wa(top)} 같은 날 기둥` : ""}. 너는 누구랑 같을까`;
+          const url = "https://www.hundosaju.com/star";
+          if (navigator.share) navigator.share({ title: "나와 같은 일주 유명인", text, url }).catch(() => {});
+          else navigator.clipboard?.writeText(`${text} ${url}`).then(() => alert("링크를 복사했사옵니다")).catch(() => {});
+        }}
+        className="mt-9 w-full rounded-xl py-3.5 font-myeongjo text-[15px] font-extrabold text-seal shadow-[inset_0_0_0_1px_rgb(179_38_30/0.4)]"
+      >
+        벗에게 보내기
+      </button>
+
+      <section className="mt-6 rounded-[14px] bg-[#1d2a3a] px-5 py-5 text-center text-[#f3e3b8]">
         <p className="font-myeongjo text-[17px] font-extrabold">유명인 말고, 내 사람과는 어떨까</p>
         <p className="mt-1.5 text-[13px] leading-relaxed text-[#f3e3b8]/80">
           두 사람의 생일을 나란히 놓고
