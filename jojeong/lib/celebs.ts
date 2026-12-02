@@ -62,15 +62,7 @@ const EXCLUDE = new Set([
   "이경영/1960",
   "최민수/1962",
   "엄태웅/1974",
-  // and public controversy without a conviction (대표님 12/02).
-  "서예지/1990",
-  "김건모/1968",
-  "박봄/1984",
-  "이재영/1996",
-  "이다영/1996",
-  "안우진/1999",
-  "기성용/1989",
-  "심석희/1997",
+  // MC몽: 공무집행방해 유죄 (대표님 12/02). Controversy without a conviction stays in (대표님 12/02: 현재 활동이면 그대로).
   "MC몽/1979",
   // a president's spouse (politics stays out, like the politicians).
   "김정숙/1954",
