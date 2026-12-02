@@ -17,7 +17,10 @@ const QUIET = ["/byeoseul", "/star", "/december", "/ask", "/pay", "/admin", "/lo
 // Shown once per visit: kept in sessionStorage, so the next visit (a new tab or a new day) shows it again.
 const SEEN = "pop-visit";
 const LAST = "pop-last";
-type Pick = "king" | "hopae";
+type Pick = "king" | "hopae" | "star";
+// A new free game goes first (대표님 12/02: 새 무료 콘텐츠면 팝업도): 같은 일주 유명인 to everyone once, then the two in turn.
+const STAR_SEEN = "pop-star";
+const STAR_FACES = ["아이유", "지민", "쯔양", "송혜교", "박보검", "제니", "손흥민", "유재석"];
 const IMG = ["a", "g", "y", "m", "m"] as const;
 
 export default function SinsalNote({ gift }: { gift: number }) {
@@ -41,7 +44,11 @@ export default function SinsalNote({ gift }: { gift: number }) {
     try {
       last = localStorage.getItem(LAST);
     } catch {}
-    const pick: Pick = onKing ? "hopae" : last === "king" ? "hopae" : last === "hopae" ? "king" : Math.random() < 0.5 ? "hopae" : "king";
+    let starSeen = true;
+    try {
+      starSeen = Boolean(localStorage.getItem(STAR_SEEN));
+    } catch {}
+    const pick: Pick = !starSeen ? "star" : onKing ? "hopae" : last === "king" ? "hopae" : last === "hopae" ? "king" : Math.random() < 0.5 ? "hopae" : "king";
     // Right as the page opens (대표님 11/14: 홈에 들어오자마자), but never over someone typing: if a field already has
     // the cursor, this visit is skipped and the notice waits for the next one. Never over a reading on screen.
     const t = setTimeout(() => {
@@ -50,16 +57,53 @@ export default function SinsalNote({ gift }: { gift: number }) {
       if (el && /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) return;
       try {
         sessionStorage.setItem(SEEN, "1");
-        localStorage.setItem(LAST, pick);
+        if (pick === "star") localStorage.setItem(STAR_SEEN, "1");
+        else localStorage.setItem(LAST, pick);
       } catch {}
       setShow(pick);
-      trackEvent(pick === "king" ? "king_pop" : "hopae_pop");
+      trackEvent(pick === "king" ? "king_pop" : pick === "hopae" ? "hopae_pop" : "star_pop");
     }, 700);
     return () => clearTimeout(t);
   }, [path]);
   if (!show) return null;
   const close = () => setShow(null);
   const king = show === "king";
+  if (show === "star")
+    return (
+      <Modal label="나와 같은 일주 유명인" onClose={close}>
+        <div className="relative w-full animate-rise overflow-hidden rounded-3xl bg-[#0f2236] text-hanji shadow-[0_20px_50px_rgb(0_0_0/0.45),inset_0_0_0_1px_rgb(212_175_95/0.4)]">
+          <button type="button" onClick={close} aria-label="닫기" className="absolute top-2.5 right-2.5 z-10 size-8 rounded-full bg-[#0f2236]/60 text-hanji/90 backdrop-blur-sm">
+            ✕
+          </button>
+          {/* No photos of real people, ever: the picture is the names themselves on 명패. */}
+          <div className="flex flex-wrap justify-center gap-1.5 bg-[radial-gradient(circle_at_50%_30%,#3a2a14,transparent_75%)] px-6 pt-8 pb-2">
+            {STAR_FACES.map((n) => (
+              <span key={n} className="rounded-md bg-hanji/95 px-2.5 py-1 font-myeongjo text-[14px] font-extrabold text-[#0f2236] shadow-[0_3px_0_#9c7a2e]">
+                {n}
+              </span>
+            ))}
+          </div>
+          <div className="relative mt-3 px-5 pb-4 text-center">
+            <p className="font-myeongjo text-[12px] font-bold tracking-[0.3em] text-[#d4af5f]">新 着, 無 料</p>
+            <h1 className="mt-1 font-myeongjo text-[21px] leading-snug font-extrabold">나와 같은 일주로 태어난 유명인은 누구일까</h1>
+            <p className="mt-2 text-[14px] leading-relaxed break-keep text-hanji/85">
+              아이돌, 배우, 방송인, 유튜버, 운동선수 가운데 나와 태어난 날 기둥이 같은 사람을 찾아 드려요. 좋아하는 유명인 이름을 넣으면 나와 얼마나 잘 맞는지도 보여 드려요.
+            </p>
+            <Link
+              href="/star"
+              onClick={close}
+              data-autofocus
+              className="mt-4 block rounded-2xl bg-[#d4af5f] py-3 font-myeongjo text-[16px] font-extrabold text-[#0f2236] shadow-[0_5px_0_#9c7a2e]"
+            >
+              나와 같은 일주 유명인 찾기
+            </Link>
+            <button type="button" onClick={close} className="mt-3 text-[12.5px] text-hanji/60">
+              다음에 볼게요
+            </button>
+          </div>
+        </div>
+      </Modal>
+    );
   return (
     <Modal label={king ? "왕이 될 사주" : "조선 신분 감정"} onClose={close}>
       <div className="relative w-full animate-rise overflow-hidden rounded-3xl bg-[#0f2236] text-hanji shadow-[0_20px_50px_rgb(0_0_0/0.45),inset_0_0_0_1px_rgb(212_175_95/0.4)]">

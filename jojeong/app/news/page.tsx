@@ -10,6 +10,16 @@ export const metadata: Metadata = {
 // What changed on the site, newest first.
 const NEWS: { date: string; title: string; items: string[]; ask?: boolean }[] = [
   {
+    date: "2026년 12월 2일",
+    title: "새 무료 놀이, 나와 같은 일주 유명인",
+    items: [
+      "생일만 넣으면 아이돌, 배우, 가수, 방송인, 유튜버, 운동선수 가운데 나와 태어난 날 기둥이 같은 사람을 찾아 드려요.",
+      "여섯 글자 가운데 넷 이상이 같은 사주 쌍둥이와, 사주로 보면 나와 잘 통하는 유명인 TOP 10도 보여 드려요.",
+      "좋아하는 유명인 이름을 넣으면 나와 얼마나 잘 맞는지, 실제 사람 20만 쌍 가운데 상위 몇 %인지 알려 드려요.",
+      "유명인의 생일은 위키데이터와 위키백과의 공개 자료예요. 목록에서 빼 달라는 요청은 문의하기로 주시면 바로 내려요.",
+    ],
+  },
+  {
     ask: true,
     date: "2026년 10월 12일",
     title: "정 훈도에게 묻기, 정식으로 열었어요",

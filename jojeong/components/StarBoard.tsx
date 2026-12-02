@@ -65,7 +65,7 @@ function MatchSearch() {
   const [found, setFound] = useState<Hit[] | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   return (
-    <section className="mt-6">
+    <section className="mt-9">
       <h2 className="font-myeongjo text-[19px] font-extrabold">좋아하는 유명인과 나는 얼마나 잘 맞을까</h2>
       <input
         type="search"
@@ -86,10 +86,12 @@ function MatchSearch() {
           {found.length === 0 && <li className="px-1 text-[13px] text-ink-soft">이 이름은 명단에서 찾지 못했사옵니다.</li>}
           {found.map((h) => (
             <li key={`${h.name}-${h.year}`} className="rounded-[14px] bg-[#fffaf0] px-4 py-3 shadow-[inset_0_0_0_1px_rgb(134_96_26/0.16)]">
-              <div className="flex flex-wrap items-baseline gap-x-2">
-                <b className="text-[16px] break-keep">{h.name}</b>
-                <span className="text-[12px] text-ink-soft">{sub(h)}</span>
-                <span className={`ml-auto shrink-0 rounded-md px-2 py-0.5 font-myeongjo text-[12.5px] font-extrabold ${h.low ? "bg-ink/10 text-ink" : h.title === "천생연분" ? "bg-seal text-white" : "bg-gold/15 text-gold"}`}>{h.title}</span>
+              <div className="flex items-start gap-2">
+                <div className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2">
+                  <b className="text-[16px] break-keep">{h.name}</b>
+                  <span className="text-[12px] text-ink-soft">{sub(h)}</span>
+                </div>
+                <span className={`shrink-0 rounded-md px-2 py-0.5 font-myeongjo text-[12.5px] font-extrabold ${h.low ? "bg-ink/10 text-ink" : h.title === "천생연분" ? "bg-seal text-white" : "bg-gold/15 text-gold"}`}>{h.title}</span>
               </div>
               <p className="mt-1 text-[12.5px] leading-snug text-ink-soft">
                 <b className={h.low ? "text-ink" : "text-seal"}>
@@ -129,10 +131,7 @@ export default function StarBoard({ board, ilju, letters }: { board: Board; ilju
         <p className="mt-3 text-[12px] text-ink-soft">태어난 시 없이 여섯 글자로 맞대어 보았사옵니다</p>
       </section>
 
-      {/* One search box instead of category tabs (대표님 12/02: 검색창이 있으면 나눌 필요 없다). */}
-      <MatchSearch />
-
-      <section className="mt-4">
+      <section className="mt-6">
         <h2 className="font-myeongjo text-[19px] font-extrabold">
           나와 같은 {ilju}일주 유명인 <span className="text-gold">{same.length}</span>명
         </h2>
@@ -152,6 +151,17 @@ export default function StarBoard({ board, ilju, letters }: { board: Board; ilju
         <More shown={nSame} total={same.length} onMore={() => setNSame((n) => n + 30)} />
       </section>
 
+      {/* One search box instead of category tabs (대표님 12/02: 검색창이 있으면 나눌 필요 없다), after the 같은 일주 list, the main play. */}
+      <MatchSearch />
+
+      {best.length > 0 && (
+        <section className="mt-9">
+          <h2 className="font-myeongjo text-[19px] font-extrabold">사주로 보면 나와 잘 통하는 유명인 TOP 10</h2>
+          <p className="mt-1 text-[13px] text-ink-soft">두 분의 여섯 글자가 얼마나 잘 맞물리는지, 실제 사람 둘을 짝지은 경우와 견주어 상위 몇 %인지 드리옵니다</p>
+          <Ranked list={best} n={10} />
+        </section>
+      )}
+
       {twins.length > 0 && (
         <section className="mt-9">
           <h2 className="font-myeongjo text-[19px] font-extrabold">사주 쌍둥이</h2>
@@ -170,14 +180,6 @@ export default function StarBoard({ board, ilju, letters }: { board: Board; ilju
             ))}
           </ul>
           <More shown={nTwin} total={twins.length} onMore={() => setNTwin((n) => n + 8)} />
-        </section>
-      )}
-
-      {best.length > 0 && (
-        <section className="mt-9">
-          <h2 className="font-myeongjo text-[19px] font-extrabold">사주로 보면 나와 잘 통하는 유명인 TOP 10</h2>
-          <p className="mt-1 text-[13px] text-ink-soft">두 분의 여섯 글자가 얼마나 잘 맞물리는지, 실제 사람 둘을 짝지은 경우와 견주어 상위 몇 %인지 드리옵니다</p>
-          <Ranked list={best} n={10} />
         </section>
       )}
 

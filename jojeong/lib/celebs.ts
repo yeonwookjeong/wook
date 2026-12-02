@@ -28,11 +28,11 @@ const EXCLUDE = new Set([
 ]);
 // The name people know (Wikidata gives the legal or English-order label) and the group they are known for
 // (Wikidata's first membership is sometimes a sub-unit or a one-off project).
-const NAME: Record<string, string> = { "제니 김/1996": "제니", "티파니 영/1989": "티파니", "김남준/1994": "RM", "박산다라/1984": "산다라박" };
+const NAME: Record<string, string> = { "박성훈/2002": "성훈", "제니 김/1996": "제니", "티파니 영/1989": "티파니", "김남준/1994": "RM", "박산다라/1984": "산다라박" };
 const NOTE: Record<string, string> = {
   "보아/1986": "", "모모/1996": "트와이스", "티파니 영/1989": "소녀시대", "전소미/2001": "아이오아이", "공민지/1994": "2NE1",
   "이하이/1996": "", "조미연/1997": "아이들", "김희철/1983": "슈퍼주니어", "방찬/1997": "스트레이 키즈", "소연/1987": "티아라",
-  "엄정화/1969": "", "아이유/1993": "가수", "허가윤/1990": "포미닛", "오연서/1987": "", "제시/1988": "", "박재범/1987": "",
+  "엄정화/1969": "", "아이유/1993": "가수", "박성훈/2002": "ENHYPEN", "에반/2001": "", "지석진/1966": "", "김정민/1968": "", "박준형/1969": "god", "허가윤/1990": "포미닛", "오연서/1987": "", "제시/1988": "", "박재범/1987": "",
 };
 const ROWS = RAW as unknown as [string, number, string, number, number, number, number, number, number, number][];
 const EXTRA = new Set(EXTRA_ROWS.map(([name, year]) => `${name}/${year}`));
@@ -157,7 +157,8 @@ export function searchMatch(me: Pillars, q: string, n = 5): Hit[] {
   if (!t) return [];
   const norm = (c: Celeb) => c.name.replace(/\s+/g, "").toLowerCase();
   return CELEBS.filter((c) => norm(c).includes(t))
-    .sort((a, b) => Number(!norm(a).startsWith(t)) - Number(!norm(b).startsWith(t)) || known(a) - known(b))
+    // The exact name first ("승리" is not 하승리), then names that start with it, the better known first.
+    .sort((a, b) => Number(norm(a) !== t) - Number(norm(b) !== t) || Number(!norm(a).startsWith(t)) - Number(!norm(b).startsWith(t)) || known(a) - known(b))
     .slice(0, n)
     .map((c) => {
       const score = gunghapScore(asPerson(me), asPerson(c.p), "친구");
