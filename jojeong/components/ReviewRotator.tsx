@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Modal from "./Modal";
 
 type Review = { text: string; product: string; rewarded: boolean };
 
@@ -53,16 +54,8 @@ function Card({ r, onOpen }: { r: Review; onOpen: () => void }) {
 
 function Sheet({ r, onClose }: { r: Review; onClose: () => void }) {
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 sm:items-center"
-      onClick={onClose}
-    >
-      <div
-        className="relative max-h-[75vh] w-full max-w-md overflow-y-auto rounded-t-3xl bg-[#fffaf0] px-6 pb-8 pt-6 sm:rounded-3xl"
-        onClick={(e) => e.stopPropagation()}
-      >
+    <Modal label="구매한 손님 후기" onClose={onClose}>
+      <div className="relative max-h-[75dvh] w-full overflow-y-auto overscroll-contain rounded-3xl bg-[#fffaf0] px-6 pb-8 pt-6">
         <span
           aria-hidden
           className="pointer-events-none absolute right-5 top-1 font-myeongjo text-[84px] leading-none text-gold/20"
@@ -88,7 +81,7 @@ function Sheet({ r, onClose }: { r: Review; onClose: () => void }) {
           닫기
         </button>
       </div>
-    </div>
+    </Modal>
   );
 }
 

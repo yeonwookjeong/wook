@@ -79,6 +79,22 @@ function Card({ hanja, title, children }: { hanja: string; title: string; childr
 // the decade's first year), and "훈도에게 묻기" closing each block.
 // `locked`: the reader does not own the life report yet, so the reasons and the timing stay for it: a verdict
 // each, one line of the stars and of the strengths, and the decades as bars with only the present one in words.
+// A decade's tags come from the engine as bare terms (子午 충, 甲己 합, 午 공망: lib/freePreview.ts decadeTags).
+// On the reader's screen they are said in plain words, each said once; the terms stay the paid report's.
+// Two at most a decade, in this order, so a row says its strongest point and the screen stays quiet.
+const PLAIN_TAG: [RegExp, string][] = [
+  [/충$/, "부딪히는 변화"],
+  [/합$/, "끌어 주는 인연"],
+  [/(형|파|해)$/, "삐걱이는 일"],
+  [/원진$/, "서먹해지는 관계"],
+  [/공망$/, "비어 보이는 자리"],
+];
+function plainTags(tags: string[] | undefined): string[] {
+  const out: string[] = [];
+  for (const [re, word] of PLAIN_TAG) if ((tags ?? []).some((t) => re.test(t))) out.push(word);
+  return out.slice(0, 2);
+}
+
 export default function FreeReading({
   name,
   r,
@@ -228,10 +244,10 @@ export default function FreeReading({
                         </span>
                         {/* Locked: the bar and the grade tell each decade; the words are only for the present one. */}
                         {(!locked || f.now) && <span className="mt-1 block text-[13px] leading-snug">{f.line}</span>}
-                        {(tags?.[f.from]?.length ?? 0) > 0 && (
+                        {plainTags(tags?.[f.from]).length > 0 && (
                           <span className="mt-1 flex flex-wrap gap-1">
-                            {tags![f.from].map((t) => (
-                              <span key={t} className="rounded-full border border-seal/25 px-1.5 py-px font-myeongjo text-[10.5px] text-ink-soft">
+                            {plainTags(tags?.[f.from]).map((t) => (
+                              <span key={t} className="rounded-full border border-seal/25 px-1.5 py-px text-[10.5px] text-ink-soft">
                                 {t}
                               </span>
                             ))}
