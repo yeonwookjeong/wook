@@ -66,6 +66,11 @@ const EXCLUDE = new Set([
   "MC몽/1979",
   // a president's spouse (politics stays out, like the politicians).
   "김정숙/1954",
+  // politicians or party office found in Wikidata (대표님 12/02: 정치 쪽은 아예 빼고).
+  "이용/1978",
+  "진종오/1979",
+  "정은경/1965",
+  "김응용/1941",
 ]);
 // The name people know (Wikidata gives the legal or English-order label) and the group they are known for
 // (Wikidata's first membership is sometimes a sub-unit or a one-off project).
