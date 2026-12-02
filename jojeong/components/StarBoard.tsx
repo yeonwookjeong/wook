@@ -33,9 +33,10 @@ function Ranked({ list, n, foe }: { list: Hit[]; n: number; foe?: boolean }) {
         <li key={`${h.name}-${h.year}-${i}`} className="flex items-start gap-3 rounded-[14px] bg-[#fffaf0] px-4 py-3 shadow-[0_1px_0_rgb(134_96_26/0.2),inset_0_0_0_1px_rgb(134_96_26/0.16)]">
           <span className={`w-6 shrink-0 pt-0.5 text-center font-myeongjo text-[18px] font-extrabold ${foe ? "text-ink-soft" : "text-gold"}`}>{i + 1}</span>
           <div className="min-w-0 flex-1">
-            <div className="flex items-baseline gap-2">
-              <b className="truncate text-[16px]">{h.name}</b>
-              <span className="shrink-0 text-[12px] text-ink-soft">{sub(h)}</span>
+            {/* The name is never cut; a long group name wraps below it instead (대표님 12/02: 스테파니가 "스."로 보임). */}
+            <div className="flex flex-wrap items-baseline gap-x-2">
+              <b className="text-[16px] break-keep">{h.name}</b>
+              <span className="text-[12px] text-ink-soft">{sub(h)}</span>
             </div>
             {h.why && h.why.length > 0 && <p className="mt-1 text-[12.5px] leading-snug text-ink-soft">{h.why.join(", ")}</p>}
           </div>
@@ -85,8 +86,8 @@ function MatchSearch() {
           {found.length === 0 && <li className="px-1 text-[13px] text-ink-soft">이 이름은 명단에서 찾지 못했사옵니다.</li>}
           {found.map((h) => (
             <li key={`${h.name}-${h.year}`} className="rounded-[14px] bg-[#fffaf0] px-4 py-3 shadow-[inset_0_0_0_1px_rgb(134_96_26/0.16)]">
-              <div className="flex items-baseline gap-2">
-                <b className="text-[16px]">{h.name}</b>
+              <div className="flex flex-wrap items-baseline gap-x-2">
+                <b className="text-[16px] break-keep">{h.name}</b>
                 <span className="text-[12px] text-ink-soft">{sub(h)}</span>
                 <span className={`ml-auto shrink-0 rounded-md px-2 py-0.5 font-myeongjo text-[12.5px] font-extrabold ${h.low ? "bg-ink/10 text-ink" : h.title === "천생연분" ? "bg-seal text-white" : "bg-gold/15 text-gold"}`}>{h.title}</span>
               </div>
@@ -107,11 +108,8 @@ function MatchSearch() {
 export default function StarBoard({ board, ilju, letters }: { board: Board; ilju: string; letters: { label: string; ch: string }[] }) {
   const [nSame, setNSame] = useState(30);
   const [nTwin, setNTwin] = useState(8);
-  // Numbered by the score itself (대표님 12/02: 1위가 가장 잘 맞는 사람이어야): the 100 best-known at 백년지기 and
-  // above, then the highest score first, the better known first among equal scores (sort is stable).
-  const best = board.best
-    .slice(0, 100)
-    .sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
+  // Already ranked and worded on the server (lib/celebs.ts starBoard).
+  const best = board.best;
   const same = board.sameIlju;
   const twins = board.twins;
 
@@ -165,8 +163,8 @@ export default function StarBoard({ board, ilju, letters }: { board: Board; ilju
                   {h.same}
                   <span className="text-[11px] text-ink-soft">/6</span>
                 </span>
-                <b className="text-[15px]">{h.name}</b>
-                <span className="text-[12px] text-ink-soft">{sub(h)}</span>
+                <b className="shrink-0 text-[15px]">{h.name}</b>
+                <span className="min-w-0 truncate text-[12px] text-ink-soft">{sub(h)}</span>
                 {h.same === 6 && <span className="ml-auto rounded-md bg-seal px-2 py-0.5 text-[11.5px] font-bold text-white">여섯 글자 모두</span>}
               </li>
             ))}

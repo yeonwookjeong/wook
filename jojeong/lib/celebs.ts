@@ -96,19 +96,48 @@ function clashes(me: Pillars, c: Pillars): string[] {
 }
 
 // What ties the two, strongest first.
-function reasons(me: Pillars, c: Pillars): string[] {
+// Each tie said a few ways, same meaning (대표님 12/02: 설명이 다 똑같다). A list picks a tie the line above did not use,
+// and the next wording of a tie already used, so ten lines never read as one line ten times.
+const TIES: Record<string, string[]> = {
+  stem: ["두 분의 날 글자가 서로 끌어당기는 합", "타고난 성정끼리 서로를 부르는 합", "날 글자끼리 손을 맞잡는 합"],
+  daySix: ["생활의 자리끼리 짝을 이루는 육합", "함께 지내면 손발이 맞는 육합", "일상의 자리가 서로 짝이 되는 육합"],
+  dayThree: ["생활의 자리가 한 방향으로 모이는 삼합", "하루를 사는 방향이 같은 삼합", "일상의 자리가 한데 모이는 삼합"],
+  yearSix: ["띠끼리 짝을 이루는 육합", "두 분의 띠가 서로 짝이 되는 육합", "띠끼리 손이 맞는 육합"],
+  yearThree: ["띠끼리 한 방향으로 모이는 삼합", "같은 무리로 어울리는 띠의 삼합", "띠끼리 한데 모이는 삼합"],
+  인성: ["상대가 그대를 받쳐 주는 기운", "곁에 있으면 그대가 기대게 되는 기운", "상대가 그대를 키워 주는 기운"],
+  비겁: ["같은 편에 서는 어깨동무 기운", "나란히 걷는 동무의 기운", "뜻이 맞는 같은 편의 기운"],
+  재성: ["그대가 이끌고 상대가 따르는 기운", "그대가 앞서면 잘 풀리는 기운", "그대 손에서 일이 되는 기운"],
+  식상: ["그대가 아낌없이 내어 주는 기운", "그대가 챙길수록 빛나는 기운", "그대의 재주가 상대에게 닿는 기운"],
+};
+function tieKeys(me: Pillars, c: Pillars): string[] {
   const f = matchPillars(me, c).facts;
   const out: string[] = [];
-  if (f.stemCombine) out.push("두 분의 날 글자가 서로 끌어당기는 합");
-  if (f.daySix) out.push("생활의 자리끼리 짝을 이루는 육합");
-  if (f.dayThree && halfCombine(me.dayBranch, c.dayBranch)) out.push("생활의 자리가 한 방향으로 모이는 삼합");
-  if (f.yearSix) out.push("띠끼리 짝을 이루는 육합");
-  if (f.yearThree && halfCombine(me.yearBranch, c.yearBranch)) out.push("띠끼리 한 방향으로 모이는 삼합");
-  if (f.group === "인성") out.push("상대가 그대를 받쳐 주는 기운");
-  if (f.group === "비겁") out.push("같은 편에 서는 어깨동무 기운");
-  if (f.group === "재성") out.push("그대가 이끌고 상대가 따르는 기운");
-  if (f.group === "식상") out.push("그대가 아낌없이 내어 주는 기운");
-  return out.slice(0, 2);
+  if (f.stemCombine) out.push("stem");
+  if (f.daySix) out.push("daySix");
+  if (f.dayThree && halfCombine(me.dayBranch, c.dayBranch)) out.push("dayThree");
+  if (f.yearSix) out.push("yearSix");
+  if (f.yearThree && halfCombine(me.yearBranch, c.yearBranch)) out.push("yearThree");
+  if (f.group && TIES[f.group]) out.push(f.group);
+  return out;
+}
+// What ties the two, strongest first, in the first wording (the name search: one person at a time).
+function reasons(me: Pillars, c: Pillars): string[] {
+  return tieKeys(me, c)
+    .slice(0, 2)
+    .map((k) => TIES[k][0]);
+}
+// One tie per line down a ranked list: not the one the line above used when there is another, worded afresh each time.
+function varied<T extends { c: Celeb }>(me: Pillars, rows: T[]): (T & { why: string[] })[] {
+  const used: Record<string, number> = {};
+  let prev = "";
+  return rows.map((x) => {
+    const keys = tieKeys(me, x.c.p);
+    const k = keys.find((key) => key !== prev && !used[key]) ?? keys.find((key) => key !== prev) ?? keys[0];
+    prev = k ?? "";
+    if (!k) return { ...x, why: [] };
+    const n = (used[k] = (used[k] ?? 0) + 1);
+    return { ...x, why: [TIES[k][(n - 1) % TIES[k].length]] };
+  });
 }
 
 const LETTERS = (p: Pillars) => [p.yearStem, p.yearBranch, p.monthStem, p.monthBranch, p.dayStem, p.dayBranch];
@@ -133,7 +162,13 @@ export function searchMatch(me: Pillars, q: string, n = 5): Hit[] {
     .map((c) => {
       const score = gunghapScore(asPerson(me), asPerson(c.p), "친구");
       const foe = foeOf(score);
-      return { ...hit(c), score, title: foe ?? titleOf(score), pct: foe ? bottomPct(score) : topPct(score), low: Boolean(foe), why: foe ? clashes(me, c.p) : reasons(me, c.p) };
+      // Past the middle of real pairs it is no longer a 좋은 인연 (대표님 12/02: 상위 80%대가 왜 좋은데): 무난한 사이, 하위 n%.
+      const mid = !foe && topPct(score) > 50;
+      const low = Boolean(foe) || mid;
+      const title = foe ?? (mid ? "무난한 사이" : titleOf(score));
+      // At the very middle (73, about 50.3% on both sides) it reads 하위 50%, never "하위 50.3%".
+      const pct = mid ? Math.min(50, bottomPct(score)) : low ? bottomPct(score) : topPct(score);
+      return { ...hit(c), score, title, pct, low, why: foe ? clashes(me, c.p) : reasons(me, c.p) };
     });
 }
 
@@ -163,11 +198,16 @@ export function starBoard(me: Pillars): StarBoard {
     .map(({ c, same }) => ({ ...hit(c), same }));
   const scored = CELEBS.map((c) => ({ c, score: gunghapScore(asPerson(me), asPerson(c.p), "친구") }));
   // 백년지기 and above, the best-known first: 차은우 as a 백년지기 says more than an unknown name as 천생연분.
-  const best = scored
-    .filter((x) => x.score >= 85)
-    .sort(byKnown)
-    .slice(0, 300)
-    .map(({ c, score }) => ({ ...hit(c), score, title: titleOf(score), pct: topPct(score), why: reasons(me, c.p) }));
+  // 백년지기 and above: the 30 best-known, then the highest score first (대표님 12/02: 1위가 가장 잘 맞는 사람이어야),
+  // the better known first among equal scores; one varied tie per line.
+  const best = varied(
+    me,
+    scored
+      .filter((x) => x.score >= 85)
+      .sort(byKnown)
+      .slice(0, 30)
+      .sort((a, b) => b.score - a.score || byKnown(a, b)),
+  ).map(({ c, score, why }) => ({ ...hit(c), score, title: titleOf(score), pct: topPct(score), why }));
   const worst = scored
     .filter((x) => x.score <= 63)
     .sort(byKnown)
