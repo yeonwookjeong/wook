@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import FreeSeen from "@/components/FreeSeen";
 import MeForm from "@/components/MeForm";
+import LifeOffer from "@/components/LifeOffer";
 import StarBoard from "@/components/StarBoard";
 import { starBoard } from "@/lib/celebs";
+import { homeReviews } from "@/lib/feedback";
 import { readMe } from "@/lib/me";
+import { pricingNow } from "@/lib/pricing";
+import { basePrice, priceFor } from "@/lib/products";
 import { BRANCHES, STEMS, STEMS_KO, BRANCHES_KO } from "@/lib/saju";
 
 export const dynamic = "force-dynamic";
@@ -17,6 +21,7 @@ export const metadata: Metadata = {
 export default async function StarPage() {
   const me = await readMe();
   const p = me?.person.pillars;
+  const pr = await pricingNow();
   return (
     <>
       <header className="pt-6 text-center">
@@ -42,6 +47,18 @@ export default async function StarPage() {
               { label: "날", ch: STEMS[p.dayStem] },
               { label: "날", ch: BRANCHES[p.dayBranch] },
             ]}
+          />
+          {/* The paid step (대표님 12/02: 궁합으로 가고 싶게): the 궁합 report as the site's pay card, price and buyers' words. */}
+          <LifeOffer
+            href="/reports/gunghap"
+            price={priceFor("gunghap", pr)}
+            regular={basePrice("gunghap", pr)}
+            reviews={await homeReviews().catch(() => [])}
+            product="궁합"
+            hanja="宮 合"
+            head="유명인 말고, 내 사람과는 어떨까"
+            line="두 사람의 생일을 나란히 놓고 왜 끌리고 어디서 부딪히는지 9장에 걸쳐 풀어 드려요"
+            cta="내 사람과 궁합 보기"
           />
         </>
       ) : (

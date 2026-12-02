@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useRef, useState } from "react";
 import { searchMatchAction } from "@/app/star/actions";
 import type { Hit, StarBoard as Board } from "@/lib/celebs";
@@ -199,16 +198,6 @@ export default function StarBoard({ board, ilju, letters }: { board: Board; ilju
         벗에게 보내기
       </button>
 
-      <section className="mt-6 rounded-[14px] bg-[#1d2a3a] px-5 py-5 text-center text-[#f3e3b8]">
-        <p className="font-myeongjo text-[17px] font-extrabold">유명인 말고, 내 사람과는 어떨까</p>
-        <p className="mt-1.5 text-[13px] leading-relaxed text-[#f3e3b8]/80">
-          두 사람의 생일을 나란히 놓고
-          <br />왜 끌리고 어디서 부딪히는지 풀어 드리옵니다
-        </p>
-        <Link href="/reports/gunghap" className="mt-3 inline-block rounded-full bg-[#f3e3b8] px-5 py-2.5 text-[14px] font-extrabold text-[#1d2a3a]">
-          궁합 보기
-        </Link>
-      </section>
     </div>
   );
 }
