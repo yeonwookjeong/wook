@@ -3,7 +3,7 @@ import type { HomeReview } from "@/lib/feedback";
 
 // The free screen's last card, where the reader decides: the life report with its price said out loud and what
 // buyers wrote about it, so nobody has to tap through to learn either. Reviews are the owner's picks for the home
-// page (lib/feedback.ts homeReviews), the life report's own first, short ones only, at most two; no names, ever.
+// page (lib/feedback.ts homeReviews), the life report's own only, short ones, at most two; no names, ever.
 const SHORT = 60;
 export default function LifeOffer({
   href,
@@ -16,10 +16,8 @@ export default function LifeOffer({
   regular?: number | null;
   reviews: HomeReview[];
 }) {
-  const picks = [...reviews]
-    .filter((r) => r.text.length <= SHORT)
-    .sort((a, b) => Number(b.product === "평생 사주") - Number(a.product === "평생 사주"))
-    .slice(0, 2);
+  // Only the life report's own reviews: another report's words (a 궁합 about a fight) do not sell this one.
+  const picks = reviews.filter((r) => r.product === "평생 사주" && r.text.length <= SHORT).slice(0, 2);
   const won = (n: number) => `${n.toLocaleString("ko-KR")}원`;
   return (
     <div className="doc-paper mt-4 px-5 py-4">
