@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import FreeSeen from "@/components/FreeSeen";
 import MeForm from "@/components/MeForm";
 import StarBoard from "@/components/StarBoard";
-import { CELEB_COUNT, starBoard } from "@/lib/celebs";
+import { starBoard } from "@/lib/celebs";
 import { readMe } from "@/lib/me";
 import { BRANCHES, STEMS, STEMS_KO, BRANCHES_KO } from "@/lib/saju";
 
@@ -23,7 +23,7 @@ export default async function StarPage() {
         <p className="font-myeongjo text-[12px] font-extrabold tracking-[0.4em] text-seal">同 日 柱</p>
         <h1 className="mt-1 font-myeongjo text-3xl font-extrabold">나와 같은 일주 유명인</h1>
         <p className="mt-2 text-[14px] leading-relaxed text-ink-soft">
-          유명인 {CELEB_COUNT.toLocaleString("ko-KR")}명의 사주 가운데
+          아이돌, 배우, 가수, 방송인, 유튜버, 운동선수의 사주 가운데
           <br />
           그대와 같은 날 기둥으로 태어난 이를 찾아 드리옵니다
         </p>
