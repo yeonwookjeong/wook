@@ -45,7 +45,7 @@ const CELEBS: Celeb[] = [
   ...ROWS.map(([name, bits, note, year, ys, yb, ms, mb, ds, db], fame) => ({
     name: NAME[`${name}/${year}`] ?? name,
     tags: CELEB_TAGS.filter((_, i) => bits & (1 << i)),
-    note: NOTE[`${name}/${year}`] ?? note.replace(/\s*\(.*\)$/, ""),
+    note: NOTE[`${name}/${year}`] ?? note.replace(/\s+\(.*\)$/, ""),
     year,
     p: { yearStem: ys, yearBranch: yb, monthStem: ms, monthBranch: mb, dayStem: ds, dayBranch: db, hourBranch: null },
     fame,
