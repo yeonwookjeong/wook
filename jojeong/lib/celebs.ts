@@ -1,4 +1,5 @@
 import RAW from "./celebs.json";
+import FIX from "./celebFix.json";
 import KEEP_LIST from "./celebKeep.json";
 import POP from "./celebPop.json";
 import { gunghapScore } from "./couple";
@@ -42,15 +43,20 @@ const ROWS = RAW as unknown as [string, number, string, number, number, number, 
 const KEEP = new Set(KEEP_LIST as string[]);
 const EXTRA = new Set(EXTRA_ROWS.map(([name, year]) => `${name}/${year}`));
 const CELEBS: Celeb[] = [
-  ...ROWS.map(([name, bits, note, year, ys, yb, ms, mb, ds, db], fame) => ({
-    name: NAME[`${name}/${year}`] ?? name,
-    tags: CELEB_TAGS.filter((_, i) => bits & (1 << i)),
-    note: NOTE[`${name}/${year}`] ?? note.replace(/\s+\(.*\)$/, ""),
-    year,
-    p: { yearStem: ys, yearBranch: yb, monthStem: ms, monthBranch: mb, dayStem: ds, dayBranch: db, hourBranch: null },
-    fame,
-    key: `${name}/${year}`,
-  })),
+  ...ROWS.map(([name, bits, note, year, ys, yb, ms, mb, ds, db], fame) => {
+    // The 한국어 위키백과 birthday where Wikidata's differs (a lunar date taken as solar, or another person's year):
+    // lib/celebFix.json, checked 2026-12-02 for everyone kept. The key stays the Wikidata one.
+    const fix = (FIX as unknown as Record<string, [number, number, number]>)[`${name}/${year}`];
+    return {
+      name: NAME[`${name}/${year}`] ?? name,
+      tags: CELEB_TAGS.filter((_, i) => bits & (1 << i)),
+      note: NOTE[`${name}/${year}`] ?? note.replace(/\s+\(.*\)$/, ""),
+      year: fix ? fix[0] : year,
+      p: fix ? extraPillars(fix[0], fix[1], fix[2]) : { yearStem: ys, yearBranch: yb, monthStem: ms, monthBranch: mb, dayStem: ds, dayBranch: db, hourBranch: null },
+      fame,
+      key: `${name}/${year}`,
+    };
+  }),
   // Just ahead of the row already at their rank.
   ...EXTRA_ROWS.map(([name, year, month, day, bits, note, rank]) => ({
     name,
