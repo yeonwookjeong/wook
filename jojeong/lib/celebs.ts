@@ -133,7 +133,11 @@ export function searchMatch(me: Pillars, q: string, n = 5): Hit[] {
     .map((c) => {
       const score = gunghapScore(asPerson(me), asPerson(c.p), "친구");
       const foe = foeOf(score);
-      return { ...hit(c), score, title: foe ?? titleOf(score), pct: foe ? bottomPct(score) : topPct(score), low: Boolean(foe), why: foe ? clashes(me, c.p) : reasons(me, c.p) };
+      // Past the middle of real pairs it is no longer a 좋은 인연 (대표님 12/02: 상위 80%대가 왜 좋은데): 무난한 사이, 하위 n%.
+      const mid = !foe && topPct(score) > 50;
+      const low = Boolean(foe) || mid;
+      const title = foe ?? (mid ? "무난한 사이" : titleOf(score));
+      return { ...hit(c), score, title, pct: low ? bottomPct(score) : topPct(score), low, why: foe ? clashes(me, c.p) : reasons(me, c.p) };
     });
 }
 
