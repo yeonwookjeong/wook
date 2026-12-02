@@ -137,7 +137,9 @@ export function searchMatch(me: Pillars, q: string, n = 5): Hit[] {
       const mid = !foe && topPct(score) > 50;
       const low = Boolean(foe) || mid;
       const title = foe ?? (mid ? "무난한 사이" : titleOf(score));
-      return { ...hit(c), score, title, pct: low ? bottomPct(score) : topPct(score), low, why: foe ? clashes(me, c.p) : reasons(me, c.p) };
+      // At the very middle (73, about 50.3% on both sides) it reads 하위 50%, never "하위 50.3%".
+      const pct = mid ? Math.min(50, bottomPct(score)) : low ? bottomPct(score) : topPct(score);
+      return { ...hit(c), score, title, pct, low, why: foe ? clashes(me, c.p) : reasons(me, c.p) };
     });
 }
 
