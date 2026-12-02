@@ -13,17 +13,34 @@ import { matchPillars, type Pillars } from "./saju";
 export const CELEB_TAGS = ["아이돌", "배우", "가수", "운동선수", "역사 인물"] as const;
 export type CelebTag = (typeof CELEB_TAGS)[number];
 
-export type Celeb = { name: string; tags: CelebTag[]; note: string; year: number; p: Pillars; fame: number };
+export type Celeb = { name: string; tags: CelebTag[]; note: string; year: number; p: Pillars; fame: number; key: string };
 
+// Left out (2026-12-02): people with a criminal conviction or fine (drugs, drunk driving, sex crimes, gambling,
+// fraud and the like). "Same 일주 as" is a light game; nobody should find their chart paired with these names.
+const EXCLUDE = new Set([
+  "승리/1990", "정준영/1989", "최종훈/1990", "태일/1994", "유아인/1986", "김호중/1991", "박유천/1986", "강인/1985",
+  "남태현/1994", "버벌진트/1980", "오재원/1985", "신정환/1975", "이서원/1997", "길/1977", "호란/1979", "비아이/1996",
+  "T.O.P/1987", "곽도원/1974", "신혜성/1979", "이루/1983", "안재욱/1971", "장미인애/1984", "양현석/1970", "강정호/1987",
+  "황의조/1992", "하정우/1978", "전인권/1954", "이경영/1960", "최민수/1962", "엄태웅/1974",
+]);
+// The name people know (Wikidata gives the legal or English-order label) and the group they are known for
+// (Wikidata's first membership is sometimes a sub-unit or a one-off project).
+const NAME: Record<string, string> = { "제니 김/1996": "제니", "티파니 영/1989": "티파니", "김남준/1994": "RM", "박산다라/1984": "산다라박" };
+const NOTE: Record<string, string> = {
+  "보아/1986": "", "모모/1996": "트와이스", "티파니 영/1989": "소녀시대", "전소미/2001": "아이오아이", "공민지/1994": "2NE1",
+  "이하이/1996": "", "조미연/1997": "아이들", "김희철/1983": "슈퍼주니어", "방찬/1997": "스트레이 키즈", "소연/1987": "티아라",
+  "엄정화/1969": "", "허가윤/1990": "포미닛", "오연서/1987": "", "제시/1988": "", "박재범/1987": "",
+};
 const ROWS = RAW as unknown as [string, number, string, number, number, number, number, number, number, number][];
 const CELEBS: Celeb[] = ROWS.map(([name, bits, note, year, ys, yb, ms, mb, ds, db], fame) => ({
-  name,
+  name: NAME[`${name}/${year}`] ?? name,
   tags: CELEB_TAGS.filter((_, i) => bits & (1 << i)),
-  note,
+  note: NOTE[`${name}/${year}`] ?? note.replace(/\s*\(.*\)$/, ""),
   year,
   p: { yearStem: ys, yearBranch: yb, monthStem: ms, monthBranch: mb, dayStem: ds, dayBranch: db, hourBranch: null },
   fame,
-}));
+  key: `${name}/${year}`,
+})).filter((c) => !EXCLUDE.has(c.key));
 export const CELEB_COUNT = CELEBS.length;
 
 const asPerson = (pillars: Pillars) => ({ name: "", pillars, gender: null, birthYear: null, daeun: [] }) as unknown as Person;
