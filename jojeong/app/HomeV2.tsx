@@ -50,6 +50,7 @@ const CHIPS: { href: string; hanja: string; label: string }[] = [
   { href: "/king", hanja: "王", label: "왕이 될 사주" },
   { href: "/reports/sinbun", hanja: "身分", label: "조선 신분 감정" },
   { href: "/sinsal", hanja: "神煞", label: "신살 유형" },
+  { href: "/star", hanja: "同柱", label: "같은 일주 유명인" },
 ];
 
 const SHOW_COUNT_FROM = 100;
@@ -62,6 +63,7 @@ function notices(ask: boolean): Notice[] {
     { text: "2027 정미년, 내 사주엔 무슨 바람이?", href: "/reports/gukjeong" },
     ...(ask && CHANNEL_GIFT_ON ? [{ text: `카카오 채널 추가하면 정 훈도 질문 ${CHANNEL_GIFT}개 선물`, href: "/ask#channel" }] : []),
     { text: "이달의 일주 랭킹, 내 일주는 몇 위일까", href: "/ranking" },
+    { text: "나와 같은 일주로 태어난 유명인은 누구일까", href: "/star" },
   ];
 }
 
