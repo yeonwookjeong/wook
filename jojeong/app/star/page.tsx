@@ -14,7 +14,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "나와 같은 일주 유명인, 아이돌 배우 운동선수 가운데 나와 같은 날 기둥",
-  description: "생일만 넣으면 나와 같은 일주로 태어난 아이돌, 배우, 가수, 운동선수, 역사 인물을 찾아 드려요. 여섯 글자 가운데 넷 이상 같은 사주 쌍둥이도 보여 드려요.",
+  description: "생일만 넣으면 나와 같은 일주로 태어난 아이돌, 배우, 가수, 방송인, 유튜버, 운동선수를 찾아 드려요. 좋아하는 유명인 이름을 넣으면 나와 얼마나 잘 맞는지, 상위 몇 %인지도 보여 드려요.",
   alternates: { canonical: "/star" },
 };
 
@@ -56,10 +56,17 @@ export default async function StarPage() {
             reviews={await homeReviews().catch(() => [])}
             product="궁합"
             hanja="宮 合"
-            head="유명인 말고, 내 사람과는 어떨까"
-            line="두 사람의 생일을 나란히 놓고 왜 끌리고 어디서 부딪히는지 9장에 걸쳐 풀어 드려요"
+            head="유명인 말고, 내 사람과는 어떠하올지"
+            line="두 사람의 생일을 나란히 놓고 왜 끌리고 어디서 부딪히는지 아홉 장에 걸쳐 풀어 드리옵니다"
             cta="내 사람과 궁합 보기"
           />
+          {/* A friend's birthday, or one typed wrong (대표님 12/02 전체 검수). */}
+          <details className="card mt-4 px-5 py-4">
+            <summary className="cursor-pointer text-center text-[14px] font-bold text-seal">다른 생일로 보기</summary>
+            <div className="mt-4">
+              <MeForm next="/star" noGender submit="이 생일로 유명인 찾아보기" />
+            </div>
+          </details>
         </>
       ) : (
         <section className="doc-paper mt-6 px-5 py-5">
