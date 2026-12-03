@@ -6,7 +6,7 @@ import { computePillars } from "./saju";
 // stands among lib/celebs.json's order (best known first); someone already there is replaced by this row.
 // Also the faces of 냉장고를 부탁해, 흑백요리사, 데블스 플랜, 피지컬: 100 and 솔로지옥, and well-known names Wikidata
 // missed (페이커, 안효섭, foreign members of K-pop groups). A birthday given only as 1월 1일 is not trusted and left out.
-// Left out on purpose: anyone convicted (이근, 신태일, 정창욱) or political (윤서인).
+// Left out on purpose: anyone convicted of a serious crime (이근, 신태일, 정창욱) or political (윤서인).
 export const EXTRA_ROWS: [string, number, number, number, number, string, number][] = [
   ["쯔양", 1997, 4, 25, 32, "유튜버", 40],
   ["페이커", 1996, 5, 7, 8, "프로게이머", 42],
@@ -135,7 +135,7 @@ export const EXTRA_ROWS: [string, number, number, number, number, string, number
   ["강소연", 1988, 5, 23, 32, "방송인", 635],
   ["최시훈", 1992, 10, 27, 2, "배우", 645],
   // 대표님 12/03: 브랜드평판 11월 아이돌, 가수, 스타, 라이징스타, 배우, 스포츠 순위에 있는데 빠진 사람. 생일은 위키데이터, 그룹은
-  // 멤버십으로 맞춰 고름. 유죄 판결(탁재훈)과 고인은 뺌.
+  // 멤버십으로 맞춰 고름. 고인은 뺌.
   ["가을", 2002, 9, 24, 1, "IVE", 220],
   ["레이", 2004, 2, 3, 1, "IVE", 220],
   ["리즈", 2004, 11, 21, 1, "IVE", 220],
@@ -409,6 +409,25 @@ export const EXTRA_ROWS: [string, number, number, number, number, string, number
   ["신유빈", 2004, 7, 5, 8, "탁구", 420],
   ["이대은", 1989, 3, 23, 8, "야구", 420],
   ["김병현", 1979, 1, 19, 8, "야구", 420],
+  // 12/03 위키백과에서 찾은 생일. 탁재훈은 대표님 12/03: 넣으라.
+  ["텐", 1996, 2, 27, 1, "NCT", 420],
+  ["마농", 2002, 6, 26, 1, "캣츠아이", 420],
+  ["임현식", 1992, 3, 7, 1, "비투비", 420],
+  ["도운", 1995, 8, 25, 5, "데이식스", 420],
+  ["윤민수", 1980, 2, 27, 4, "바이브", 420],
+  ["원빈", 2002, 3, 2, 1, "RIIZE", 420],
+  ["미쓰라", 1983, 1, 6, 4, "에픽하이", 420],
+  ["투컷", 1981, 11, 19, 4, "에픽하이", 420],
+  ["강균성", 1981, 4, 18, 4, "노을", 420],
+  ["이상곤", 1980, 7, 22, 4, "노을", 420],
+  ["이석훈", 1984, 2, 21, 4, "SG워너비", 420],
+  ["우디", 1992, 2, 22, 4, "가수", 420],
+  ["황가람", 1985, 9, 25, 4, "가수", 420],
+  ["성리", 1994, 4, 6, 4, "가수", 420],
+  ["김동현", 1981, 11, 17, 40, "격투기", 420],
+  ["탁재훈", 1968, 7, 24, 32, "방송인", 420],
+  ["손연재", 1994, 5, 28, 8, "리듬체조", 420],
+  ["이만기", 1963, 9, 16, 40, "씨름", 420],
 ];
 
 export const extraPillars = (y: number, m: number, d: number) =>
