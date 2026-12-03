@@ -2,6 +2,7 @@ import RAW from "./celebs.json";
 import FIX from "./celebFix.json";
 import KEEP_LIST from "./celebKeep.json";
 import POP from "./celebPop.json";
+import SPORT from "./celebSport.json";
 import { gunghapScore } from "./couple";
 import type { Person } from "./pairToken";
 import { halfCombine } from "./rels";
@@ -27,7 +28,13 @@ const EXCLUDE = new Set([
   "이경영/1960", "최민수/1962", "엄태웅/1974", "MC몽/1979",
   // Politics stays out entirely: a president's spouse, and office or party found in Wikidata.
   "김정숙/1954", "이용/1978", "진종오/1979", "정은경/1965", "김응용/1941",
+  // A little-known namesake kept only because a famous person shares the name (12/03 점검): the president or the
+  // comedian is not this athlete.
+  "박정희/1975", "김영삼/1982", "이영자/1964",
 ]);
+// Two Wikidata rows under one name and year: the one people know stays, the namesake goes (12/03 점검; 배우 이준기
+// was shown twice, once as 운동선수). By name/year/tag bits; an exact repeat of a row goes too.
+const NAMESAKE = new Set(["이준기/1982/8", "김정현/1990/8", "김재환/1996/8", "이완/1984/8", "김지웅/1998/8", "김신영/1983/8", "현진/2000/1", "유주/1997/3"]);
 // The name people know (Wikidata gives the legal or English-order label) and the group they are known for
 // (Wikidata's first membership is sometimes a sub-unit or a one-off project).
 const NAME: Record<string, string> = { "박성훈/2002": "성훈", "제니 김/1996": "제니", "티파니 영/1989": "티파니", "김남준/1994": "RM", "박산다라/1984": "산다라박" };
@@ -42,15 +49,20 @@ const ROWS = RAW as unknown as [string, number, string, number, number, number, 
 // 위키백과 article of 40,000 bytes or more, the hand-picked 방송·유튜버 rows, and the kings. Ranked lists are by score alone.
 const KEEP = new Set(KEEP_LIST as string[]);
 const EXTRA = new Set(EXTRA_ROWS.map(([name, year]) => `${name}/${year}`));
+const SEEN = new Set<string>();
 const CELEBS: Celeb[] = [
-  ...ROWS.map(([name, bits, note, year, ys, yb, ms, mb, ds, db], fame) => {
+  ...ROWS.flatMap(([name, bits, note, year, ys, yb, ms, mb, ds, db], fame) => {
+    const id = `${name}/${year}/${bits}`;
+    if (NAMESAKE.has(id) || SEEN.has(id + note)) return [];
+    SEEN.add(id + note);
     // The 한국어 위키백과 birthday where Wikidata's differs (a lunar date taken as solar, or another person's year):
     // lib/celebFix.json, checked 2026-12-02 for everyone kept. The key stays the Wikidata one.
     const fix = (FIX as unknown as Record<string, [number, number, number]>)[`${name}/${year}`];
     return {
       name: NAME[`${name}/${year}`] ?? name,
       tags: CELEB_TAGS.filter((_, i) => bits & (1 << i)),
-      note: NOTE[`${name}/${year}`] ?? note.replace(/\s+\(.*\)$/, ""),
+      // An athlete's sport (lib/celebSport.json, Wikidata 종목 2026-12-03) where no team or group is given, so 손흥민 reads 축구, not 운동선수.
+      note: NOTE[`${name}/${year}`] ?? (note.replace(/\s+\(.*\)$/, "") || (bits & 8 ? ((SPORT as Record<string, string>)[`${name}/${year}`] ?? "") : "")),
       year: fix ? fix[0] : year,
       p: fix ? extraPillars(fix[0], fix[1], fix[2]) : { yearStem: ys, yearBranch: yb, monthStem: ms, monthBranch: mb, dayStem: ds, dayBranch: db, hourBranch: null },
       fame,
@@ -158,7 +170,7 @@ export const sameLetters = (a: Pillars, b: Pillars) => {
   return x.reduce((n: number, v, i) => n + (v === y[i] ? 1 : 0), 0);
 };
 
-export type Hit = { name: string; tags: CelebTag[]; note: string; year: number; score?: number; title?: string; pct?: number; why?: string[]; same?: number; low?: boolean };
+export type Hit = { name: string; tags: CelebTag[]; note: string; year: number; score?: number; title?: string; pct?: number; why?: string[]; same?: number; low?: boolean; mid?: boolean };
 const hit = (c: Celeb): Hit => ({ name: c.name, tags: c.tags, note: c.note, year: c.year });
 
 // 이름으로 찾아 나와 얼마나 잘 맞는지 (대표님 12/02): the names that start with or hold what was typed, the better known
@@ -174,13 +186,14 @@ export function searchMatch(me: Pillars, q: string, n = 5): Hit[] {
     .map((c) => {
       const score = gunghapScore(asPerson(me), asPerson(c.p), "친구");
       const foe = foeOf(score);
-      // Past the middle of real pairs it is no longer a 좋은 인연 (대표님 12/02: 상위 80%대가 왜 좋은데): 무난한 사이, 하위 n%.
+      // Past the middle of real pairs it is no longer a 좋은 인연 (대표님 12/02: 상위 80%대가 왜 좋은데): 무난한 사이. Counted
+      // from the top all the same (대표님 12/03: "하위 41%"에 좋은 이유가 붙으면 앞뒤가 안 맞고 아무도 저장하지 않는다), so 하위 n% is only
+      // for the pairs that truly grind (티격태격 and below), with what grinds as the reason.
       const mid = !foe && topPct(score) > 50;
-      const low = Boolean(foe) || mid;
+      const low = Boolean(foe);
       const title = foe ?? (mid ? "무난한 사이" : titleOf(score));
-      // At the very middle (73, about 50.3% on both sides) it reads 하위 50%, never "하위 50.3%".
-      const pct = mid ? Math.min(50, bottomPct(score)) : low ? bottomPct(score) : topPct(score);
-      return { ...hit(c), score, title, pct, low, why: foe ? clashes(me, c.p) : reasons(me, c.p) };
+      const pct = low ? bottomPct(score) : topPct(score);
+      return { ...hit(c), score, title, pct, low, mid, why: foe ? clashes(me, c.p) : reasons(me, c.p) };
     });
 }
 
