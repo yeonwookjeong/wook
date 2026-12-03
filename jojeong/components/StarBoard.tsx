@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { searchMatchAction } from "@/app/star/actions";
 import type { Hit, StarBoard as Board } from "@/lib/celebs";
+import { SaveBtn, useStarShare } from "./StarShare";
 
 // 나와 같은 일주 유명인 (대표님 11/20: 같은 일주가 본 놀이, 궁합은 연결 상품): same 일주 first, then 사주 쌍둥이,
 // then the ten best 궁합 as a taste (대표님 12/02: TOP 10, "궁합" 말 대신 잘 통하는) and the paid 궁합 report. One name search, no category tabs. Names only, never a photo.
@@ -25,7 +26,9 @@ function More({ shown, total, onMore }: { shown: number; total: number; onMore: 
 }
 
 // One ranked list: the best (상위 n%) or the worst (하위 n%) of the 궁합.
-function Ranked({ list, n, foe }: { list: Hit[]; n: number; foe?: boolean }) {
+type Saver = { onSave: (h: Hit) => void; making?: string };
+
+function Ranked({ list, n, foe, saver }: { list: Hit[]; n: number; foe?: boolean; saver?: Saver }) {
   if (list.length === 0) return <p className="mt-4 text-[14px] text-ink-soft">이 갈래에서는 아직 찾지 못했사옵니다.</p>;
   return (
     <ol className="mt-3 flex flex-col gap-2">
@@ -51,6 +54,7 @@ function Ranked({ list, n, foe }: { list: Hit[]; n: number; foe?: boolean }) {
             <p className="mt-1 text-[11px] text-ink-soft">
               {foe ? "하위" : "상위"} {h.pct}%
             </p>
+            {saver && <SaveBtn hit={h} {...saver} />}
           </div>
         </li>
       ))}
@@ -60,7 +64,7 @@ function Ranked({ list, n, foe }: { list: Hit[]; n: number; foe?: boolean }) {
 
 // 이름으로 찾아 나와 얼마나 잘 맞는지 (대표님 12/02): type a name, the five best-known matches each with the title,
 // 상위 or 하위 n%, and one line of why.
-function MatchSearch() {
+function MatchSearch({ saver }: { saver: Saver }) {
   const [q, setQ] = useState("");
   const [found, setFound] = useState<Hit[] | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -93,12 +97,17 @@ function MatchSearch() {
                 </div>
                 <span className={`shrink-0 rounded-md px-2 py-0.5 font-myeongjo text-[12.5px] font-extrabold ${h.low ? "bg-ink/10 text-ink" : h.title === "천생연분" ? "bg-seal text-white" : "bg-gold/15 text-gold"}`}>{h.title}</span>
               </div>
-              <p className="mt-1 text-[12.5px] leading-snug text-ink-soft">
+              <div className="mt-1 flex items-end gap-2">
+              <p className="min-w-0 flex-1 text-[12.5px] leading-snug text-ink-soft">
                 <b className={h.low ? "text-ink" : "text-seal"}>
                   {h.low ? "하위" : "상위"} {h.pct}%
                 </b>
                 {h.why && h.why.length > 0 && `, ${h.why.join(", ")}`}
               </p>
+              <span className="shrink-0">
+                <SaveBtn hit={h} {...saver} />
+              </span>
+              </div>
             </li>
           ))}
         </ul>
@@ -107,7 +116,9 @@ function MatchSearch() {
   );
 }
 
-export default function StarBoard({ board, ilju, letters }: { board: Board; ilju: string; letters: { label: string; ch: string }[] }) {
+export default function StarBoard({ board, ilju, letters, me }: { board: Board; ilju: string; letters: { label: string; ch: string }[]; me: string }) {
+  const share = useStarShare(me || "나", ilju);
+  const saver: Saver = { onSave: share.save, making: share.making };
   const [nSame, setNSame] = useState(30);
   const [nTwin, setNTwin] = useState(8);
   // Already ranked and worded on the server (lib/celebs.ts starBoard).
@@ -152,13 +163,13 @@ export default function StarBoard({ board, ilju, letters }: { board: Board; ilju
       </section>
 
       {/* One search box instead of category tabs (대표님 12/02: 검색창이 있으면 나눌 필요 없다), after the 같은 일주 list, the main play. */}
-      <MatchSearch />
+      <MatchSearch saver={saver} />
 
       {best.length > 0 && (
         <section className="mt-9">
           <h2 className="font-myeongjo text-[19px] font-extrabold">사주로 보면 나와 잘 통하는 유명인 TOP 10</h2>
           <p className="mt-1 text-[13px] text-ink-soft">두 분의 여섯 글자가 얼마나 잘 맞물리는지, 실제 사람 둘을 짝지은 경우와 견주어 상위 몇 %인지 드리옵니다</p>
-          <Ranked list={best} n={10} />
+          <Ranked list={best} n={10} saver={saver} />
         </section>
       )}
 
@@ -197,6 +208,7 @@ export default function StarBoard({ board, ilju, letters }: { board: Board; ilju
       >
         벗에게 보내기
       </button>
+      {share.Layer}
 
     </div>
   );
