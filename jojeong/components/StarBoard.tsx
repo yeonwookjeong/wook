@@ -62,12 +62,20 @@ function Ranked({ list, n, foe, saver }: { list: Hit[]; n: number; foe?: boolean
   );
 }
 
+const SUGGEST = ["차은우", "장원영", "손흥민", "아이유", "정국", "카리나"];
+
 // 이름으로 찾아 나와 얼마나 잘 맞는지 (대표님 12/02): type a name, the five best-known matches each with the title,
 // 상위 or 하위 n%, and one line of why.
 function MatchSearch({ saver }: { saver: Saver }) {
   const [q, setQ] = useState("");
   const [found, setFound] = useState<Hit[] | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const run = (v: string, wait: number) => {
+    setQ(v);
+    if (timer.current) clearTimeout(timer.current);
+    if (!v.trim()) return setFound(null);
+    timer.current = setTimeout(() => searchMatchAction(v).then(setFound).catch(() => setFound([])), wait);
+  };
   return (
     <section className="mt-9">
       <h2 className="font-myeongjo text-[19px] font-extrabold">좋아하는 유명인과 나는 얼마나 잘 맞을까</h2>
@@ -76,15 +84,19 @@ function MatchSearch({ saver }: { saver: Saver }) {
         value={q}
         placeholder="유명인 이름을 넣어 보시옵소서"
         aria-label="유명인 이름"
-        onChange={(e) => {
-          const v = e.target.value;
-          setQ(v);
-          if (timer.current) clearTimeout(timer.current);
-          if (!v.trim()) return setFound(null);
-          timer.current = setTimeout(() => searchMatchAction(v).then(setFound).catch(() => setFound([])), 250);
-        }}
+        onChange={(e) => run(e.target.value, 250)}
         className="mt-3 w-full rounded-xl border border-gold/40 bg-white px-4 py-3 text-[16px] text-ink outline-none placeholder:text-ink-soft/60 focus:border-seal"
       />
+      {/* A first name to try before one comes to mind (12/03 점검: 빈 검색창은 누구를 넣을지 막막하다). */}
+      {!q && (
+        <div className="mt-2 flex flex-wrap gap-1.5">
+          {SUGGEST.map((n) => (
+            <button key={n} type="button" onClick={() => run(n, 0)} className="rounded-full bg-white/80 px-3 py-1 text-[13px] font-bold text-ink-soft shadow-[inset_0_0_0_1px_rgb(134_96_26/0.22)]">
+              {n}
+            </button>
+          ))}
+        </div>
+      )}
       {found && (
         <ul className="mt-2 flex flex-col gap-2">
           {found.length === 0 && <li className="px-1 text-[13px] text-ink-soft">이 이름은 명단에서 찾지 못했사옵니다.</li>}
@@ -95,11 +107,11 @@ function MatchSearch({ saver }: { saver: Saver }) {
                   <b className="text-[16px] break-keep">{h.name}</b>
                   <span className="text-[12px] text-ink-soft">{sub(h)}</span>
                 </div>
-                <span className={`shrink-0 rounded-md px-2 py-0.5 font-myeongjo text-[12.5px] font-extrabold ${h.low ? "bg-ink/10 text-ink" : h.title === "천생연분" ? "bg-seal text-white" : "bg-gold/15 text-gold"}`}>{h.title}</span>
+                <span className={`shrink-0 rounded-md px-2 py-0.5 font-myeongjo text-[12.5px] font-extrabold ${h.low || h.mid ? "bg-ink/10 text-ink" : h.title === "천생연분" ? "bg-seal text-white" : "bg-gold/15 text-gold"}`}>{h.title}</span>
               </div>
               <div className="mt-1 flex items-end gap-2">
               <p className="min-w-0 flex-1 text-[12.5px] leading-snug text-ink-soft">
-                <b className={h.low ? "text-ink" : "text-seal"}>
+                <b className={h.low || h.mid ? "text-ink" : "text-seal"}>
                   {h.low ? "하위" : "상위"} {h.pct}%
                 </b>
                 {h.why && h.why.length > 0 && `, ${h.why.join(", ")}`}

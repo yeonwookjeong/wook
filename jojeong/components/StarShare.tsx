@@ -10,6 +10,8 @@ import { trackEvent } from "./VisitBeacon";
 // the page so it can also be long-pressed. No birth date on the card, only the 일주 and the result.
 function Card({ h, me, ilju }: { h: Hit; me: string; ilju: string }) {
   const low = !!h.low;
+  // 무난한 사이: counted from the top, in plain ink rather than the seal red of a good match.
+  const plain = low || !!h.mid;
   return (
     <div className="relative flex h-[400px] w-[320px] flex-col items-center overflow-hidden rounded-[22px] bg-hanji px-6 pt-7 pb-5 text-center text-ink shadow-[inset_0_0_0_1.5px_rgb(179_38_30/0.55),inset_0_0_0_5px_#f4ecdb,inset_0_0_0_6px_rgb(179_38_30/0.35)]">
       <p className="font-myeongjo text-[11px] font-extrabold tracking-[0.45em] text-seal">宮 合</p>
@@ -19,9 +21,9 @@ function Card({ h, me, ilju }: { h: Hit; me: string; ilju: string }) {
         <span className="mx-1.5 text-[16px] text-gold">×</span>
         {h.name}
       </p>
-      <span className={`mt-5 rounded-lg px-3.5 py-1 font-myeongjo text-[20px] font-extrabold ${low ? "bg-ink text-white" : "bg-seal text-white"}`}>{h.title}</span>
+      <span className={`mt-5 rounded-lg px-3.5 py-1 font-myeongjo text-[20px] font-extrabold ${low ? "bg-ink text-white" : h.mid ? "bg-ink/10 text-ink" : "bg-seal text-white"}`}>{h.title}</span>
       <p className="mt-4 font-myeongjo text-[15px] font-extrabold text-ink-soft">{low ? "하위" : "상위"}</p>
-      <p className={`-mt-1 font-myeongjo text-[64px] leading-none font-extrabold ${low ? "text-ink" : "text-seal"}`}>
+      <p className={`-mt-1 font-myeongjo text-[64px] leading-none font-extrabold ${plain ? "text-ink" : "text-seal"}`}>
         {h.pct}
         <span className="text-[30px]">%</span>
       </p>
