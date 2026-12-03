@@ -442,8 +442,7 @@ export const EXTRA_ROWS: [string, number, number, number, number, string, number
   ["박지현", 1994, 11, 26, 2, "배우", 420],
   ["이선민", 1988, 3, 19, 32, "개그맨", 420],
   ["유영우", 1995, 6, 17, 32, "개그맨", 420],
-  // 김준호는 음력 1976.01.27, 양력으로 1976.02.26.
-  ["김준호", 1976, 2, 26, 32, "개그맨", 420],
+  ["김준호", 1976, 1, 27, 32, "개그맨", 420],
 ];
 
 export const extraPillars = (y: number, m: number, d: number) =>
