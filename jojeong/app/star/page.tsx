@@ -38,6 +38,7 @@ export default async function StarPage() {
           <FreeSeen k="star" />
           <StarBoard
             board={starBoard(p)}
+            me={me?.person.name ?? ""}
             ilju={`${STEMS_KO[p.dayStem]}${BRANCHES_KO[p.dayBranch]}`}
             letters={[
               { label: "해", ch: STEMS[p.yearStem] },
