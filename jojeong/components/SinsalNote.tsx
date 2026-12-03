@@ -18,8 +18,8 @@ const QUIET = ["/byeoseul", "/star", "/december", "/ask", "/pay", "/admin", "/lo
 const SEEN = "pop-visit";
 const LAST = "pop-last";
 type Pick = "king" | "hopae" | "star";
-// A new free game goes first (대표님 12/02: 새 무료 콘텐츠면 팝업도): 같은 일주 유명인 to everyone once, then the two in turn.
-const STAR_SEEN = "pop-star";
+// Three games, a third each (대표님 12/03: 1/3). The one shown last time is skipped, so a visitor sees the others first.
+const PICKS: Pick[] = ["king", "hopae", "star"];
 const STAR_FACES = ["아이유", "지민", "쯔양", "송혜교", "박보검", "제니", "손흥민", "유재석"];
 const IMG = ["a", "g", "y", "m", "m"] as const;
 
@@ -38,17 +38,15 @@ export default function SinsalNote({ gift }: { gift: number }) {
     } catch {
       return;
     }
-    // Half and half, taken in turn (대표님 11/20: 왕만 나온다): the browser remembers the last one shown and the next
-    // visit gets the other. A first visit flips a coin. On a game's own page only the other game is offered.
+    // A third each: the browser remembers the last one shown and the next visit draws from the other two. On a
+    // game's own page that game is not offered.
     let last: string | null = null;
     try {
       last = localStorage.getItem(LAST);
     } catch {}
-    let starSeen = true;
-    try {
-      starSeen = Boolean(localStorage.getItem(STAR_SEEN));
-    } catch {}
-    const pick: Pick = !starSeen ? "star" : onKing ? "hopae" : last === "king" ? "hopae" : last === "hopae" ? "king" : Math.random() < 0.5 ? "hopae" : "king";
+    const pool = PICKS.filter((x) => x !== last && !(onKing && x === "king"));
+    const from = pool.length ? pool : PICKS.filter((x) => !(onKing && x === "king"));
+    const pick: Pick = from[Math.floor(Math.random() * from.length)];
     // Right as the page opens (대표님 11/14: 홈에 들어오자마자), but never over someone typing: if a field already has
     // the cursor, this visit is skipped and the notice waits for the next one. Never over a reading on screen.
     const t = setTimeout(() => {
@@ -57,8 +55,7 @@ export default function SinsalNote({ gift }: { gift: number }) {
       if (el && /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) return;
       try {
         sessionStorage.setItem(SEEN, "1");
-        if (pick === "star") localStorage.setItem(STAR_SEEN, "1");
-        else localStorage.setItem(LAST, pick);
+        localStorage.setItem(LAST, pick);
       } catch {}
       setShow(pick);
       trackEvent(pick === "king" ? "king_pop" : pick === "hopae" ? "hopae_pop" : "star_pop");
