@@ -26,7 +26,10 @@ const EXCLUDE = new Set([
   "신혜성/1979", "이루/1983", "안재욱/1971", "장미인애/1984", "양현석/1970", "강정호/1987", "황의조/1992", "하정우/1978", "전인권/1954",
   "이경영/1960", "최민수/1962", "엄태웅/1974", "MC몽/1979",
   // Politics stays out entirely: a president's spouse, and office or party found in Wikidata.
-  "김정숙/1954", "이용/1978", "진종오/1979", "정은경/1965", "김응용/1941",
+  "김정숙/1954", "이용/1978", "진종오/1979", "정은경/1965", "김응용/1941", "유인촌/1951",
+  // Little-known athletes who share a president's name (대표님 12/03): they got into celebKeep.json only because the
+  // 위키백과 article length was looked up by name and found the president's article. Readers see the president.
+  "박정희/1975", "김영삼/1982",
 ]);
 // The name people know (Wikidata gives the legal or English-order label) and the group they are known for
 // (Wikidata's first membership is sometimes a sub-unit or a one-off project).
