@@ -8,9 +8,12 @@ export const metadata: Metadata = {
 };
 
 // What changed on the site, newest first.
-const NEWS: { date: string; title: string; items: string[]; ask?: boolean }[] = [
+// `tag`: what kind of news, beside the date. `go`: where to try it, under the items (대표님 12/03: 가독성).
+const NEWS: { date: string; title: string; items: string[]; ask?: boolean; tag: string; go: { href: string; label: string } }[] = [
   {
     date: "2026년 12월 2일",
+    tag: "새 무료",
+    go: { href: "/star", label: "나와 같은 일주 유명인 찾기" },
     title: "새 무료 놀이, 나와 같은 일주 유명인",
     items: [
       "생일만 넣으면 아이돌, 배우, 가수, 방송인, 유튜버, 운동선수 가운데 나와 태어난 날 기둥이 같은 사람을 찾아 드려요.",
@@ -22,6 +25,8 @@ const NEWS: { date: string; title: string; items: string[]; ask?: boolean }[] = 
   {
     ask: true,
     date: "2026년 10월 12일",
+    tag: "새 기능",
+    go: { href: "/ask", label: "정 훈도에게 묻기" },
     title: "정 훈도에게 묻기, 정식으로 열었어요",
     items: [
       "그대 사주를 펼쳐 놓고 고민 하나를 물으면, 정 훈도가 그 사주로 답서를 써 드려요. 지난 상담은 기억해 두었다가 이어 가요.",
@@ -32,6 +37,8 @@ const NEWS: { date: string; title: string; items: string[]; ask?: boolean }[] = 
   },
   {
     date: "2026년 10월 13일",
+    tag: "바뀐 점",
+    go: { href: "/reports/gukjeong?new=1", label: "내 사주 무료로 보기" },
     title: "무료 사주가 새로워졌어요",
     items: [
       "사주표 아래 만세력 줄(십성, 지장간, 12운성, 신살)을 더했어요. 여덟 글자를 더 자세히 볼 수 있어요.",
@@ -53,16 +60,22 @@ export default async function NewsPage() {
       </section>
       {NEWS.filter((n) => !n.ask || ask).map((n) => (
         <article key={n.date} className="doc-paper mt-4 px-5 py-5">
-          <p className="text-[12px] font-bold text-seal">{n.date}</p>
+          <p className="flex items-center gap-2 text-[12px] font-bold text-seal">
+            <span className="rounded bg-seal/10 px-1.5 py-0.5 text-[11px]">{n.tag}</span>
+            {n.date}
+          </p>
           <h2 className="mt-1 font-myeongjo text-lg font-extrabold">{n.title}</h2>
           <ul className="mt-3 flex flex-col gap-2 text-[14px] leading-relaxed">
             {n.items.map((t) => (
               <li key={t} className="flex gap-2">
-                <span className="text-seal">, </span>
+                <span aria-hidden className="mt-[0.6em] size-1 shrink-0 rounded-full bg-seal" />
                 <span>{t}</span>
               </li>
             ))}
           </ul>
+          <Link href={n.go.href} className="mt-3 block text-right text-[13px] font-bold text-seal">
+            {n.go.label} →
+          </Link>
         </article>
       ))}
       {ask && (

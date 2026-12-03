@@ -42,7 +42,8 @@ const TOPICS: { id: ProductId; name: string; ask: string }[] = [
   { id: "taekil", name: "택일", ask: "결혼, 이사, 계약, 면접, 언제 할까?" },
 ];
 
-const CHIPS: { href: string; hanja: string; label: string }[] = [
+// `isNew`: a red NEW for two weeks after it opens (대표님 12/03).
+const CHIPS: { href: string; hanja: string; label: string; isNew?: boolean }[] = [
   { href: "/reports/gukjeong", hanja: "命", label: "내 사주, 2027" },
   { href: "/#today", hanja: "日", label: "오늘의 운세" },
   { href: "/ranking", hanja: "月", label: "이달 일주 랭킹" },
@@ -50,7 +51,7 @@ const CHIPS: { href: string; hanja: string; label: string }[] = [
   { href: "/king", hanja: "王", label: "왕이 될 사주" },
   { href: "/reports/sinbun", hanja: "身分", label: "조선 신분 감정" },
   { href: "/sinsal", hanja: "神煞", label: "신살 유형" },
-  { href: "/star", hanja: "同柱", label: "같은 일주 유명인" },
+  { href: "/star", hanja: "同柱", label: "같은 일주 유명인", isNew: true },
 ];
 
 const SHOW_COUNT_FROM = 100;
@@ -59,11 +60,11 @@ const SHOW_COUNT_FROM = 100;
 // that is not there.
 function notices(ask: boolean): Notice[] {
   return [
-    { text: "나랑 같은 일주 조선 왕은? 왕이 될 사주 새 단장", href: "/king" },
-    { text: "2027 정미년, 내 사주엔 무슨 바람이?", href: "/reports/gukjeong" },
-    ...(ask && CHANNEL_GIFT_ON ? [{ text: `카카오 채널 추가하면 정 훈도 질문 ${CHANNEL_GIFT}개 선물`, href: "/ask#channel" }] : []),
-    { text: "이달의 일주 랭킹, 내 일주는 몇 위일까", href: "/ranking" },
-    { text: "나와 같은 일주로 태어난 유명인은 누구일까", href: "/star" },
+    { text: "나와 같은 일주 유명인", href: "/star", isNew: true },
+    { text: "나랑 같은 일주 조선 왕은?", href: "/king" },
+    { text: "2027 정미년, 내 사주엔?", href: "/reports/gukjeong" },
+    ...(ask && CHANNEL_GIFT_ON ? [{ text: `채널 추가하면 질문 ${CHANNEL_GIFT}개 선물`, href: "/ask#channel" }] : []),
+    { text: "이달 일주 랭킹, 내 순위는?", href: "/ranking" },
   ];
 }
 
@@ -296,8 +297,11 @@ export default async function HomeV2() {
       {/* The free extras, two to a row (a swiped row hid the last one half off the edge). */}
       <nav aria-label="무료로 보기" className="mt-4 grid grid-cols-2 gap-2">
         {CHIPS.filter((c) => !me || (c.href !== "/reports/gukjeong" && c.href !== "/#today")).map((c) => (
-          <Link key={c.href} href={c.href} className="card flex items-center gap-1.5 rounded-xl px-3.5 py-2.5 text-[13px] font-bold">
-            <span className="font-myeongjo text-[13px] text-gold">{c.hanja}</span>
+          <Link key={c.href} href={c.href} className="card relative flex items-center gap-1.5 rounded-xl px-3.5 py-2.5 text-[13px] font-bold">
+            {c.isNew && (
+              <span className="absolute -top-1.5 right-2 rounded bg-[#b3261e] px-1.5 text-[9px] font-black leading-[15px] tracking-wide text-white">NEW</span>
+            )}
+            <span className="w-7 shrink-0 text-center font-myeongjo text-[12px] text-gold">{c.hanja}</span>
             <span className="min-w-0 flex-1 truncate">{c.label}</span>
             <span className="text-[11px] text-ink-soft">›</span>
           </Link>
