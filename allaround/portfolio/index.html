@@ -83,6 +83,7 @@ p{margin:0}
 .rule p{font-size:15.5px;color:#4a463d;margin-top:14px}
 .sub-h{font-size:clamp(24px,2.6vw,30px);letter-spacing:-.02em}
 .split{display:grid;grid-template-columns:minmax(0,.35fr) minmax(0,1fr);gap:32px;margin-top:100px}
+.fit{margin-top:0}
 .meet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;border-top:1px solid var(--ink)}
 .meet h4{margin:0;padding:18px 0 10px;font-size:13px;font-weight:500;color:var(--mute);letter-spacing:.04em}
 .meet ul{list-style:none;margin:0;padding:0}
@@ -103,7 +104,8 @@ p{margin:0}
 .fit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:100px}
 .fit ul{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--ink)}
 .fit li{padding:15px 0;border-bottom:1px solid var(--line);font-size:15.5px}
-.fit .why{font-size:15.5px;color:#4a463d;margin-top:20px}
+.why{font-size:17px;color:#4a463d;margin-top:20px}
+.fit .why{font-family:"Noto Serif KR",serif;font-size:clamp(19px,2vw,22px);line-height:1.7;color:var(--ink)}
 
 /* 포트폴리오 */
 .work-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
@@ -205,7 +207,7 @@ p{margin:0}
 <header class="top">
   <div class="wrap">
     <a class="mark" href="#top">올어라운드</a>
-    <nav aria-label="페이지 메뉴"><a href="#about">소개</a><a href="#way">일하는 방식</a><a href="#work">포트폴리오</a><a href="#price">비용</a><a class="cta" href="#contact">문의하기</a></nav>
+    <nav aria-label="페이지 메뉴"><a href="#why">고민</a><a href="#meet">기획</a><a href="#about">소개</a><a href="#way">일하는 방식</a><a href="#work">포트폴리오</a><a href="#price">비용</a><a class="cta" href="#contact">문의하기</a></nav>
   </div>
 </header>
 
@@ -220,7 +222,44 @@ p{margin:0}
         <div class="live"><p>올어라운드가 함께한 채널의 구독자를 모두 더하면</p><b id="subs"></b></div>
       </div>
       <div class="meta" id="meta"></div>
-      <nav class="jump" aria-label="섹션 바로가기"><a href="#about">소개</a><a href="#way">일하는 방식</a><a href="#meet">기획</a><a href="#work">포트폴리오</a><a href="#price">비용</a><a href="#contact">문의</a></nav>
+      <nav class="jump" aria-label="섹션 바로가기"><a href="#why">고민</a><a href="#meet">기획</a><a href="#about">소개</a><a href="#way">일하는 방식</a><a href="#work">포트폴리오</a><a href="#price">비용</a></nav>
+    </div>
+  </section>
+
+  <!-- 고민 -->
+  <section class="sec" id="why">
+    <div class="wrap">
+      <div class="eyebrow">고민</div>
+      <h2 class="sec-title">꾸준히 만드는데,<br>왜 성장하지 못할까요?</h2>
+      <div class="fit" style="margin-top:56px">
+        <div><h3 class="sub-h">혹시 이런 채널인가요?</h3>
+          <ul>
+            <li>지속적으로 영상을 발행하지만 조회수와 구독자가 정체된 채널</li>
+            <li>전문성과 경쟁력을 갖추고 있지만 이를 콘텐츠로 풀어내기 어려운 채널</li>
+            <li>어떤 콘텐츠가 좋은 성과를 내는지 명확한 기준이 없는 채널</li>
+            <li>조회수는 확보했지만 고객만의 정체성이 드러나지 않는 채널</li>
+            <li>유튜브를 시작하고 싶지만 방향을 잡지 못한 고객</li>
+          </ul>
+        </div>
+        <div><h3 class="sub-h">대부분 둘 중 하나를<br>놓치고 있어요.</h3>
+          <p class="why">시청자가 원하는 것만 좇으면 어디서 본 듯한 채널이 되고, 고객이 하고 싶은 이야기만 하면 보는 사람이 없어요.</p>
+          <p class="why">올어라운드는 그 사이의 접점부터 찾아요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 해결: 접점 -->
+  <section class="sec alt" id="meet">
+    <div class="wrap">
+      <div class="eyebrow">기획</div>
+      <h2 class="sec-title">그래서 접점부터 찾아요.</h2>
+      <p class="why" style="max-width:36em">시청자가 원하는 것과 고객이 가진 것을 함께 보고, 두 가지가 만나는 곳에서 기획을 시작해요.</p>
+      <div class="meet" style="margin-top:56px">
+        <div><h4>시장과 시청자</h4><ul><li>카테고리별 성과 데이터</li><li>시청자의 욕구와 결핍</li><li>소재의 흥행 가능성</li><li>콘텐츠 소비 패턴</li></ul></div>
+        <div><h4>고객과 브랜드</h4><ul><li>고객의 전문성과 경험</li><li>고유한 캐릭터와 관점</li><li>전달하고자 하는 가치</li><li>브랜드의 정체성</li></ul></div>
+        <div class="meet-result"><span>두 가지가 만나는 곳</span>흥행 가능성과 브랜드 정체성을 갖춘 콘텐츠</div>
+      </div>
     </div>
   </section>
 
@@ -249,15 +288,6 @@ p{margin:0}
         <div class="rule"><h3>고객의 성장을 목표로 해요</h3><p>영상 한 편의 완성에서 멈추지 않아요. 고객의 이야기와 가치가 더 많은 사람에게 닿도록, 채널이 자라는 방향을 함께 만들어요.</p></div>
         <div class="rule"><h3>성장과 브랜딩을 함께 봐요</h3><p>시청자의 관심과 선택을 이끄는 콘텐츠로 조회수와 구독자를 모으고, 고객 고유의 정체성과 가치를 꾸준히 담아 차별화된 브랜드를 만들어요.</p></div>
         <div class="rule"><h3>감각에만 기대지 않아요</h3><p>카테고리별 콘텐츠 성과와 실제 채널 운영 데이터를 쌓고 분석해서, 기획과 운영의 근거로 써요.</p></div>
-      </div>
-
-      <div class="split" id="meet">
-        <h3 class="sub-h">기획의 시작</h3>
-        <div class="meet">
-          <div><h4>시장과 시청자</h4><ul><li>카테고리별 성과 데이터</li><li>시청자의 욕구와 결핍</li><li>소재의 흥행 가능성</li><li>콘텐츠 소비 패턴</li></ul></div>
-          <div><h4>고객과 브랜드</h4><ul><li>고객의 전문성과 경험</li><li>고유한 캐릭터와 관점</li><li>전달하고자 하는 가치</li><li>브랜드의 정체성</li></ul></div>
-          <div class="meet-result"><span>두 가지가 만나는 곳</span>흥행 가능성과 브랜드 정체성을 갖춘 콘텐츠</div>
-        </div>
       </div>
 
       <div class="split">
@@ -290,20 +320,6 @@ p{margin:0}
         </div>
       </div>
 
-      <div class="fit">
-        <div><h3 class="sub-h">이런 채널과 잘 맞아요</h3>
-          <ul>
-            <li>지속적으로 영상을 발행하지만 조회수와 구독자가 정체된 채널</li>
-            <li>전문성과 경쟁력을 갖추고 있지만 이를 콘텐츠로 풀어내기 어려운 채널</li>
-            <li>어떤 콘텐츠가 좋은 성과를 내는지 명확한 기준이 없는 채널</li>
-            <li>조회수는 확보했지만 고객만의 정체성이 드러나지 않는 채널</li>
-            <li>유튜브를 시작하고 싶지만 방향을 잡지 못한 고객</li>
-          </ul>
-        </div>
-        <div><h3 class="sub-h">꾸준히 만드는데,<br>왜 성장하지 못할까요?</h3>
-          <p class="why">대부분 둘 중 하나를 놓치고 있어요. 시청자가 원하는 것만 좇으면 어디서 본 듯한 채널이 되고, 고객이 하고 싶은 이야기만 하면 보는 사람이 없어요. 올어라운드는 그 사이의 접점부터 찾아요.</p>
-        </div>
-      </div>
     </div>
   </section>
 
