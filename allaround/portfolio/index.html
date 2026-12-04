@@ -5,499 +5,421 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>올어라운드 포트폴리오</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="1인 전문직·강사·자영업 사장님 유튜브를 기획부터 촬영·편집·운영까지 대표가 직접 맡습니다.">
+<meta name="description" content="영상 몇 개 올리고 멈춘 사장님 채널을 먼저 읽어 드립니다. 기획부터 촬영, 편집, 운영까지 한 팀이 끝까지.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@300;500;700;800&family=Inter+Tight:wght@300;600&display=swap">
 <style>
-/* 레이아웃: 대표 한 사람이 말하듯 읽히는 한 줄 원고. 섹션 10개를 위에서 아래로. 사실이 들어갈 자리는 점선 빈칸 */
-:root {
-  --bg: #ffffff;
-  --soft: #f4f5f7;
-  --ink: #15171c;
-  --muted: #646a78;
-  --line: #e2e4e9;
-  --point: #e0342a;
-  --point-soft: #fdecea;
-  --tc: #a86f00;
-  --tc-bg: #fff4d6;
-  --slot: #8a6d00;
-  --slot-bg: #fffbea;
-  --frame: #1b1f29;
-  --frame-fg: #c9ced8;
-  --display: "Black Han Sans", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0f1116; --soft: #181b23; --ink: #eef0f4; --muted: #9aa1b0; --line: #2a2f3b;
-    --point: #ff5a4e; --point-soft: #3a1714; --tc: #f2c14e; --tc-bg: #2a2412;
-    --slot: #f2c14e; --slot-bg: #1f1b0e; --frame: #07080b; --frame-fg: #8f97a8;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0f1116; --soft: #181b23; --ink: #eef0f4; --muted: #9aa1b0; --line: #2a2f3b;
-  --point: #ff5a4e; --point-soft: #3a1714; --tc: #f2c14e; --tc-bg: #2a2412;
-  --slot: #f2c14e; --slot-bg: #1f1b0e; --frame: #07080b; --frame-fg: #8f97a8;
-  color-scheme: dark;
-}
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(60px + env(safe-area-inset-top, 0px)); }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.75 var(--body); }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
-img { max-width: 100%; display: block; }
-a { color: inherit; }
-:focus-visible { outline: 2px solid var(--point); outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
-h1, h2, h3, h4 { text-wrap: balance; margin: 0; font-weight: 400; }
+/* VOICE work: 사장님에게 보내는 영업 페이지 + 대표님이 보는 기획 메모 층
+   IDEA 유튜브 스튜디오의 '시청 지속 그래프'와 채널 진단서. 결과 자랑 대신 상대 채널을 먼저 읽어 주는 페이지
+   PICTURE 첫 화면의 큰 시청 지속 곡선: 지금(첫 40초에 이탈) vs 고친 뒤 목표, 이탈 지점에 주석
+   COLOUR 밤 편집실 같은 자두빛 검정 바탕, 흰 글자, 장미색 강조, 황혼 보라 보조. 기획 메모는 노란 포스트잇
+   TYPE Gothic A1 300 크게(제목) + Gothic A1 본문, 숫자는 Inter Tight
+   LAYOUT 노트북: 제목 위 가로, 그래프가 그 아래 전폭. 폰: 제목, 그래프, 버튼 순 */
+:root{color-scheme:dark;--bg:#1a0f1f;--bg2:#24162b;--line:#3a2a42;--ink:#f6f1f7;--mute:#b7a8bf;--rose:#ff8fa3;--dusk:#8f7aa8;--memo:#ffe98a;--memo-ink:#2a2200}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.7 "Gothic A1","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.02em;line-height:1.2;text-wrap:balance}
+p{margin:0}
+.num{font-family:"Inter Tight","Gothic A1",sans-serif;font-variant-numeric:tabular-nums}
+.band{padding-block:clamp(56px,8vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto}
+.band+.band{border-top:1px solid var(--line)}
+h2{font-size:clamp(28px,4.4vw,42px);font-weight:300}
+h2 b{font-weight:800}
+.sub{color:var(--mute);margin-top:14px;max-width:38em}
+.tag{display:inline-block;font-size:13px;color:var(--bg);background:var(--dusk);border-radius:4px;padding:1px 7px;font-weight:700;vertical-align:middle}
+.blank{color:var(--mute);border-bottom:1px dashed var(--dusk)}
 
-.inner { max-width: 760px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
-section { padding-block: 88px; }
-section + section { border-top: 1px solid var(--line); }
-.label { font: 500 13px/1 var(--mono); letter-spacing: .08em; color: var(--point); }
-h2 { font: 400 clamp(30px, 6.4vw, 44px)/1.3 var(--display); margin-top: 14px; }
-.lead { color: var(--muted); margin: 16px 0 0; max-width: 36em; }
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.nav .wrap{display:flex;align-items:center;gap:12px;height:60px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:18px;text-decoration:none;flex:none}
+.logo i{width:18px;height:18px;border-radius:50%;border:3px solid var(--rose);display:block}
+.menu{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}
+.menu::-webkit-scrollbar{display:none}
+.menu a{text-decoration:none;color:var(--mute);font-size:14px;padding:6px 9px;border-radius:6px;white-space:nowrap}
+.menu a:hover{color:var(--ink);background:var(--bg2)}
+.memo-btn{flex:none;border:0;border-radius:999px;padding:8px 13px;font:700 13px/1 inherit;cursor:pointer;background:var(--memo);color:var(--memo-ink)}
+body:not(.memo) .memo-btn{background:var(--bg2);color:var(--mute)}
 
-/* 빈칸 */
-.slot { border: 1.5px dashed var(--slot); background: var(--slot-bg); color: var(--slot); border-radius: 10px; padding: 14px 16px; font-size: 14px; line-height: 1.6; }
-.slot b { display: block; font: 500 12px/1 var(--mono); letter-spacing: .08em; margin-bottom: 6px; }
-.slot.inline { display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: inherit; }
-.slot.big { padding: 22px 20px; }
+.memo-note{display:none;background:var(--memo);color:var(--memo-ink);border-radius:4px 14px 14px 14px;padding:16px 18px;font-size:14.5px;line-height:1.6;margin-top:28px;max-width:760px}
+body.memo .memo-note{display:block}
+.memo-note h4{margin:0 0 8px;font-size:13px;font-weight:800}
+.memo-note dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}
+.memo-note dt{font-weight:800;white-space:nowrap}
+.memo-note dd{margin:0}
+.plan{display:none;background:var(--memo);color:var(--memo-ink)}
+body.memo .plan{display:block}
+.plan h2{font-weight:800;font-size:clamp(26px,3.6vw,36px)}
+.plan .sub{color:#5a4d10}
+.plan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.plan-grid+.plan-grid{margin-top:14px}
+.plan-card{background:rgba(255,255,255,.55);border-radius:12px;padding:18px}
+.plan-card h3{font-size:17px;font-weight:800;margin:4px 0 8px}
+.plan-card ul{margin:0;padding-left:1.1em;font-size:14.5px;display:grid;gap:5px}
+.plan-card .n{font-size:13px;font-weight:800;color:#7a5e00}
 
-/* 상단 메뉴 */
-.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-.nav .inner { display: flex; align-items: center; gap: 16px; padding-block: 12px; max-width: 1080px; }
-.logo { display: flex; align-items: center; gap: 8px; font: 400 19px/1 var(--display); flex: none; text-decoration: none; }
-.rec-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--point); animation: blink 1.6s ease-in-out infinite; }
-@keyframes blink { 50% { opacity: .3; } }
-.menu { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; flex: 1; min-width: 0; }
-.menu::-webkit-scrollbar { display: none; }
-.menu a { text-decoration: none; font-size: 14px; color: var(--muted); padding: 6px 10px; border-radius: 6px; white-space: nowrap; }
-.menu a:hover { background: var(--soft); color: var(--ink); }
-.nav .cta { flex: none; text-decoration: none; font: 700 14px/1 var(--body); background: var(--ink); color: var(--bg); padding: 10px 14px; border-radius: 8px; }
+.hero{padding-top:clamp(40px,6vw,72px)}
+.hero .who{color:var(--rose);font-weight:700;font-size:15px}
+.hero h1{font-size:clamp(36px,6.6vw,68px);font-weight:300;line-height:1.12;margin-top:14px;max-width:15em}
+.hero h1 b{font-weight:800}
+.hero .lead{color:var(--mute);font-size:clamp(16.5px,1.8vw,19px);margin-top:18px;max-width:34em}
+.chart{margin-top:clamp(28px,4vw,44px);background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:18px 18px 10px}
+.chart-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;align-items:baseline}
+.chart-head b{font-size:15px}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle;background:var(--dusk)}
+.legend span.next::before{background:var(--rose)}
+.fig{position:relative;height:clamp(230px,32vw,340px);margin-top:8px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:13px "Inter Tight","Gothic A1",sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg2);stroke-width:4px}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;font-weight:800;text-decoration:none;background:var(--rose);color:#2a0a12}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 
-/* 1. 첫 화면 */
-.hero { padding-block: 72px 88px; }
-.hero .who { font-size: 15px; color: var(--muted); }
-.hero h1 { font: 400 clamp(38px, 9vw, 64px)/1.2 var(--display); margin-top: 18px; }
-.hero .lead { font-size: 19px; }
-.proof { margin-top: 36px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-.proof > div { background: var(--bg); padding: 18px 14px; min-width: 0; }
-.proof b { display: block; font: 400 clamp(26px, 6vw, 36px)/1.1 var(--display); font-variant-numeric: tabular-nums; }
-.proof span { font-size: 13px; color: var(--muted); }
-.proof .slot { border: 0; border-radius: 0; height: 100%; }
-.proof-note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+.dx{margin-top:36px;border-radius:18px;background:var(--ink);color:#1a0f1f;overflow:hidden}
+.dx-top{padding:22px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px solid #e4dbe7}
+.dx-top h3{font-size:20px}
+.dx-top small{color:#6c5b74;font-size:13px}
+.dx-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid #e4dbe7}
+.dx-stats div{padding:16px 24px}
+.dx-stats div+div{border-left:1px solid #e4dbe7}
+.dx-stats b{display:block;font-size:clamp(22px,3vw,30px);font-weight:600;white-space:nowrap}
+.dx-stats span{font-size:13px;color:#6c5b74}
+.dx-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.dx-col{padding:22px 24px}
+.dx-col+.dx-col{border-left:1px solid #e4dbe7;background:#fff4f6}
+.dx-col h4{margin:0 0 14px;font-size:14px;color:#6c5b74}
+.dx-item{padding:12px 0;border-top:1px solid #ece4ee}
+.dx-col h4+.dx-item{border-top:0;padding-top:0}
+.dx-item .tc{font-size:13px;font-weight:600;color:#b3264a}
+.dx-item h5{margin:2px 0 4px;font-size:16.5px}
+.dx-item p{font-size:15px;color:#4a3d52}
+.dx-titles{padding:20px 24px;border-top:1px solid #e4dbe7}
+.dx-titles h4{margin:0 0 10px;font-size:14px;color:#6c5b74}
+.dx-titles ol{margin:0;padding-left:1.2em;display:grid;gap:6px;font-weight:700}
 
-/* 2. 대표 이야기 */
-.story { display: grid; grid-template-columns: 200px 1fr; gap: 32px; margin-top: 36px; align-items: start; }
-.photo { aspect-ratio: 4 / 5; border-radius: 12px; overflow: hidden; }
-.photo.slot { display: grid; place-items: center; text-align: center; }
-.story-text p { margin: 0 0 1em; font-size: 18px; }
-.story-text .slot { margin-bottom: 12px; }
-.quote-line { font: 400 22px/1.5 var(--display); border-left: 3px solid var(--point); padding-left: 16px; margin-top: 8px; }
+.beliefs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:36px}
+.belief{background:var(--bg);padding:26px 24px}
+.belief .k{font-size:44px;font-weight:300;color:var(--rose);line-height:1}
+.belief h3{font-size:20px;margin-top:18px}
+.belief p{color:var(--mute);margin-top:10px;font-size:15.5px}
 
-/* 3. 원칙 */
-.rules { display: grid; gap: 0; margin-top: 36px; }
-.rule { display: grid; grid-template-columns: 56px 1fr; gap: 12px; padding: 22px 0; border-top: 1px solid var(--line); }
-.rule:last-child { border-bottom: 1px solid var(--line); }
-.rule .n { font: 400 28px/1 var(--display); color: var(--point); }
-.rule h3 { font: 700 19px/1.4 var(--body); }
-.rule p { margin: 6px 0 0; color: var(--muted); font-size: 16px; }
+.seats-wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.seats{display:flex;gap:clamp(12px,2.4vw,22px);flex-wrap:wrap}
+.seat{width:clamp(76px,11vw,112px);aspect-ratio:1;border-radius:50%;border:2px dashed var(--dusk);display:grid;place-items:center;text-align:center;font-size:13px;color:var(--mute);line-height:1.3}
+.seat.open{border:3px solid var(--rose);color:var(--ink);font-weight:700}
 
-/* 4. 진행 순서 */
-.steps { list-style: none; padding: 0; margin: 36px 0 0; display: grid; }
-.steps li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; position: relative; padding-bottom: 28px; }
-.steps li:not(:last-child)::after { content: ""; position: absolute; left: 21px; top: 44px; bottom: 0; width: 2px; background: var(--line); }
-.steps .n { width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: var(--bg); display: grid; place-items: center; font: 400 18px/1 var(--display); }
-.steps h3 { font: 700 18px/1.4 var(--body); margin-top: 9px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.steps p { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
-.tc { font-family: var(--mono); font-variant-numeric: tabular-nums; color: var(--tc); background: var(--tc-bg); padding: 2px 7px; border-radius: 3px; font-size: 12px; font-weight: 500; }
-.you { font-size: 13px; color: var(--point); margin-top: 6px; }
+.steps{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.steps li{border-top:3px solid var(--dusk);padding-top:16px}
+.steps li:first-child{border-color:var(--rose)}
+.steps .when{font-size:13px;color:var(--rose);font-weight:700}
+.steps h3{font-size:18px;margin-top:6px}
+.steps p{color:var(--mute);font-size:15px;margin-top:8px}
+.steps .you{margin-top:12px;font-size:13.5px;color:var(--ink);background:var(--bg2);border-radius:8px;padding:8px 10px}
 
-/* 5. 비교표 */
-.cmp-wrap { overflow-x: auto; margin-top: 36px; }
-.cmp { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 15px; }
-.cmp th, .cmp td { padding: 14px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-.cmp thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
-.cmp thead th.us { color: var(--point); font-weight: 700; }
-.cmp td:first-child { font-weight: 700; white-space: nowrap; width: 110px; }
-.cmp td.them { color: var(--muted); }
-.cmp td.us { background: var(--point-soft); }
+.works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+.player{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--bg2);border:1px solid var(--line)}
+.player img,.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.player button{position:absolute;inset:0;width:100%;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}
+.player button i{width:56px;height:56px;border-radius:50%;background:var(--rose);display:grid;place-items:center}
+.player button i::after{content:"";border-left:16px solid #2a0a12;border-block:10px solid transparent;margin-left:4px}
+.player .empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:13px;padding:10px}
+.work h3{font-size:16.5px;margin-top:12px}
+.work p{color:var(--mute);font-size:14.5px;margin-top:4px}
 
-/* 6. 깊은 사례 */
-.case { margin-top: 40px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
-.case-top { padding: 24px; }
-.case-top .tag { font-size: 13px; color: var(--muted); }
-.case h3 { font: 400 clamp(24px, 5vw, 30px)/1.35 var(--display); margin-top: 8px; }
-.case-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.case-grid > div { background: var(--bg); padding: 18px 16px; min-width: 0; }
-.case-grid b { display: block; font: 400 28px/1.1 var(--display); color: var(--point); font-variant-numeric: tabular-nums; }
-.case-grid span { font-size: 13px; color: var(--muted); }
-.case-grid .slot { border: 0; border-radius: 0; height: 100%; }
-.case-body { padding: 20px 24px 24px; display: grid; gap: 14px; }
-.case-body h4 { font: 700 14px/1 var(--body); color: var(--muted); }
-.case-body p { margin: 6px 0 0; }
-.source { font-size: 12px; color: var(--muted); }
+.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px}
+.price{border:1px solid var(--line);border-radius:16px;padding:22px}
+.price.main{border-color:var(--rose)}
+.price h3{font-size:17px}
+.price .won{font-size:28px;font-weight:600;margin-top:10px;white-space:nowrap}
+.price ul{margin:12px 0 0;padding-left:1.1em;color:var(--mute);font-size:14.5px;display:grid;gap:4px}
+.note{color:var(--mute);font-size:13.5px;margin-top:14px}
+.contact{background:var(--rose);color:#2a0a12}
+.contact h2{font-weight:300}
+.contact .sub{color:#5b1a2a}
+.contact .blank{color:#5b1a2a;border-color:#5b1a2a}
+.rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:30px}
+.row{background:rgba(255,255,255,.4);border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.row span{display:block;font-size:13px;color:#5b1a2a}
+.row b{font-weight:700;overflow-wrap:anywhere}
+.copy{border:0;border-radius:999px;background:#2a0a12;color:var(--rose);font:700 13px/1 inherit;padding:9px 12px;cursor:pointer;flex:none}
+.foot{padding:28px 16px;text-align:center;color:var(--mute);font-size:13px}
 
-/* 영상 자리 */
-.player { position: relative; width: 100%; max-width: 100%; aspect-ratio: 16 / 9; background: var(--frame); border-radius: 10px; overflow: hidden; }
-.player iframe, .player img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
-.player button.play { position: absolute; inset: 0; width: 100%; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center; padding: 0; }
-.play-ico { width: 60px; height: 60px; border-radius: 50%; background: var(--point); display: grid; place-items: center; }
-.play-ico::after { content: ""; border-left: 17px solid #fff; border-top: 10px solid transparent; border-bottom: 10px solid transparent; margin-left: 5px; }
-.player .empty { position: absolute; inset: 0; display: grid; place-items: center; color: var(--frame-fg); font-size: 13px; text-align: center; padding: 12px; }
-
-/* 7. 함께한 채널 */
-.ch-list { display: grid; gap: 14px; margin-top: 36px; }
-.ch { border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: grid; grid-template-columns: 1fr 240px; gap: 20px; align-items: start; }
-.ch > div { min-width: 0; }
-.ch-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.ch-head h3 { font: 700 18px/1.4 var(--body); }
-.pill { font-size: 12px; padding: 3px 9px; border-radius: 999px; background: var(--soft); color: var(--muted); }
-.pill.new { background: var(--tc-bg); color: var(--tc); }
-.ch dl { margin: 12px 0 0; display: grid; gap: 8px; font-size: 15px; }
-.ch dt { font-size: 12px; color: var(--muted); }
-.ch dd { margin: 0; }
-.ch-note { font-size: 14px; color: var(--muted); margin-top: 14px; }
-
-/* 8. 사장님이 보낸 말 */
-.msgs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 36px; }
-.msg { background: var(--soft); border-radius: 18px 18px 18px 4px; padding: 18px 20px; min-width: 0; }
-.msg p { margin: 0; font-size: 17px; }
-.msg small { display: block; margin-top: 10px; font-size: 13px; color: var(--muted); }
-.msg.slot { border-radius: 18px 18px 18px 4px; }
-
-/* 9. 맞는 분 */
-.fit { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 36px; }
-.fit > div { border-radius: 14px; padding: 22px; min-width: 0; }
-.fit .yes { background: var(--point-soft); }
-.fit .no { border: 1px solid var(--line); }
-.fit h3 { font: 700 17px/1.4 var(--body); }
-.fit ul { margin: 12px 0 0; padding-left: 1.1em; display: grid; gap: 8px; font-size: 15px; }
-.fit li span { display: block; color: var(--muted); font-size: 13px; }
-
-/* 10. 가격 · 문의 */
-.prices { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 36px; }
-.price { border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: grid; gap: 8px; align-content: start; min-width: 0; }
-.price h3 { font: 700 17px/1.4 var(--body); }
-.price .won { font: 400 26px/1.2 var(--display); }
-.price ul { margin: 4px 0 0; padding-left: 1.1em; font-size: 14px; color: var(--muted); display: grid; gap: 4px; }
-.price-note { font-size: 13px; color: var(--muted); margin-top: 12px; }
-.contact { background: var(--ink); color: var(--bg); }
-.contact h2 { color: var(--bg); }
-.contact .lead { color: color-mix(in srgb, var(--bg) 72%, transparent); }
-.contact .label { color: color-mix(in srgb, var(--bg) 70%, transparent); }
-.rows { display: grid; gap: 10px; margin-top: 32px; max-width: 480px; }
-.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border: 1px solid color-mix(in srgb, var(--bg) 25%, transparent); border-radius: 10px; }
-.row span { font-size: 12px; opacity: .7; display: block; }
-.row b { font: 500 16px/1.4 var(--mono); user-select: all; word-break: break-all; }
-.row .slot { padding: 2px 8px; font-size: 14px; }
-.copy { background: var(--bg); color: var(--ink); border: 0; border-radius: 6px; padding: 8px 12px; font: 700 13px/1 var(--body); cursor: pointer; flex: none; }
-.foot { padding-block: 28px; font-size: 13px; color: var(--muted); text-align: center; }
-
-@media (max-width: 640px) {
-  section { padding-block: 64px; }
-  .story { grid-template-columns: 1fr; }
-  .photo { max-width: 220px; }
-  .proof { grid-template-columns: 1fr; }
-  .case-grid { grid-template-columns: 1fr; }
-  .ch { grid-template-columns: 1fr; }
-  .msgs, .fit { grid-template-columns: 1fr; }
-  .nav .cta { display: none; }
-}
+@media(max-width:860px){.plan-grid,.beliefs,.works,.prices,.rows{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.seats-wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.dx-body{grid-template-columns:minmax(0,1fr)}.dx-col+.dx-col{border-left:0;border-top:1px solid #e4dbe7}.dx-stats div{padding:14px}.steps{grid-template-columns:minmax(0,1fr)}.menu{display:none}.nav .wrap{justify-content:space-between}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="memo">
 
 <!--
-  ▼▼▼ 비어 있는 자리는 여기 데이터만 채우면 페이지에 나타납니다 ▼▼▼
-  - 값이 "" 이거나 [] 이면 점선 빈칸으로 보입니다.
-  - 숫자는 실제로 확인한 값만, 기간과 출처를 같이 적습니다.
-  - 카톡 후기는 받은 문장 그대로, 이름 대신 업종만.
-  - youtube 칸에는 유튜브 주소를 그대로 붙여 넣으면 됩니다.
+  ▼ 여기 데이터만 고치면 페이지가 바뀝니다 ▼
+  memo: true면 노란 기획 메모가 보입니다. 사장님께 보낼 때는 false.
+  diagnoses: 영업 메일마다 진단 하나. 키가 "kim-tax"면 주소 끝에 #kim-tax 를 붙여 보내면 그 사장님 진단이 첫 화면에 뜹니다.
+             키가 없거나 틀리면 "sample"(예시)이 뜹니다. now/next는 20초 간격 시청 지속 비율(%).
+  works: 실제로 만든 영상만. youtube 칸에 주소 그대로.
 -->
 <script id="data" type="application/json">
 {
-  "brand": "올어라운드",
-  "headline": "",
-  "proof": [
-    { "value": "", "label": "함께한 채널" },
-    { "value": "", "label": "만든 영상" },
-    { "value": "", "label": "함께한 기간" }
+  "memo": true,
+  "seatsOpen": 3,
+  "diagnoses": {
+    "sample": {
+      "who": "",
+      "label": "예시 · 가상의 세무사 채널",
+      "stats": [["9편", "올린 영상"], ["5개월 전", "마지막 업로드"], ["140회", "영상당 평균 조회수"]],
+      "problems": [
+        ["0:00 – 0:40", "인사와 자기소개로 40초", "제목은 '종합소득세 환급'인데 환급 이야기는 0:41에 처음 나옵니다. 그래프가 꺾이는 곳이 정확히 여기입니다."],
+        ["썸네일 9장", "9장이 모두 같은 얼굴, 같은 구도", "목록에서 영상끼리 구분이 안 됩니다. 무엇을 알려 주는 영상인지 썸네일에 단어가 없습니다."],
+        ["주제", "세무사라면 누구나 하는 이야기", "상담 때 손님이 실제로 묻는 질문이 영상에 없습니다. 이 세무사님만 겪은 사례가 빠져 있습니다."]
+      ],
+      "plan": [
+        ["첫 5초", "제목이 약속한 장면부터", "'환급 받을 수 있는 사람' 체크리스트를 화면에 바로 띄우고 시작합니다."],
+        ["인터뷰", "한 시간 녹음으로 재료부터", "이번 달 상담에서 가장 많이 받은 질문 다섯 개를 듣고 그중 세 개를 영상으로."],
+        ["썸네일", "한 장에 한 단어", "얼굴은 그대로 두고 '환급', '가산세'처럼 손님이 검색하는 단어를 크게."]
+      ],
+      "titles": ["5월에 환급 못 받는 프리랜서의 공통점 3가지", "세무사가 상담 때 제일 많이 듣는 질문, 처음부터 답해 드립니다", "가산세 낸 손님 장부에서 매번 보이는 실수"],
+      "now": [100, 72, 52, 40, 35, 31, 28, 26, 24, 22, 21, 20, 19],
+      "next": [100, 90, 82, 74, 68, 62, 57, 53, 49, 46, 43, 41, 39],
+      "drop": "첫 40초에 48%가 나갑니다"
+    }
+  },
+  "works": [
+    { "title": "", "did": "", "youtube": "" },
+    { "title": "", "did": "", "youtube": "" },
+    { "title": "", "did": "", "youtube": "" }
   ],
-  "proofNote": "",
-  "photo": "",
-  "story": [],
-  "storyQuote": "",
-  "cases": [
-    { "industry": "", "title": "", "metrics": [ { "value": "", "label": "" }, { "value": "", "label": "" }, { "value": "", "label": "" } ],
-      "before": "", "did": "", "after": "", "source": "", "youtube": "" }
+  "prices": [
+    { "name": "채널 진단", "price": "무료", "items": ["채널 링크만 보내 주시면 진단서 한 장", "15분 통화로 설명"] },
+    { "name": "편집 운영", "price": "", "items": ["보내 주신 촬영본으로 편집 · 썸네일 · 업로드", "월 4편 기준"] },
+    { "name": "전체 운영", "price": "", "items": ["인터뷰 · 기획 · 대본 · 촬영 · 편집 · 업로드", "매달 숫자 보고와 다음 달 기획"], "main": true }
   ],
-  "channels": [],
-  "messages": [],
-  "prices": [],
   "email": "",
   "phone": "",
   "kakao": ""
 }
 </script>
-<!-- ▲▲▲ 여기까지 ▲▲▲ -->
 
 <header class="nav">
-  <div class="inner">
-    <a class="logo" href="#top"><span class="rec-dot" aria-hidden="true"></span><span class="brand">올어라운드</span></a>
-    <nav class="menu" aria-label="페이지 메뉴">
-      <a href="#about">소개</a><a href="#way">일하는 방식</a><a href="#cases">사례</a><a href="#channels">함께한 채널</a><a href="#voices">후기</a><a href="#price">비용</a>
-    </nav>
-    <a class="cta" href="#contact">상담 신청</a>
+  <div class="wrap">
+    <a class="logo" href="#top"><i aria-hidden="true"></i>올어라운드</a>
+    <nav class="menu" aria-label="페이지 메뉴"><a href="#dx">진단서</a><a href="#believe">믿는 것</a><a href="#how">진행</a><a href="#works">작업</a><a href="#price">비용</a></nav>
+    <button class="memo-btn" type="button" id="memoBtn">기획 메모 끄기</button>
   </div>
 </header>
 
 <main id="top">
-  <!-- 1. 첫 화면 -->
-  <section class="hero">
-    <div class="inner">
-      <div class="who">1인 전문직 · 강사 · 자영업 사장님 유튜브</div>
-      <h1 id="headline"></h1>
-      <p class="lead">기획부터 촬영, 편집, 운영까지 대표가 직접 맡습니다. 사장님 본업 이야기를 손님이 끝까지 보는 영상으로 바꿉니다.</p>
-      <div class="proof" id="proof"></div>
-      <div class="proof-note" id="proofNote"></div>
-    </div>
-  </section>
-
-  <!-- 2. 대표 이야기 -->
-  <section id="about">
-    <div class="inner">
-      <div class="label">ABOUT</div>
-      <h2>저는 이런 사람입니다</h2>
-      <div class="story">
-        <div class="photo" id="photo"></div>
-        <div class="story-text" id="story"></div>
+  <section class="band plan">
+    <div class="wrap">
+      <h2>이 페이지 하나로 설득하는 방법</h2>
+      <p class="sub">거래처 0, 내세울 큰 채널 없음, 메일로 영업. 이 조건에서 내일은맑음처럼 결과를 쌓아 보여 주면 질 수밖에 없습니다. 그래서 결과 대신 <b>상대 채널을 먼저 읽어 주는 실력</b>으로 설득합니다.</p>
+      <div class="plan-grid">
+        <div class="plan-card"><div class="n">어필할 강점 1</div><h3>먼저 읽어 줍니다</h3><ul><li>메일마다 그 사장님 채널 진단서를 붙임</li><li>링크를 열면 첫 화면에 자기 채널 이야기</li><li>실적이 없어도 실력이 바로 보임</li></ul></div>
+        <div class="plan-card"><div class="n">어필할 강점 2</div><h3>틀이 없습니다</h3><ul><li>대표님 말: "잘되는 이유는 여러 가지", "대본 틀은 절대 안 된다"</li><li>그대로 신념 1번으로 올림</li></ul></div>
+        <div class="plan-card"><div class="n">어필할 강점 3</div><h3>지금 오면 대표가 전부 붙습니다</h3><ul><li>거래처 0을 숨기지 않고 '이번 달 자리 3곳'으로</li><li>작은 회사라서 가능한 집중을 약점이 아니라 이유로</li></ul></div>
+      </div>
+      <div class="plan-grid">
+        <div class="plan-card"><div class="n">레퍼런스에서 가져온 것</div><ul><li>한 줄로 박는 선언형 제목 (내일은맑음)</li><li>원칙을 문장으로 공개하는 방식 (내일은맑음)</li><li>한 채널을 숫자와 출처로 깊게 (리온)</li><li>단계마다 사장님이 할 일 (내일은맑음)</li><li>기본 가격 공개 (두 곳 공통)</li></ul></div>
+        <div class="plan-card"><div class="n">뺀 것</div><ul><li>구독자 합계 실시간 카운터, 누적 1억 회</li><li>14개 채널 × 영상 6편 목록</li><li>카톡 후기, 고객 인터뷰 영상: 받은 게 없음</li><li>흔한 대행 비교표: 남을 깎는 말보다 우리 진단이 셈</li><li>병원용 원칙 (불안 대신 안심 등)</li></ul></div>
+        <div class="plan-card"><div class="n">우리만 새로 넣은 것</div><ul><li>받는 사람 이름이 뜨는 개인 진단 화면 (주소 끝 #키)</li><li>시청 지속 그래프로 문제를 눈에 보이게</li><li>대표님 말에서 뽑은 신념 3개</li><li>이번 달 남은 자리</li></ul></div>
       </div>
     </div>
   </section>
 
-  <!-- 3. 일하는 원칙 -->
-  <section id="way">
-    <div class="inner">
-      <div class="label">HOW WE WORK</div>
-      <h2>이렇게 일합니다</h2>
-      <div class="rules">
-        <div class="rule"><span class="n">1</span><div><h3>제목이 약속한 장면을 5초 안에 보여 드립니다</h3><p>인사와 소개로 시작하면 시청자는 그 사이에 나갑니다. 모든 영상의 첫 5초를 따로 설계합니다.</p></div></div>
-        <div class="rule"><span class="n">2</span><div><h3>잘된 영상을 따라 하지 않습니다</h3><p>상담 때 손님이 제일 많이 묻는 질문, 사장님만 아는 현장 이야기가 기획의 재료입니다.</p></div></div>
-        <div class="rule"><span class="n">3</span><div><h3>조회수보다 문의를 봅니다</h3><p>영상을 보고 연락한 손님이 몇 명인지 매달 같이 확인하고, 그 숫자로 다음 영상을 정합니다.</p></div></div>
-        <div class="rule"><span class="n">4</span><div><h3>말을 잘 못하셔도 괜찮습니다</h3><p>평소 손님에게 설명하시는 말투 그대로 대사를 다듬고, 외우지 않게 짧게 끊어서 찍습니다.</p></div></div>
-        <div class="rule"><span class="n">5</span><div><h3>감당할 만큼만 맡습니다</h3><p>한 달에 맡는 채널 수를 정해 두고 넘기지 않습니다. 지금 함께하는 분께 소홀해지지 않는 게 먼저입니다.</p></div></div>
+  <section class="band hero">
+    <div class="wrap">
+      <div class="who" id="who">영상 몇 개 올리고 멈춘 사장님 채널</div>
+      <h1 id="h1">자랑보다 먼저, <b>사장님 채널부터 읽어 드립니다</b></h1>
+      <p class="lead">1인 전문직, 강사, 자영업 사장님 유튜브를 기획부터 촬영, 편집, 운영까지 올어라운드 한 팀이 끝까지 맡습니다. 계약 전에 채널을 먼저 보고, 어디서 시청자가 나가는지부터 말씀드립니다.</p>
+      <div class="chart">
+        <div class="chart-head"><b id="chartTitle">시청 지속 그래프</b><div class="legend"><span>지금</span><span class="next">고친 뒤 목표</span></div></div>
+        <div class="fig" id="fig" role="img" aria-label="영상 시작 후 시간에 따라 남아 있는 시청자 비율. 지금은 첫 40초에 크게 떨어지고, 고친 뒤 목표는 완만하게 내려간다."></div>
       </div>
+      <div class="cta-row"><a class="btn" href="#contact">채널 링크 보내고 진단 받기</a><a class="btn ghost" href="#dx">진단서 먼저 보기</a></div>
+      <aside class="memo-note"><h4>기획 메모 · 첫 화면</h4><dl><dt>가져옴</dt><dd>내일은맑음의 한 줄 선언형 제목 ("기획은 녹음기부터 켭니다")</dd><dt>뺌</dt><dd>구독자 합계 449,650명 카운터. 우리 숫자로는 오히려 약점이 보입니다</dd><dt>우리 것</dt><dd>그래프 자리에 받는 사람 채널의 실제 이탈 지점. 메일 링크 끝에 #키를 붙이면 제목도 "OO 사장님 채널, 먼저 봤습니다"로 바뀝니다</dd></dl></aside>
+    </div>
+  </section>
 
-      <div class="label" style="margin-top:72px">PROCESS</div>
-      <h2>진행 순서</h2>
+  <section class="band" id="dx">
+    <div class="wrap">
+      <h2>계약 전에 <b>이런 진단서</b>를 먼저 드립니다</h2>
+      <p class="sub">영상 몇 편과 숫자를 직접 보고, 문제 세 가지와 우리라면 할 일 세 가지를 한 장에 적습니다.</p>
+      <article class="dx" id="dxCard"></article>
+      <aside class="memo-note"><h4>기획 메모 · 진단서</h4><dl><dt>가져옴</dt><dd>리온의 '한 채널을 숫자와 출처로 깊게' 방식</dd><dt>바꿈</dt><dd>우리 고객 결과가 아니라 받는 사람 채널을 깊게. 영업 메일에 붙이는 분석이 그대로 포트폴리오가 됩니다</dd><dt>할 일</dt><dd>지금 숫자와 문장은 가상의 예시입니다. 메일 보낼 채널마다 diagnoses에 하나씩 추가</dd></dl></aside>
+    </div>
+  </section>
+
+  <section class="band" id="believe">
+    <div class="wrap">
+      <h2>올어라운드가 <b>믿는 세 가지</b></h2>
+      <div class="beliefs">
+        <div class="belief"><div class="k num">1</div><h3>잘되는 이유는 채널마다 다릅니다</h3><p>그래서 정해 둔 틀이 없습니다. 대본은 매번 그 사장님이 한 말로 새로 씁니다. 다른 채널에서 통한 공식을 옮겨 붙이지 않습니다.</p></div>
+        <div class="belief"><div class="k num">2</div><h3>작은 채널일수록 한 편이 무겁습니다</h3><p>구독자 수천 명을 약속하지 않습니다. 영상 한 편이 손님 한 명에게 닿아 연락이 오게 만드는 것, 거기서 시작합니다.</p></div>
+        <div class="belief"><div class="k num">3</div><h3>처음부터 끝까지, 이름 그대로</h3><p>인터뷰한 사람이 기획하고, 찍고, 편집하고, 숫자까지 봅니다. 사장님 말이 중간에 다른 사람을 거치며 흐려지지 않습니다.</p></div>
+      </div>
+      <aside class="memo-note"><h4>기획 메모 · 신념</h4><dl><dt>가져옴</dt><dd>내일은맑음처럼 원칙을 문장으로 공개하는 방식만</dd><dt>뺌</dt><dd>그쪽 원칙 6개 문구. 베낀 문장은 읽는 사람이 먼저 압니다</dd><dt>근거</dt><dd>1번은 대표님 말 "답이 여러 가지", "대본 틀은 절대 안 된다". 2번은 작은 채널 타깃 결정. 3번은 '올어라운드'라는 이름. 대표님 표현으로 고쳐 주세요</dd></dl></aside>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap seats-wrap">
+      <div>
+        <h2>이번 달 새로 맡는 채널은 <b><span class="num" id="seatN">3</span>곳</b>입니다</h2>
+        <p class="sub">대표가 인터뷰부터 보고까지 직접 붙을 수 있는 만큼만 받습니다. 지금 시작하시면 기획 회의부터 촬영 현장까지 대표가 함께합니다.</p>
+      </div>
+      <div class="seats" id="seats"></div>
+    </div>
+    <div class="wrap"><aside class="memo-note"><h4>기획 메모 · 남은 자리</h4><dl><dt>가져옴</dt><dd>내일은맑음 '감당할 만큼만 맡아요'의 태도</dd><dt>바꿈</dt><dd>그쪽은 '평균 2년' 같은 증거가 있지만 우리는 없음. 대신 지금 비어 있다는 사실을 집중의 이유로 씁니다</dd><dt>정할 것</dt><dd>자리 수는 대표님 손이 감당되는 숫자로 (seatsOpen). 진행 중 채널이 0이면 빈 자리만 보입니다</dd></dl></aside></div>
+  </section>
+
+  <section class="band" id="how">
+    <div class="wrap">
+      <h2>진행은 <b>네 단계</b>입니다</h2>
       <ol class="steps">
-        <li><span class="n">1</span><div><h3>무료 채널 진단 <span class="tc">15분 통화</span></h3><p>최근 영상 3개를 보고, 시청자가 어디서 나가는지 하나만 짚어 드립니다.</p><div class="you">사장님: 채널 링크만 보내 주세요</div></div></li>
-        <li><span class="n">2</span><div><h3>인터뷰 <span class="tc">1~2시간</span></h3><p>하시는 일, 손님이 자주 묻는 것, 꼭 하고 싶은 이야기를 녹음하며 듣습니다.</p><div class="you">사장님: 편하게 이야기만 해 주세요</div></div></li>
-        <li><span class="n">3</span><div><h3>기획 · 대본 <span class="tc">1주</span></h3><p>한 달 치 주제와 제목, 첫 5초를 먼저 정하고 사장님 말투로 대본을 씁니다.</p><div class="you">사장님: 기획안 확인 30분</div></div></li>
-        <li><span class="n">4</span><div><h3>촬영 <span class="tc">월 1회</span></h3><p>사무실이나 매장으로 찾아가 한 달 치를 하루에 찍습니다.</p><div class="you">사장님: 촬영 날 반나절</div></div></li>
-        <li><span class="n">5</span><div><h3>편집 · 업로드 · 월간 보고 <span class="tc">매달</span></h3><p>올린 뒤 클릭률, 시청 지속 시간, 문의 수를 정리해 드리고 다음 달 기획을 고칩니다.</p><div class="you">사장님: 보고서 확인 10분</div></div></li>
+        <li><div class="when">무료 · 3일 안에</div><h3>채널 진단서</h3><p>최근 영상과 숫자를 보고 문제 세 가지, 할 일 세 가지를 적어 보내 드립니다.</p><div class="you">사장님: 채널 링크 하나</div></li>
+        <li><div class="when">1~2시간</div><h3>인터뷰</h3><p>손님이 자주 묻는 것, 사장님만 겪은 일, 꼭 하고 싶은 이야기를 녹음하며 듣습니다.</p><div class="you">사장님: 편하게 이야기만</div></li>
+        <li><div class="when">첫 달</div><h3>기획 · 촬영 · 편집</h3><p>인터뷰에서 나온 말로 주제와 대본을 쓰고, 사무실이나 매장에 찾아가 한 번에 찍습니다.</p><div class="you">사장님: 기획 확인, 촬영 반나절</div></li>
+        <li><div class="when">매달</div><h3>숫자 보고</h3><p>조회수보다 영상을 보고 온 연락이 몇 건인지 같이 보고, 다음 달 주제를 고칩니다.</p><div class="you">사장님: 보고서 10분</div></li>
       </ol>
-
-      <div class="label" style="margin-top:72px">DIFFERENCE</div>
-      <h2>흔한 대행과 다른 점</h2>
-      <div class="cmp-wrap">
-        <table class="cmp">
-          <thead><tr><th></th><th>흔한 대행</th><th class="us">올어라운드</th></tr></thead>
-          <tbody>
-            <tr><td>기획의 출발</td><td class="them">잘된 영상, 유행하는 주제</td><td class="us">사장님 인터뷰와 손님이 실제로 묻는 질문</td></tr>
-            <tr><td>첫 5초</td><td class="them">인사, 채널 소개</td><td class="us">제목이 약속한 장면부터</td></tr>
-            <tr><td>담당자</td><td class="them">계약은 대표, 작업은 다른 사람</td><td class="us">대표가 기획과 촬영을 직접</td></tr>
-            <tr><td>보고</td><td class="them">조회수, 구독자 수</td><td class="us">영상을 보고 온 문의 수까지</td></tr>
-            <tr><td>대본</td><td class="them">대행사가 쓴 문장을 외워서 읽기</td><td class="us">사장님 말투 그대로, 짧게 끊어서</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <aside class="memo-note"><h4>기획 메모 · 진행</h4><dl><dt>가져옴</dt><dd>단계마다 사장님이 쓸 시간을 적는 방식</dd><dt>뺌</dt><dd>카메라 2~3대, 담당 PD, 프롬프터 같은 규모 자랑. 우리 실제 방식으로 대표님이 고쳐 주세요</dd><dt>우리 것</dt><dd>1단계가 무료 진단서. 메일에서 이미 받은 그것입니다</dd></dl></aside>
     </div>
   </section>
 
-  <!-- 6. 깊은 사례 -->
-  <section id="cases">
-    <div class="inner">
-      <div class="label">CASE</div>
-      <h2>한 채널을 깊게 보여 드립니다</h2>
-      <p class="lead">숫자는 모두 유튜브 스튜디오 기준이며, 기간을 같이 적었습니다.</p>
-      <div id="caseList"></div>
+  <section class="band" id="works">
+    <div class="wrap">
+      <h2>직접 만든 영상 <b>몇 편</b></h2>
+      <p class="sub">많이 보여 드리는 대신, 한 편마다 무엇을 했는지 적었습니다.</p>
+      <div class="works" id="worksList"></div>
+      <aside class="memo-note"><h4>기획 메모 · 작업</h4><dl><dt>뺌</dt><dd>내일은맑음의 14채널 × 6편 목록. 우리는 양으로 못 이깁니다</dd><dt>할 일</dt><dd>대표님이 가장 자신 있는 영상 3~6편. 각 영상에 '무엇을 바꿨는지' 한 줄. 카톡 후기는 받은 말이 생기면 이 아래에 붙입니다</dd></dl></aside>
     </div>
   </section>
 
-  <!-- 7. 함께한 채널 -->
-  <section id="channels">
-    <div class="inner">
-      <div class="label">CHANNELS</div>
-      <h2>함께한 채널</h2>
-      <p class="lead">막 시작한 작은 채널도 그대로 보여 드립니다.</p>
-      <div class="ch-list" id="chList"></div>
+  <section class="band" id="price">
+    <div class="wrap">
+      <h2>비용은 <b>먼저 공개</b>합니다</h2>
+      <div class="prices" id="priceList"></div>
+      <p class="note">부가세 별도입니다. 촬영 장소와 영상 길이에 따라 상담 뒤 최종 비용을 정합니다.</p>
+      <aside class="memo-note"><h4>기획 메모 · 비용</h4><dl><dt>가져옴</dt><dd>두 레퍼런스 공통인 기본 가격 공개</dd><dt>정할 것</dt><dd>편집 운영, 전체 운영 월 금액</dd></dl></aside>
     </div>
   </section>
 
-  <!-- 8. 사장님이 보낸 말 -->
-  <section id="voices">
-    <div class="inner">
-      <div class="label">VOICES</div>
-      <h2>사장님들이 보내 주신 말</h2>
-      <p class="lead">카톡으로 받은 문장을 고치지 않고 옮겼습니다.</p>
-      <div class="msgs" id="msgs"></div>
-    </div>
-  </section>
-
-  <!-- 9. 맞는 분 -->
-  <section>
-    <div class="inner">
-      <div class="label">FIT</div>
-      <h2>이런 분과 잘 맞습니다</h2>
-      <div class="fit">
-        <div class="yes"><h3>잘 맞는 분</h3><ul>
-          <li>유튜브를 해야 하는 건 아는데 무엇부터 할지 막막한 분</li>
-          <li>본업 지식은 자신 있는데 영상으로 풀기 어려운 분</li>
-          <li>카메라 앞에서 말을 잘할 자신이 없는 분</li>
-          <li>지금 맡긴 곳과 소통이 잘 안 되는 분</li>
-        </ul></div>
-        <div class="no"><h3>권하지 않는 분</h3><ul>
-          <li>한두 달 안에 구독자 수천 명을 원하는 분<span>손님이 믿고 찾아오는 채널은 시간이 걸립니다</span></li>
-          <li>편집만 가장 싸게 맡기고 싶은 분<span>저희는 기획부터 함께합니다</span></li>
-          <li>이야기 나눌 시간을 전혀 낼 수 없는 분<span>영상의 재료는 사장님과 나눈 이야기입니다</span></li>
-        </ul></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 10. 가격 -->
-  <section id="price">
-    <div class="inner">
-      <div class="label">PRICE</div>
-      <h2>기본 비용</h2>
-      <div class="prices" id="prices"></div>
-      <p class="price-note">부가세 별도입니다. 촬영 장소와 영상 길이에 따라 상담 후 최종 비용을 정합니다.</p>
-    </div>
-  </section>
-
-  <!-- 문의 -->
-  <section class="contact" id="contact">
-    <div class="inner">
-      <div class="label">CONTACT</div>
-      <h2>계약 이야기보다<br>지금 고민부터 듣겠습니다</h2>
-      <p class="lead">채널 링크만 보내 주시면 최근 영상 3개를 보고, 가장 큰 문제 하나를 15분 통화로 말씀드립니다. 계약하지 않으셔도 됩니다.</p>
+  <section class="band contact" id="contact">
+    <div class="wrap">
+      <h2>채널 링크 하나만 보내 주세요.<br><b>진단서부터 보내 드립니다.</b></h2>
+      <p class="sub">계약 이야기는 진단서를 보신 다음에 해도 늦지 않습니다. 맞지 않는 채널이면 맞지 않는다고 말씀드립니다.</p>
       <div class="rows">
         <div class="row"><div><span>메일</span><b id="email"></b></div><button class="copy" type="button" data-copy="email">복사</button></div>
         <div class="row"><div><span>전화 · 문자</span><b id="phone"></b></div><button class="copy" type="button" data-copy="phone">복사</button></div>
-        <div class="row"><div><span>카카오톡 오픈채팅</span><b id="kakao"></b></div><button class="copy" type="button" data-copy="kakao">복사</button></div>
+        <div class="row"><div><span>카카오톡</span><b id="kakao"></b></div><button class="copy" type="button" data-copy="kakao">복사</button></div>
       </div>
+      <aside class="memo-note"><h4>기획 메모 · 문의</h4><dl><dt>가져옴</dt><dd>내일은맑음 "계약만을 위한 미팅은 하지 않아요"의 태도</dd><dt>바꿈</dt><dd>우리 말로: 링크 하나면 진단서. 메일 영업과 같은 약속이라 처음 받은 메일과 이어집니다</dd></dl></aside>
     </div>
   </section>
 </main>
-
-<div class="foot"><span class="brand">올어라운드</span></div>
+<div class="foot">올어라운드 · 유튜브 기획 · 촬영 · 편집 · 운영</div>
 
 <script>
-(function () {
-  var D;
+{
+  let D;
   try { D = JSON.parse(document.getElementById('data').textContent); }
-  catch (e) { document.body.insertAdjacentHTML('afterbegin', '<p style="padding:16px;color:red">데이터 블록 형식이 잘못됐습니다: ' + e.message + '</p>'); return; }
-  var $ = function (id) { return document.getElementById(id); };
-  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); };
-  var has = function (v) { return Array.isArray(v) ? v.length > 0 : v != null && String(v).trim() !== ''; };
-  // 빈칸: 무엇을 넣을지 적힌 점선 상자
-  var slot = function (title, hint, cls) { return '<div class="slot ' + (cls || '') + '"><b>빈칸 · ' + esc(title) + '</b>' + esc(hint) + '</div>'; };
-  var inl = function (hint) { return '<span class="slot inline">' + esc(hint) + '</span>'; };
-  var vid = function (v) { if (!v) return ''; var m = String(v).match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/); return m ? m[1] : (/^[\w-]{11}$/.test(v) ? v : ''); };
-  var player = function (id, label) {
-    var v = vid(id);
-    if (!v) return '<div class="player"><div class="empty">' + esc(label || '대표 영상') + '<br>유튜브 주소를 넣으면 여기서 재생</div></div>';
-    return '<div class="player" data-vid="' + v + '"><img loading="lazy" alt="' + esc(label) + ' 미리보기" src="https://i.ytimg.com/vi/' + v + '/hqdefault.jpg"><button class="play" type="button" aria-label="' + esc(label) + ' 재생"><span class="play-ico"></span></button></div>';
+  catch (e) { document.body.insertAdjacentHTML('afterbegin', '<p style="padding:16px;background:#fff;color:#c00">데이터 형식 오류: ' + e.message + '</p>'); throw e; }
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const has = v => v != null && String(v).trim() !== '';
+
+  // 기획 메모 켜고 끄기
+  const memoBtn = $('memoBtn');
+  const setMemo = on => { document.body.classList.toggle('memo', on); memoBtn.textContent = on ? '기획 메모 끄기' : '기획 메모 보기'; };
+  setMemo(D.memo !== false);
+  memoBtn.addEventListener('click', () => setMemo(!document.body.classList.contains('memo')));
+
+  // 시청 지속 그래프
+  const fig = $('fig');
+  let dx = null;
+  const paint = (W, H, inner) => { fig.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">' + inner + '</svg>'; };
+  const draw = () => {
+    if (!dx) return;
+    const W = fig.clientWidth, H = fig.clientHeight, L = 44, R = 12, T = 14, B = 26;
+    if (W < 50) return;
+    const now = dx.now || [], next = dx.next || [], n = Math.max(now.length, 2) - 1;
+    const x = i => L + (W - L - R) * i / n, y = v => T + (H - T - B) * (1 - v / 100);
+    const path = a => a.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join(' ');
+    const area = a => path(a) + ' L' + x(a.length - 1).toFixed(1) + ' ' + y(0) + ' L' + x(0) + ' ' + y(0) + 'Z';
+    const grid = [0, 25, 50, 75, 100].map(v => '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="var(--line)"/><text x="' + (L - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + v + '%</text>').join('');
+    const step = W < 520 ? 6 : 3;
+    const ticks = now.map((_, i) => i % step ? '' : '<text x="' + x(i) + '" y="' + (H - 6) + '" text-anchor="' + (i === 0 ? 'start' : i === n ? 'end' : 'middle') + '">' + Math.floor(i * 20 / 60) + ':' + String(i * 20 % 60).padStart(2, '0') + '</text>').join('');
+    const ax = x(2), ay = y(now[2] ?? 50), tx = Math.min(ax + 14, W - R - 170);
+    paint(W, H, grid + ticks +
+      '<path d="' + area(next) + '" fill="var(--rose)" fill-opacity=".12"/>' +
+      '<path d="' + path(next) + '" fill="none" stroke="var(--rose)" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path d="' + area(now) + '" fill="var(--dusk)" fill-opacity=".22"/>' +
+      '<path d="' + path(now) + '" fill="none" stroke="var(--dusk)" stroke-width="3" stroke-linejoin="round"/>' +
+      '<line x1="' + ax + '" x2="' + ax + '" y1="' + T + '" y2="' + y(0) + '" stroke="var(--ink)" stroke-dasharray="3 4" stroke-opacity=".5"/>' +
+      '<circle cx="' + ax + '" cy="' + ay + '" r="5" fill="var(--ink)"/>' +
+      '<text x="' + tx + '" y="' + (T + 16) + '" style="fill:var(--ink);font-weight:600">' + esc(dx.drop || '') + '</text>');
   };
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest('.player button.play'); if (!b) return;
-    var p = b.parentNode;
-    p.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + p.getAttribute('data-vid') + '?autoplay=1&rel=0&playsinline=1" title="영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+  const ro = new ResizeObserver(draw);
+  ro.observe(fig);
+
+  // 진단서: 주소 끝 #키 로 고름
+  const pick = () => { const all = D.diagnoses || {}; const k = decodeURIComponent(location.hash.slice(1)); return all[k] ? [k, all[k]] : ['sample', all.sample]; };
+  const renderDx = () => {
+    const [key, d] = pick(); if (!d) return; dx = d;
+    const mine = key !== 'sample' && has(d.who);
+    $('who').textContent = mine ? d.who + ' 사장님께' : '영상 몇 개 올리고 멈춘 사장님 채널';
+    $('h1').innerHTML = mine ? esc(d.who) + ' 사장님 채널, <b>먼저 봤습니다</b>' : '자랑보다 먼저, <b>사장님 채널부터 읽어 드립니다</b>';
+    $('chartTitle').innerHTML = mine ? esc(d.who) + ' 채널 최근 영상 시청 지속' : '시청 지속 그래프 <span class="tag">예시</span>';
+    const item = r => '<div class="dx-item"><div class="tc num">' + esc(r[0]) + '</div><h5>' + esc(r[1]) + '</h5><p>' + esc(r[2]) + '</p></div>';
+    $('dxCard').innerHTML =
+      '<div class="dx-top"><h3>채널 진단서</h3><small>' + esc(d.label || d.who) + '</small></div>' +
+      '<div class="dx-stats">' + (d.stats || []).map(s => '<div><b class="num">' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></div>').join('') + '</div>' +
+      '<div class="dx-body"><div class="dx-col"><h4>찾은 문제</h4>' + (d.problems || []).map(item).join('') + '</div>' +
+      '<div class="dx-col"><h4>올어라운드라면</h4>' + (d.plan || []).map(item).join('') + '</div></div>' +
+      '<div class="dx-titles"><h4>첫 달에 만들 영상 제목안</h4><ol>' + (d.titles || []).map(t => '<li>' + esc(t) + '</li>').join('') + '</ol></div>';
+    draw();
+  };
+  addEventListener('hashchange', renderDx);
+  renderDx();
+
+  // 남은 자리 (진행 중 2 + 빈자리 N, 진행 중 수는 busy로 조정)
+  const open = Math.max(0, Math.min(6, Number(D.seatsOpen) || 0)), busy = Math.max(0, Number(D.busy) || 0);
+  $('seatN').textContent = open;
+  $('seats').innerHTML = '<div class="seat">진행 중</div>'.repeat(busy) + '<div class="seat open">비어 있음</div>'.repeat(open);
+
+  // 영상
+  const vid = v => { const m = String(v || '').match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/); return m ? m[1] : (/^[\w-]{11}$/.test(v || '') ? v : ''); };
+  $('worksList').innerHTML = (D.works || []).map((w, i) => {
+    const v = vid(w.youtube);
+    const p = v ? '<div class="player" data-vid="' + v + '"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + v + '/hqdefault.jpg"><button type="button" aria-label="' + esc(w.title) + ' 재생"><i></i></button></div>'
+                : '<div class="player"><div class="empty">작업 영상 ' + (i + 1) + '<br>유튜브 주소를 넣으면 여기서 재생</div></div>';
+    return '<div class="work">' + p + '<h3>' + (has(w.title) ? esc(w.title) : '<span class="blank">영상 제목</span>') + '</h3><p>' + (has(w.did) ? esc(w.did) : '<span class="blank">이 영상에서 바꾼 것 한 줄</span>') + '</p></div>';
+  }).join('');
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.player button'); if (!b) return;
+    const p = b.parentNode;
+    p.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + p.dataset.vid + '?autoplay=1&rel=0&playsinline=1" title="작업 영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
   });
 
-  document.querySelectorAll('.brand').forEach(function (el) { el.textContent = D.brand || '올어라운드'; });
-
-  // 1. 첫 화면
-  $('headline').innerHTML = has(D.headline) ? esc(D.headline) : slot('한 줄 철학', '대표님이 일할 때 가장 지키는 것을 한 문장으로. 예: "OO은 OO부터 합니다" 같은 짧은 선언문', 'big');
-  $('proof').innerHTML = (D.proof || []).map(function (p) {
-    return has(p.value) ? '<div><b>' + esc(p.value) + '</b><span>' + esc(p.label) + '</span></div>' : '<div>' + slot(p.label, '실제 숫자 (작아도 됨)') + '</div>';
-  }).join('');
-  $('proofNote').innerHTML = has(D.proofNote) ? esc(D.proofNote) : '숫자 기준일과 출처 한 줄 ' + inl('예: 2026.12 기준, 유튜브 스튜디오');
-
-  // 2. 대표 이야기
-  $('photo').outerHTML = has(D.photo) ? '<div class="photo"><img src="' + esc(D.photo) + '" alt="대표 사진" style="width:100%;height:100%;object-fit:cover"></div>' : '<div class="photo slot"><div><b>빈칸 · 사진</b>촬영 현장에서 찍힌 대표님 사진 한 장</div></div>';
-  $('story').innerHTML = (has(D.story) ? D.story.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') :
-      slot('시작한 계기', '이 일을 어떻게 시작했는지. 거창하지 않아도, 솔직할수록 좋습니다.') +
-      slot('어떤 사람인지', '사장님 앞에서 대표님은 어떤 역할을 하는 사람인지 한두 문장.') +
-      slot('지키는 것', '일하면서 절대 안 하는 것, 꼭 하는 것.')) +
-    (has(D.storyQuote) ? '<p class="quote-line">' + esc(D.storyQuote) + '</p>' : slot('고객이 해 준 한마디', '대표님이 하는 일을 가장 잘 설명하는 고객의 말 한 줄'));
-
-  // 6. 깊은 사례
-  $('caseList').innerHTML = (D.cases || []).map(function (c, i) {
-    var grid = (c.metrics || []).map(function (m) {
-      return has(m.value) ? '<div><b>' + esc(m.value) + '</b><span>' + esc(m.label) + '</span></div>' : '<div>' + slot('숫자 ' + 'ABC'.charAt((c.metrics || []).indexOf(m)), '예: 검색 유입 비율, 영상 한 편 조회수, 영상 보고 온 문의 수') + '</div>';
-    }).join('');
-    var part = function (t, v, hint) { return '<div><h4>' + t + '</h4>' + (has(v) ? '<p>' + esc(v) + '</p>' : slot(t, hint)) + '</div>'; };
-    return '<article class="case"><div class="case-top"><div class="tag">CASE ' + String(i + 1).padStart(2, '0') + ' · ' + (has(c.industry) ? esc(c.industry) : inl('업종')) + '</div>' +
-      '<h3>' + (has(c.title) ? esc(c.title) : inl('이 채널에서 바꾼 한 가지를 제목으로')) + '</h3></div>' +
-      '<div class="case-grid">' + grid + '</div><div class="case-body">' +
-      part('처음 상태', c.before, '맡기 전 채널은 어땠는지. 영상 수, 평균 조회수, 고민') +
-      part('올어라운드가 한 일', c.did, '무엇을 바꿨는지 하나만. 예: 첫 5초, 주제 고르는 법') +
-      part('지금', c.after, '숫자와 함께, 사장님이 체감한 변화') +
-      player(c.youtube, '이 채널 대표 영상') +
-      '<div class="source">' + (has(c.source) ? esc(c.source) : '출처와 기간 ' + inl('예: 2025.03 — 2026.11, 유튜브 스튜디오 기준')) + '</div></div></article>';
-  }).join('');
-
-  // 7. 함께한 채널
-  var chs = D.channels || [];
-  $('chList').innerHTML = chs.length ? chs.map(function (c) {
-    return '<div class="ch"><div><div class="ch-head"><h3>' + esc(c.name) + '</h3><span class="pill">' + esc(c.industry) + '</span>' + (c.isNew ? '<span class="pill new">새로 시작</span>' : '') + (c.subs ? '<span class="pill">구독자 ' + esc(c.subs) + '</span>' : '') + '</div>' +
-      '<dl><div><dt>채널 특징</dt><dd>' + esc(c.about) + '</dd></div><div><dt>올어라운드가 한 일</dt><dd>' + esc(c.did) + '</dd></div><div><dt>함께 만든 변화</dt><dd>' + esc(c.change) + '</dd></div></dl></div>' +
-      '<div>' + player(c.youtube, c.name) + '</div></div>';
-  }).join('') : [1, 2, 3].map(function (n) {
-    return '<div class="ch"><div><div class="ch-head"><h3>' + inl('채널 이름 ' + n) + '</h3><span class="pill">업종</span>' + (n === 3 ? '<span class="pill new">새로 시작</span>' : '') + '</div>' +
-      '<dl><div><dt>채널 특징</dt><dd>' + inl('어떤 사장님의 어떤 채널인지 한 줄') + '</dd></div><div><dt>올어라운드가 한 일</dt><dd>' + inl('기획 · 촬영 · 편집 중 무엇을') + '</dd></div><div><dt>함께 만든 변화</dt><dd>' + inl('숫자든 사장님 말이든 하나') + '</dd></div></dl></div>' +
-      '<div>' + player('', '대표 영상') + '</div></div>';
-  }).join('') + '<p class="ch-note">구독자 수가 작아도 넣습니다. 막 시작한 채널은 "새로 시작"으로 표시합니다.</p>';
-
-  // 8. 사장님이 보낸 말
-  var ms = D.messages || [];
-  $('msgs').innerHTML = ms.length ? ms.map(function (m) {
-    return '<div class="msg"><p>"' + esc(m.text) + '"</p><small>' + esc(m.context) + ' · ' + esc(m.who) + '</small></div>';
-  }).join('') : [
-    ['결과 이야기', '영상 보고 문의가 왔다, 손님이 영상을 보고 왔다 같은 카톡'],
-    ['결과 이야기', '숫자가 들어간 말이면 더 좋습니다'],
-    ['함께 일한 소감', '촬영이나 첫 영상 뒤에 받은 말'],
-    ['다시 찾아온 이야기', '재계약, 소개로 온 손님 이야기']
-  ].map(function (s) { return '<div class="msg slot"><b>빈칸 · ' + s[0] + '</b>' + s[1] + '<br><small>업종만 표시 (예: 세무사 사장님)</small></div>'; }).join('');
-
-  // 10. 가격
-  var ps = D.prices || [];
-  $('prices').innerHTML = ps.length ? ps.map(function (p) {
-    return '<div class="price"><h3>' + esc(p.name) + '</h3><div class="won">' + esc(p.price) + '</div><ul>' + (p.includes || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>';
-  }).join('') : [['진단 · 컨설팅', '1회 진단, 방향 잡기'], ['편집 운영', '촬영 없이 편집 · 썸네일 · 업로드'], ['전체 운영', '기획 · 촬영 · 편집 · 월간 보고']].map(function (p) {
-    return '<div class="price"><h3>' + p[0] + '</h3><div class="won">' + inl('월 ○○만 원~') + '</div><ul><li>' + p[1] + '</li></ul></div>';
-  }).join('');
+  // 비용
+  $('priceList').innerHTML = (D.prices || []).map(p => '<div class="price' + (p.main ? ' main' : '') + '"><h3>' + esc(p.name) + '</h3><div class="won">' + (has(p.price) ? esc(p.price) : '<span class="blank">월 ○○만 원</span>') + '</div><ul>' + (p.items || []).map(t => '<li>' + esc(t) + '</li>').join('') + '</ul></div>').join('');
 
   // 연락처
-  ['email', 'phone', 'kakao'].forEach(function (k) {
+  ['email', 'phone', 'kakao'].forEach(k => {
     if (has(D[k])) $(k).textContent = D[k];
-    else { $(k).innerHTML = '<span class="slot">' + ({ email: '메일 주소', phone: '전화번호', kakao: '오픈채팅 링크' })[k] + '</span>'; $(k).parentNode.nextElementSibling.hidden = true; }
+    else { $(k).innerHTML = '<span class="blank">' + ({ email: '메일 주소', phone: '전화번호', kakao: '오픈채팅 링크' })[k] + '</span>'; $(k).closest('.row').querySelector('.copy').hidden = true; }
   });
-  document.querySelectorAll('.copy').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var el = $(b.getAttribute('data-copy')), t = el.textContent;
-      var done = function () { b.textContent = '복사됨'; setTimeout(function () { b.textContent = '복사'; }, 1500); };
-      var fallback = function () { var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = '선택됨'; };
-      try { navigator.clipboard.writeText(t).then(done, fallback); } catch (e) { fallback(); }
-    });
-  });
-})();
+  document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', () => {
+    const el = $(b.dataset.copy);
+    const done = t => { b.textContent = t; setTimeout(() => { b.textContent = '복사'; }, 1500); };
+    const sel = () => { const r = document.createRange(); r.selectNodeContents(el); const g = getSelection(); g.removeAllRanges(); g.addRange(r); done('선택됨'); };
+    try { navigator.clipboard.writeText(el.textContent).then(() => done('복사됨'), sel); } catch (e) { sel(); }
+  }));
+}
 </script>
 </body>
 </html>
