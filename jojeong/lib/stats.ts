@@ -5,7 +5,7 @@ import { bumpCounters, readCounters } from "./store";
 // day, plus a running total. Only numbers are kept, nothing about who did what.
 
 // Events a page may report itself (app/api/stat); the rest are counted on the server where they happen.
-export const CLIENT_EVENTS = ["share_court", "share_result", "save_image", "own_court", "to_saju", "ask_pop", "to_ask", "to_channel", "sinsal_pop", "king_pop", "sinsal_open", "sinsal_view", "sinsal_friend_open", "sinsal_friend_view", "askflow_join", "askflow_sent", "askflow_buy", "past_yes", "past_no"] as const;
+export const CLIENT_EVENTS = ["share_court", "share_result", "save_image", "own_court", "to_saju", "ask_pop", "to_ask", "to_channel", "sinsal_pop", "king_pop", "sinsal_open", "sinsal_view", "sinsal_friend_open", "sinsal_friend_view", "askflow_join", "askflow_sent", "askflow_buy", "past_yes", "past_no", "star_search"] as const;
 // Where a step into 정 훈도에게 묻기 was taken: the opening note, the header, the home tile, the end of the free
 // reading, the end of a bought report.
 export const ASK_FROM = ["pop", "header", "home", "free", "report", "chapter"] as const;
@@ -18,7 +18,7 @@ export const CH_FROM_LABEL: Record<ChFrom, string> = { free: "무료 사주 끝"
 export type ClientEvent = (typeof CLIENT_EVENTS)[number];
 // The free pages whose result is counted once a day per browser (components/FreeSeen.tsx, `fv:<page>`), and where a
 // birth date was first entered (`fe:<page>`, app/actions.ts saveMeAction): the form is one and the same everywhere.
-export const FREE_VIEW = ["gukjeong", "sinbun", "sinsal", "minister", "court", "dwitjosa", "gwangye", "insa", "samjae", "ranking", "ilju", "byeoseul", "december"] as const;
+export const FREE_VIEW = ["gukjeong", "sinbun", "sinsal", "minister", "court", "dwitjosa", "gwangye", "insa", "samjae", "ranking", "ilju", "byeoseul", "december", "star"] as const;
 export type FreeView = (typeof FREE_VIEW)[number];
 export const FREE_VIEW_LABEL: Record<FreeView, string> = {
   gukjeong: "내 사주 무료 풀이",
@@ -34,6 +34,7 @@ export const FREE_VIEW_LABEL: Record<FreeView, string> = {
   ilju: "60일주 사전",
   byeoseul: "벼슬길",
   december: "내 12월 피할 날, 잡을 날",
+  star: "나와 같은 일주 유명인",
 };
 export const isFreeView = (v: unknown): v is FreeView => FREE_VIEW.includes(v as FreeView);
 // The page a birth-date form was sent from, by where it leads (MeForm's `next`).

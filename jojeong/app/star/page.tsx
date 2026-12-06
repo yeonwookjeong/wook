@@ -60,6 +60,7 @@ export default async function StarPage() {
             head="유명인 말고, 내 사람과는 어떠하올지"
             line="두 사람의 생일을 나란히 놓고 왜 끌리고 어디서 부딪히는지 아홉 장에 걸쳐 풀어 드리옵니다"
             cta="내 사람과 궁합 보기"
+            from="star"
           />
           {/* A friend's birthday, or one typed wrong (대표님 12/02 전체 검수). */}
           <details className="card mt-4 px-5 py-4">

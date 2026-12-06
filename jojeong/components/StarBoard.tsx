@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { searchMatchAction } from "@/app/star/actions";
 import type { Hit, StarBoard as Board } from "@/lib/celebs";
 import { SaveBtn, useStarShare } from "./StarShare";
+import { trackEvent } from "./VisitBeacon";
 
 // 나와 같은 일주 유명인 (대표님 11/20: 같은 일주가 본 놀이, 궁합은 연결 상품): same 일주 first, then 사주 쌍둥이,
 // then the ten best 궁합 as a taste (대표님 12/02: TOP 10, "궁합" 말 대신 잘 통하는) and the paid 궁합 report. One name search, no category tabs. Names only, never a photo.
@@ -70,11 +71,19 @@ function MatchSearch({ saver }: { saver: Saver }) {
   const [q, setQ] = useState("");
   const [found, setFound] = useState<Hit[] | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Counted once per visit to the page, on the first name searched (/admin 무료 놀이 star_search).
+  const counted = useRef(false);
   const run = (v: string, wait: number) => {
     setQ(v);
     if (timer.current) clearTimeout(timer.current);
     if (!v.trim()) return setFound(null);
-    timer.current = setTimeout(() => searchMatchAction(v).then(setFound).catch(() => setFound([])), wait);
+    timer.current = setTimeout(() => {
+      if (!counted.current) {
+        counted.current = true;
+        trackEvent("star_search");
+      }
+      searchMatchAction(v).then(setFound).catch(() => setFound([]));
+    }, wait);
   };
   return (
     <section className="mt-9">
