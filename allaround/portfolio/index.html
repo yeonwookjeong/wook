@@ -179,6 +179,23 @@ img{max-width:100%;display:block}
 .rc.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:center}
 .rc.wide .rc-col{display:flex;flex-direction:column;gap:18px}
 @media(max-width:900px){.rc.wide{grid-template-columns:minmax(0,1fr)}}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.st{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:start}
+.st img{width:84px;aspect-ratio:9/14;object-fit:cover;border-radius:8px;background:#111}
+.st span{font-family:"Archivo","Noto Sans KR",sans-serif;font-weight:800;font-size:12px;letter-spacing:.04em;color:var(--mute)}
+.st.now span{color:var(--blue)}
+.st h4{font-size:16px;font-weight:900;margin-top:4px;line-height:1.4}
+.st small{display:block;font-size:12.5px;color:var(--mute);margin-top:4px;line-height:1.5}
+.st b{display:block;font-family:"Archivo","Noto Sans KR",sans-serif;font-weight:900;font-size:clamp(26px,2.8vw,34px);letter-spacing:-.02em;margin-top:12px;line-height:1.1}
+.st.now b{color:var(--blue)}
+.st em{display:block;font-style:normal;font-size:12.5px;color:var(--mute);margin-top:2px}
+.avgbar{margin-top:6px;display:grid;gap:10px}
+.avgbar div{display:grid;grid-template-columns:88px minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:13px}
+.avgbar i{display:block;height:14px;border-radius:0 7px 7px 0;background:var(--ink);min-width:3px}
+.avgbar .now i{background:var(--blue)}
+.avgbar .now{color:var(--blue);font-weight:700}
+.avgbar b{text-align:right;font-weight:700}
+@media(max-width:900px){.steps3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.case-grid{grid-template-columns:minmax(0,1fr)}}
 
 /* 함께한 채널 */
@@ -251,9 +268,16 @@ img{max-width:100%;display:block}
   "stats": [["함께한 채널 구독자 합계", ""], ["만든 영상", ""], ["누적 조회수", ""]],
   "facts": [["제작", ""], ["함께한 채널", ""], ["평균 계약 기간", ""], ["팀 구성", "프리랜서 PD 팀"]],
   "results": [
-    { "kind": "조회수 변화", "title": "숏폼 콘텐츠 조회수", "change": "2천 → 27만회", "note": "숏폼 1개당 조회수 변화 · 페르소나 기반 콘텐츠 기획 이후", "before": 2000, "after": 270000, "bl": "2천회", "al": "27만회" },
-    { "kind": "구독자 증가 사례", "title": "하나의 콘텐츠로 구독자", "change": "1,200명 달성", "note": "콘텐츠 1개로 늘어난 구독자 수 · 신규 채널에서 달성한 실제 사례", "before": 0, "after": 1200, "bl": "0명", "al": "1,200명" },
-    { "kind": "채널 반응 변화", "title": "롱폼 콘텐츠 평균 조회수", "change": "200~300 → 1만회+", "note": "콘텐츠 방향성 재설계 이후 · 롱폼 평균 조회수 50배 이상 증가", "before": 250, "after": 10000, "bl": "200~300회", "al": "1만회+" }
+    {
+      "kind": "채널 반응 변화",
+      "title": "롱폼 콘텐츠 평균 조회수",
+      "change": "200~300 → 1만회+",
+      "note": "콘텐츠 방향성 재설계 이후 · 롱폼 평균 조회수 50배 이상 증가",
+      "before": 250,
+      "after": 10000,
+      "bl": "200~300회",
+      "al": "1만회+"
+    }
   ],
   "categories": [
     {
@@ -268,6 +292,16 @@ img{max-width:100%;display:block}
           "name": "솔직하얀 변호사",
           "meta": "1.62천명",
           "url": "https://www.youtube.com/channel/UCC1oNmNnO1mxDE0vsEqRMyQ"
+        }
+      ]
+    },
+    {
+      "name": "자영업",
+      "items": [
+        {
+          "name": "정성제사",
+          "meta": "1.13천명",
+          "url": "https://www.youtube.com/channel/UCfKnE9m5VG7MHJV8bywXmxQ"
         }
       ]
     },
@@ -296,8 +330,7 @@ img{max-width:100%;display:block}
         },
         {
           "name": "결국 해낸 사람들",
-          "meta": "2.45천명",
-          "url": "https://www.youtube.com/channel/UCBNnXBTFaWqIFzaZs0Nxkqw"
+          "meta": "2.45천명"
         }
       ]
     },
@@ -518,6 +551,31 @@ img{max-width:100%;display:block}
       </div>
       <article class="case">
         <div class="case-top">
+          <div><span class="k">CASE</span><h3>정성제사</h3><p>제사 음식 · 출장 고사 업체 채널 · 쇼츠 기획을 두 번에 걸쳐 새로 설계</p></div>
+          <a href="https://www.youtube.com/channel/UCfKnE9m5VG7MHJV8bywXmxQ" target="_blank" rel="noopener">채널 보기 ↗</a>
+        </div>
+        <div class="case-grid">
+          <div class="rc wide">
+            <div class="rc-col">
+              <div class="rc-big"><b>540 → 4.6만회</b><p>쇼츠 평균 조회수, 약 85배</p></div>
+              <div class="rc-stats"><div><span>10만회 넘은 쇼츠</span><b>0편 → 3편</b></div><div><span>최고 조회수</span><b>1천 → 27만회</b></div></div>
+            </div>
+            <div class="avgbar" aria-label="단계별 쇼츠 평균 조회수">
+              <div><span>홍보 영상</span><i style="width:1.2%"></i><b>540회</b></div>
+              <div><span>1차 · 인터뷰</span><i style="width:55.5%"></i><b>2.5만회</b></div>
+              <div class="now"><span>2차 · 통화</span><i style="width:100%"></i><b>4.6만회</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="steps3" style="margin-top:14px">
+          <div class="st"><img src="assets/js-before.jpg" alt="예전 홍보형 쇼츠 썸네일" loading="lazy"><div><span>BEFORE</span><h4>업체 홍보 영상</h4><small>전화번호와 지역을 크게 띄운 광고형 쇼츠</small><b>540회</b><em>평균 · 15편 · 최고 1천회</em></div></div>
+          <div class="st"><img src="assets/js-step1.jpg" alt="사장님 인터뷰 쇼츠 썸네일" loading="lazy"><div><span>1차 변신</span><h4>사장님이 직접 말하는 제사 이야기</h4><small>업체 대신 사람이 보이도록</small><b>2.5만회</b><em>평균 · 10편 · 최고 20만회</em></div></div>
+          <div class="st now"><img src="assets/js-step2.jpg" alt="고객 통화 콘텐츠 쇼츠 썸네일" loading="lazy"><div><span>2차 변신</span><h4>실제 고객과의 통화 내용 공개</h4><small>고객이 궁금해하는 질문을 그대로 콘텐츠로</small><b>4.6만회</b><em>평균 · 17편 · 최고 27만회</em></div></div>
+        </div>
+        <p class="note">채널 쇼츠 목록에 표시된 조회수(반올림 표기)로 계산 · 2026년 12월 8일 기준. 예전 영상일수록 올라가 있던 기간이 더 길어요.</p>
+      </article>
+      <article class="case">
+        <div class="case-top">
           <div><span class="k">CASE</span><h3>내 친구 인사팀이야</h3><p>인사팀 출신이 직장과 채용 이야기를 하는 채널 · 구독자 1.41만명</p></div>
           <a href="https://www.youtube.com/channel/UCNg5NLzEc90vQlKGN3Sj1cw" target="_blank" rel="noopener">채널 보기 ↗</a>
         </div>
@@ -539,7 +597,6 @@ img{max-width:100%;display:block}
       <article class="case">
         <div class="case-top">
           <div><span class="k">CASE</span><h3>결국 해낸 사람들</h3><p>업종 분석부터 다시 시작한 사업자 인터뷰 채널 · 첫 영상 하나로 구독자 0명에서 1,200명</p></div>
-          <a href="https://www.youtube.com/channel/UCBNnXBTFaWqIFzaZs0Nxkqw" target="_blank" rel="noopener">채널 보기 ↗</a>
         </div>
         <div class="case-grid">
           <div class="rc wide">
