@@ -19,6 +19,7 @@
 :root{color-scheme:light;--dark:#1c1c1c;--dark2:#252525;--light:#fafafa;--ink:#1c1c1c;--mute:#666;--dmute:#a8a8a8;--line:#e2e2e2;--dline:#3a3a3a;--teal:#2a8fb0;--olive:#8a7c12;--blue:#0a4fd6;--blue-soft:#e8effd}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
+@font-face{font-family:"Pretendard Variable";font-weight:45 920;font-style:normal;font-display:swap;src:url("assets/fonts/PretendardVariable.woff2") format("woff2-variations"),url("assets/fonts/PretendardVariable.woff2") format("woff2")}
 body{margin:0;background:var(--light);color:var(--ink);font:400 17px/1.75 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--dark);z-index:40}
 a{color:inherit}
@@ -199,7 +200,7 @@ img{max-width:100%;display:block}
 @media(max-width:900px){.steps3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.case-grid{grid-template-columns:minmax(0,1fr)}}
 /* CASE 구간은 영어 디스플레이 글꼴 없이 본문 한글 글꼴로 통일 */
-.case,.case *{font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif !important}
+.case,.case *{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif !important}
 .case .rc-big b{font-weight:900;letter-spacing:-.04em}
 .case .case-top .k,.case .rc-head span,.case .st span{letter-spacing:.02em;font-weight:700}
 
