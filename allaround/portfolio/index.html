@@ -197,6 +197,11 @@ img{max-width:100%;display:block}
 .avgbar b{text-align:right;font-weight:700}
 @media(max-width:900px){.steps3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.case-grid{grid-template-columns:minmax(0,1fr)}}
+/* CASE 구간은 영어 디스플레이 글꼴 없이 본문 한글 글꼴로 통일 */
+.case,.case *{font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif !important}
+.case .rc-big b{font-weight:900;letter-spacing:-.04em}
+.case .case-top .k,.case .rc-head span,.case .st span{letter-spacing:.02em;font-weight:700}
+
 
 /* 함께한 채널 */
 .cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 32px;margin-top:14px;align-items:start}
