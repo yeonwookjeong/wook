@@ -245,12 +245,19 @@ img{max-width:100%;display:block}
 .vid span{font-size:13px;color:var(--mute)}
 
 /* 비용 */
-.prices{margin-top:clamp(36px,5vw,56px);border-top:2px solid var(--ink)}
-.price{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr) auto;gap:24px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}
-.price h3{font-family:"Archivo",sans-serif;font-weight:900;font-size:20px;letter-spacing:.01em}
-.price h3 small{display:block;font-family:"Noto Sans KR",sans-serif;font-weight:500;font-size:13px;color:var(--mute);letter-spacing:0}
-.price p{font-size:15px}
-.price b{font-weight:900;font-size:clamp(20px,2.2vw,26px);white-space:nowrap}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,64px);align-items:end;margin-top:clamp(36px,5vw,56px);padding:clamp(28px,4vw,48px);background:var(--dark);color:#fff;border-radius:18px}
+.plan h3{font-family:"Unbounded","Archivo",sans-serif;font-weight:800;font-size:clamp(26px,3vw,38px);letter-spacing:-.02em;margin:0}
+.plan h3 small{display:block;font-family:"Noto Sans KR",sans-serif;font-weight:500;font-size:15px;color:var(--dmute);letter-spacing:0;margin-top:10px}
+.plan-items{list-style:none;margin:clamp(24px,3vw,36px) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.plan-items li{padding:8px 14px;border:1px solid #555;border-radius:999px;font-size:15px;font-weight:500}
+.plan-r{text-align:right;display:grid;justify-items:end;gap:6px}
+.plan-r b{font-family:"Unbounded","Archivo",sans-serif;font-weight:800;font-size:clamp(48px,6vw,80px);line-height:1;letter-spacing:-.04em}
+.plan-r b span{font-family:"Noto Sans KR",sans-serif;font-size:.32em;font-weight:700;letter-spacing:0;margin-left:6px}
+.plan-r small{font-size:13px;color:var(--dmute)}
+.plan-btn{margin-top:16px;display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:#fff;color:var(--dark);font-weight:700;text-decoration:none}
+.plan-etc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr);gap:24px;align-items:baseline;padding:24px 0;margin-top:20px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.plan-etc b{font-weight:900;font-size:17px}
+.plan-etc p{margin:0;font-size:15px;color:var(--mute)}
 
 /* 마무리 · 문의 */
 .closing{padding:0;background:var(--dark);color:#fff}
@@ -291,7 +298,7 @@ img{max-width:100%;display:block}
 .foot img{height:26px;width:auto}
 
 @media(max-width:900px){.top nav a:not(.cta){display:none}.hero-grid,.q-grid,.about,.res-grid{grid-template-columns:minmax(0,1fr)}.beliefs{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}.keys span:not(:nth-child(4n)){border-right:0}.keys span:nth-child(odd){border-right:1px solid var(--line)}.jump{grid-template-columns:repeat(3,minmax(0,1fr))}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.cat.ad{grid-column:auto;grid-row:auto}.ch-body{grid-template-columns:minmax(0,1fr)}.vids{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.meet{grid-template-columns:minmax(0,1fr)}.card{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:minmax(0,1fr)}.cats-head p{text-align:left}.jump{grid-template-columns:repeat(2,minmax(0,1fr))}.price{grid-template-columns:minmax(0,1fr) auto;gap:6px 16px}.price p{grid-column:1/-1;grid-row:2}.rows div{grid-template-columns:64px minmax(0,1fr) auto}.door img{aspect-ratio:4/3}.ch-top small{text-align:left}.about{grid-template-columns:minmax(0,1fr)}.about img{min-height:0}.scope{grid-template-columns:repeat(2,minmax(0,1fr))}.scope li:nth-child(3){padding-left:0;border-left:0}.scope li:nth-child(n+3){border-top:1px solid var(--line);margin-top:14px}}
+@media(max-width:600px){.meet{grid-template-columns:minmax(0,1fr)}.card{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:minmax(0,1fr)}.cats-head p{text-align:left}.jump{grid-template-columns:repeat(2,minmax(0,1fr))}.plan{grid-template-columns:minmax(0,1fr)}.plan-r{text-align:left;justify-items:start}.plan-etc{grid-template-columns:minmax(0,1fr);gap:8px}.rows div{grid-template-columns:64px minmax(0,1fr) auto}.door img{aspect-ratio:4/3}.ch-top small{text-align:left}.about{grid-template-columns:minmax(0,1fr)}.about img{min-height:0}.scope{grid-template-columns:repeat(2,minmax(0,1fr))}.scope li:nth-child(3){padding-left:0;border-left:0}.scope li:nth-child(n+3){border-top:1px solid var(--line);margin-top:14px}}
 .hero .slogan{font-family:"Bodoni Moda",Georgia,serif;font-style:italic;font-weight:500;font-size:1.08em}
 </style>
 </head>
@@ -543,12 +550,6 @@ img{max-width:100%;display:block}
       ]
     }
   ],
-  "prices": [
-    { "name": "STANDARD", "kind": "편집", "items": "", "price": "" },
-    { "name": "DELUXE", "kind": "편집 + 기획", "items": "", "price": "" },
-    { "name": "SPECIAL", "kind": "촬영 + 편집", "items": "", "price": "" },
-    { "name": "PREMIUM", "kind": "전 과정 맡기기", "items": "", "price": "" }
-  ],
   "email": "all.around.947@gmail.com"
 }
 </script>
@@ -759,9 +760,15 @@ img{max-width:100%;display:block}
     <div class="wrap">
       <div class="head"><span class="tag">Price</span><svg class="arrow"><use href="#ar"/></svg></div>
       <h2 class="h2" style="margin-top:clamp(28px,4vw,48px)">기본 가격입니다.</h2>
-      <p class="lead">한 달 기준 기본 가격입니다. 촬영 장소, 영상 길이, 채널 성격 같은 세부 내용은 상담 후에 함께 정합니다.</p>
-      <div class="prices" id="prices"></div>
-      <p class="note">부가세 별도입니다. 최종 가격은 상담 후에 결정됩니다.</p>
+      <p class="lead">한 달 기준 가격입니다. 촬영 장소, 영상 길이, 채널 성격 같은 세부 내용은 상담 후에 함께 정합니다.</p>
+      <div class="plan">
+        <div class="plan-l">
+          <h3>PREMIUM<small>기획부터 촬영, 편집, 채널 관리까지</small></h3>
+          <ul class="plan-items"><li>기획</li><li>촬영 1회</li><li>편집 4회</li><li>썸네일</li><li>숏폼</li><li>채널 관리</li></ul>
+        </div>
+        <div class="plan-r"><b>250<span>만 원</span></b><small>월 · 부가세 별도</small><a class="plan-btn" href="#contact">상담 신청하기</a></div>
+      </div>
+      <div class="plan-etc"><b>필요한 부분만 맡기고 싶다면</b><p>채널 상황에 따라 일부만 진행하는 경우는 상담 후 범위와 가격을 협의합니다.</p></div>
     </div>
   </section>
 
@@ -839,7 +846,6 @@ img{max-width:100%;display:block}
   });
 
   // 비용
-  $('prices').innerHTML = (D.prices || []).map(p => '<div class="price"><h3>' + esc(p.name) + '<small>' + esc(p.kind) + '</small></h3><p>' + or(p.items, '포함 내용 (예: 편집 4회, 썸네일, 숏폼)') + '</p><b>' + or(p.price, '○○○만 원') + '</b></div>').join('');
 
   // 연락처
   [['email', '메일 주소']].forEach(([k, hint]) => {
