@@ -149,7 +149,11 @@ img{max-width:100%;display:block}
 .note{font-size:13px;color:var(--mute);margin-top:12px}
 
 /* 함께한 채널 */
-.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 56px;margin-top:28px;align-items:start}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 32px;margin-top:14px;align-items:start}
+.cat a.row:hover b{text-decoration:underline}
+.cats-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-top:clamp(72px,9vw,110px)}
+.cats-head p{font-size:14px;color:var(--mute);text-align:right;line-height:1.7}
+.cats-lbl{font-size:13px;color:var(--mute);margin-top:36px}
 .cat h4{font-size:16px;font-weight:900;padding-bottom:10px;border-bottom:2px solid var(--ink);display:flex;justify-content:space-between}
 .cat h4 span{font-family:"Archivo",sans-serif;color:var(--mute)}
 .cat .row,.cat a{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px;text-decoration:none}
@@ -197,8 +201,8 @@ img{max-width:100%;display:block}
 .foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center}
 .foot img{height:26px;width:auto}
 
-@media(max-width:900px){.top nav a:not(.cta){display:none}.hero-grid,.q-grid,.about,.res-grid{grid-template-columns:minmax(0,1fr)}.beliefs{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}.keys span:not(:nth-child(4n)){border-right:0}.keys span:nth-child(odd){border-right:1px solid var(--line)}.jump{grid-template-columns:repeat(3,minmax(0,1fr))}.cats{gap:36px 32px}.ch-body{grid-template-columns:minmax(0,1fr)}.vids{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.meet,.facts{grid-template-columns:minmax(0,1fr)}.card{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:minmax(0,1fr)}.jump{grid-template-columns:repeat(2,minmax(0,1fr))}.price{grid-template-columns:minmax(0,1fr) auto;gap:6px 16px}.price p{grid-column:1/-1;grid-row:2}.rows div{grid-template-columns:64px minmax(0,1fr) auto}.door img{aspect-ratio:4/3}.ch-top small{text-align:left}}
+@media(max-width:900px){.top nav a:not(.cta){display:none}.hero-grid,.q-grid,.about,.res-grid{grid-template-columns:minmax(0,1fr)}.beliefs{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}.keys span:not(:nth-child(4n)){border-right:0}.keys span:nth-child(odd){border-right:1px solid var(--line)}.jump{grid-template-columns:repeat(3,minmax(0,1fr))}.cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 32px}.ch-body{grid-template-columns:minmax(0,1fr)}.vids{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.meet,.facts{grid-template-columns:minmax(0,1fr)}.card{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:minmax(0,1fr)}.cats-head p{text-align:left}.jump{grid-template-columns:repeat(2,minmax(0,1fr))}.price{grid-template-columns:minmax(0,1fr) auto;gap:6px 16px}.price p{grid-column:1/-1;grid-row:2}.rows div{grid-template-columns:64px minmax(0,1fr) auto}.door img{aspect-ratio:4/3}.ch-top small{text-align:left}}
 </style>
 </head>
 <body>
@@ -218,94 +222,85 @@ img{max-width:100%;display:block}
   ],
   "categories": [
     {
-      "name": "광고 · 브랜디드",
+      "name": "사업자 · 재테크",
       "items": [
         {
-          "name": "허니블링 SNS 인플루언서 강의 광고",
+          "name": "Turbo832 TV",
+          "meta": "42.3만명",
+          "url": "https://www.youtube.com/channel/UCKR3cXHN4kCRbD9Eaa-ROpQ"
+        },
+        {
+          "name": "BZCF 비즈까페",
+          "meta": "35.8만명",
+          "url": "https://www.youtube.com/channel/UCWgXoKQ4rl7SY9UHuAwxvzQ"
+        },
+        {
+          "name": "월세받는사람들",
+          "meta": "29.9만명",
+          "url": "https://www.youtube.com/channel/UCdneoPEDwLfnOyI6mKdn08g"
+        },
+        {
+          "name": "머니로드",
+          "meta": "22.9만명",
+          "url": "https://www.youtube.com/channel/UCucFucgJnJKJRTEaO-_Fqsw"
+        },
+        {
+          "name": "사장찍어주는남자",
+          "meta": "14.3만명",
+          "url": "https://www.youtube.com/channel/UCd0JNZPS_7yjqWA3Y6yU-vw"
+        },
+        {
+          "name": "결국 해낸 사람들",
+          "meta": "2.45천명",
+          "url": "https://www.youtube.com/channel/UCBNnXBTFaWqIFzaZs0Nxkqw"
+        }
+      ]
+    },
+    {
+      "name": "교육 · 강의",
+      "items": [
+        {
+          "name": "허니블링 강의 광고",
           "meta": "매출 9억+"
         },
         {
-          "name": "온라인 판매 클래스 강의 광고",
-          "meta": "기획 · 촬영 · 편집"
+          "name": "티나는 영어",
+          "meta": "팔로워 13만"
         },
         {
-          "name": "13년차 아나운서 스피치 강의 광고",
-          "meta": "기획 · 촬영 · 편집"
-        },
-        {
-          "name": "와디즈 펀딩 · 랄프 소사 팝아트",
-          "meta": "촬영 · 편집 · 상세페이지"
-        },
-        {
-          "name": "태권도원 · 태권도의 날 기념식",
-          "meta": "촬영 · 편집"
-        },
-        {
-          "name": "귀어귀촌 박람회 어촌 홍보영상",
-          "meta": "촬영 · 편집"
+          "name": "찬차니",
+          "meta": "8.93천명",
+          "url": "https://www.youtube.com/channel/UC0DtX4dX3Luuhie_L3bViZw"
         }
       ]
     },
     {
-      "name": "전문직",
+      "name": "의사 · 변호사",
       "items": [
         {
-          "name": "암 유어 닥터 · 의사 건강 정보",
-          "meta": "편집 · 최고 22만회"
+          "name": "암 유어 닥터",
+          "meta": "6만명",
+          "url": "https://www.youtube.com/channel/UCx1Q2UofwJzvt5Jq_ra0pfA"
         },
         {
-          "name": "솔직하얀 변호사 · 변호사 채널",
-          "meta": "편집"
+          "name": "솔직하얀 변호사",
+          "meta": "1.62천명",
+          "url": "https://www.youtube.com/channel/UCC1oNmNnO1mxDE0vsEqRMyQ"
         }
       ]
     },
     {
-      "name": "강사 · 교육",
+      "name": "라이프",
       "items": [
         {
-          "name": "티나는 영어 · 60강 온라인 강의",
-          "meta": "촬영 · 편집"
+          "name": "믹스견 호두마루의 세계정복",
+          "meta": "28.4만명",
+          "url": "https://www.youtube.com/channel/UCHLDBhufz9pNEkZogrXpn0w"
         },
         {
-          "name": "찬차니 · 입시 멘토 채널",
-          "meta": "기획 · 촬영 · 편집"
-        },
-        {
-          "name": "메루치양식장 · 클래스101 강의",
-          "meta": "편집"
-        }
-      ]
-    },
-    {
-      "name": "자영업 · 사업자",
-      "items": [
-        {
-          "name": "결국 해낸 사람들 · 신규 인터뷰 채널",
-          "meta": "구독자 1,200"
-        },
-        {
-          "name": "사장찍어주는남자 · 사업자 인터뷰",
-          "meta": "편집 · 최고 64만회"
-        },
-        {
-          "name": "월세받는사람들 · 재테크 인터뷰",
-          "meta": "편집 · 최고 62만회"
-        },
-        {
-          "name": "Turbo832 TV · 자산가 토크",
-          "meta": "편집 · 최고 45만회"
-        },
-        {
-          "name": "머니로드 · 사업자 인터뷰",
-          "meta": "편집"
-        },
-        {
-          "name": "에이원 개러지 · 자동차 딜러",
-          "meta": "편집"
-        },
-        {
-          "name": "BZCF 비즈까페 · 창업가 인터뷰",
-          "meta": "촬영"
+          "name": "에이원 개러지",
+          "meta": "7.83만명",
+          "url": "https://www.youtube.com/channel/UCUWJXrxa0DDgLDbcGbrDBBQ"
         }
       ]
     }
@@ -453,7 +448,8 @@ img{max-width:100%;display:block}
         <div class="res-text rule-l"><h3>멈춰있던 채널도<br>다시 움직이기 시작합니다</h3><p>조회수를 쫓기보다 오래 기억되는 콘텐츠를 만듭니다. 그 반응은 결국 숫자로 증명됩니다.</p><p>결과는 우연이 아닙니다.</p></div>
         <div><div class="cards" id="results"></div><p class="note">막대 높이는 각 사례 안에서 전후를 비교한 비율입니다.</p></div>
       </div>
-      <h3 class="h2" style="margin-top:clamp(72px,9vw,110px)">함께 만든 채널</h3>
+      <div class="cats-head"><h3 class="h2">함께 만든 채널</h3><p>구독자 수는 2026년 12월 8일 유튜브 기준이에요.<br>채널 이름을 누르면 유튜브 채널로 이동해요.</p></div>
+      <p class="cats-lbl">채널 바로가기</p>
       <div class="cats" id="cats"></div>
       <div id="chs"></div>
     </div>
@@ -510,7 +506,7 @@ img{max-width:100%;display:block}
   // 카테고리
   $('cats').innerHTML = (D.categories || []).map(c => {
     const items = c.items || [];
-    const rows = items.length ? items.map(it => '<div class="row"><b style="font-weight:500">' + esc(it.name) + '</b><span>' + esc(it.meta || it.subs) + '</span></div>').join('')
+    const rows = items.length ? items.map(it => (has(it.url) ? '<a class="row" target="_blank" rel="noopener" href="' + esc(it.url) + '">' : '<div class="row">') + '<b style="font-weight:500">' + esc(it.name) + '</b><span>' + esc(it.meta) + '</span>' + (has(it.url) ? '</a>' : '</div>')).join('')
       : [1, 2].map(() => '<div class="row"><span class="blank">채널 이름</span><span>구독자</span></div>').join('');
     return '<div class="cat"><h4>' + esc(c.name) + '<span>' + String(items.length).padStart(2, '0') + '</span></h4>' + rows + '</div>';
   }).join('');
