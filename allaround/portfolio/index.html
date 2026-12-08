@@ -215,16 +215,22 @@ img{max-width:100%;display:block}
 .cat h4 span{font-family:"Archivo",sans-serif;color:var(--mute)}
 .cat .row,.cat a{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px;text-decoration:none}
 .cat .row span,.cat a span{color:var(--mute);font-size:13px;white-space:nowrap}
-.ch{margin-top:56px;border-top:2px solid var(--ink);padding-top:28px}
+.chs-head{margin-top:clamp(64px,8vw,96px)}
+.chs-head p{font-size:14px;color:var(--mute);margin-top:8px}
+.ch{margin-top:28px;border-top:2px solid var(--ink);padding-top:20px}
+.ch-top h3 a{color:inherit;text-decoration:none}
+.ch-top h3 a:hover{text-decoration:underline}
+.ch-subs{text-align:right}
 .ch-top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
-.ch-top h3{font-size:clamp(24px,2.8vw,32px);font-weight:900;letter-spacing:-.02em}
+.ch-top h3{font-size:clamp(20px,2.2vw,26px);font-weight:900;letter-spacing:-.02em}
 .ch-top p{font-size:14px;color:var(--mute)}
-.ch-top b{font-family:"Archivo","Noto Sans KR",sans-serif;font-weight:900;font-size:clamp(30px,3.6vw,46px)}
+.ch-top b{font-weight:900;font-size:clamp(20px,2.2vw,26px)}
 .ch-top small{display:block;text-align:right;font-size:13px;color:var(--mute)}
 .ch-body{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:24px}
 .ch-body h5{margin:0 0 8px;font-size:13px;color:var(--mute);font-weight:700}
 .ch-body p{padding:10px 0;border-top:1px solid var(--line);font-size:15px}
-.vids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}
+.vids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
+.thumb{border-radius:8px}
 .thumb{position:relative;aspect-ratio:16/9;background:#e9e9e9;overflow:hidden}
 .thumb img,.thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
 .thumb button{position:absolute;inset:0;width:100%;border:0;background:transparent;cursor:pointer}
@@ -402,8 +408,192 @@ img{max-width:100%;display:block}
     }
   ],
   "channels": [
-    { "name": "", "desc": "", "subs": "", "about": "", "did": [], "change": [],
-      "videos": [ { "url": "", "title": "", "views": "" }, { "url": "", "title": "", "views": "" }, { "url": "", "title": "", "views": "" }, { "url": "", "title": "", "views": "" } ] }
+    {
+      "name": "암 유어 닥터",
+      "desc": "의사 건강 정보 채널",
+      "subs": "6만명",
+      "url": "https://www.youtube.com/channel/UCx1Q2UofwJzvt5Jq_ra0pfA",
+      "role": "편집",
+      "videos": [
+        {
+          "url": "https://youtu.be/1deOlYoCjJw",
+          "title": "막힌 혈관을 청소하고 피를 깨끗하게 만드는 가장 쉬운 방법",
+          "views": "22만회",
+          "thumb": "assets/v/1deOlYoCjJw.jpg"
+        },
+        {
+          "url": "https://youtu.be/CIMx7Kh-Eh4",
+          "title": "\"담배 끊는 즉시 시작 돼요\" 금연 20분부터 시작되는 놀라운 변화들",
+          "views": "",
+          "thumb": "assets/v/CIMx7Kh-Eh4.jpg"
+        }
+      ]
+    },
+    {
+      "name": "솔직하얀 변호사",
+      "desc": "변호사 채널",
+      "subs": "1.62천명",
+      "url": "https://www.youtube.com/channel/UCC1oNmNnO1mxDE0vsEqRMyQ",
+      "role": "편집",
+      "videos": [
+        {
+          "url": "https://youtu.be/ukAh4C7O6Dc",
+          "title": "9년 차 변호사가 말하는 일반인은 절대 모르는 변호사 업계 불편한 진실",
+          "views": "2.4만회",
+          "thumb": "assets/v/ukAh4C7O6Dc.jpg"
+        },
+        {
+          "url": "https://youtu.be/l_YA4HUT_B4",
+          "title": "\"돈만큼 시간도 중요해요\" 투잡 뛰고 영끌해서 아파트 구매한 30대 변호사",
+          "views": "",
+          "thumb": "assets/v/l_YA4HUT_B4.jpg"
+        },
+        {
+          "url": "https://youtu.be/lo2d5GKb49o",
+          "title": "내 인생에서 사고가 났을 때, 야무지게 대처하는 방법",
+          "views": "",
+          "thumb": "assets/v/lo2d5GKb49o.jpg"
+        }
+      ]
+    },
+    {
+      "name": "사장찍어주는남자",
+      "desc": "사업자 인터뷰 채널",
+      "subs": "14.3만명",
+      "url": "https://www.youtube.com/channel/UCd0JNZPS_7yjqWA3Y6yU-vw",
+      "role": "편집",
+      "videos": [
+        {
+          "url": "https://youtu.be/OB3gbj6rZS4",
+          "title": "4년간 코인투자만 하고 통장에 50억 모은 93년생",
+          "views": "64만회",
+          "thumb": "assets/v/OB3gbj6rZS4.jpg"
+        },
+        {
+          "url": "https://youtu.be/hnKDHkJIcbQ",
+          "title": "숙박업 망하고 사업 실패 후, 1평짜리 수면방 팔아서 하루 250만원 버는 30대",
+          "views": "57만회",
+          "thumb": "assets/v/hnKDHkJIcbQ.jpg"
+        },
+        {
+          "url": "https://youtu.be/iiuPNn56fCg",
+          "title": "내 건물 하나 없이 공간 9개 빌려주고 한달 1400만원 버는 30대 주부",
+          "views": "30만회",
+          "thumb": "assets/v/iiuPNn56fCg.jpg"
+        },
+        {
+          "url": "https://youtu.be/G_AeJfJ155A",
+          "title": "AI로 30분만에 영상 만들고, 하루 150만원 버는 43살 아저씨",
+          "views": "20만회",
+          "thumb": "assets/v/G_AeJfJ155A.jpg"
+        }
+      ]
+    },
+    {
+      "name": "머니로드",
+      "desc": "사업자 인터뷰 채널",
+      "subs": "22.9만명",
+      "url": "https://www.youtube.com/channel/UCucFucgJnJKJRTEaO-_Fqsw",
+      "role": "편집",
+      "videos": [
+        {
+          "url": "https://youtu.be/TAyt8JTCSu4",
+          "title": "대기업 꼼수 찾아 건기식 판매, 월매출 1억 버는 47살 효자 대표님",
+          "views": "3.5만회",
+          "thumb": "assets/v/TAyt8JTCSu4.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Turbo832 TV",
+      "desc": "자산가 · 재테크 토크 채널",
+      "subs": "42.3만명",
+      "url": "https://www.youtube.com/channel/UCKR3cXHN4kCRbD9Eaa-ROpQ",
+      "role": "편집",
+      "videos": [
+        {
+          "url": "https://youtu.be/kEflD3F_sBU",
+          "title": "서른 살에 80억 한강뷰 아파트 입성해서 슈퍼카 수집하는 90년대생의 삶",
+          "views": "45만회",
+          "thumb": "assets/v/kEflD3F_sBU.jpg"
+        },
+        {
+          "url": "https://youtu.be/KmBe33RDFAQ",
+          "title": "주식 투자로 1,000% 넘게 수익 낸 전업 투자자 동생과의 주식 이야기",
+          "views": "20만회",
+          "thumb": "assets/v/KmBe33RDFAQ.jpg"
+        },
+        {
+          "url": "https://youtu.be/2OQDbW2BG-I",
+          "title": "서울 전체가 한 눈에 들어오는 뷰 끝판왕 펜트하우스 탐방기",
+          "views": "11만회",
+          "thumb": "assets/v/2OQDbW2BG-I.jpg"
+        },
+        {
+          "url": "https://youtu.be/pYPelW2lUd0",
+          "title": "요즘 국장 미친듯이 위험합니다 · 홍춘욱 박사 1부",
+          "views": "7.5만회",
+          "thumb": "assets/v/pYPelW2lUd0.jpg"
+        }
+      ]
+    },
+    {
+      "name": "월세받는사람들",
+      "desc": "재테크 인터뷰 채널",
+      "subs": "29.9만명",
+      "url": "https://www.youtube.com/channel/UCdneoPEDwLfnOyI6mKdn08g",
+      "role": "편집",
+      "videos": [
+        {
+          "url": "https://youtu.be/ezRQRShJidc",
+          "title": "전재산 30만원으로 주식 투자하다 자산 70억 만든 방구석투자자",
+          "views": "62만회",
+          "thumb": "assets/v/ezRQRShJidc.jpg"
+        },
+        {
+          "url": "https://youtu.be/aVb1d62fUWs",
+          "title": "40년된 썩은 건물 인수해서 14억 수익낸 92년생 직장인",
+          "views": "7.6만회",
+          "thumb": "assets/v/aVb1d62fUWs.jpg"
+        }
+      ]
+    },
+    {
+      "name": "믹스견 호두마루의 세계정복",
+      "desc": "반려견 채널",
+      "subs": "28.4만명",
+      "url": "https://www.youtube.com/channel/UCHLDBhufz9pNEkZogrXpn0w",
+      "role": "편집",
+      "videos": [
+        {
+          "url": "https://youtu.be/CycAp3Nt5B8",
+          "title": "자고 있을 때 옆에 계란을 뒀더니 자기 새끼인 줄 아는 강아지",
+          "views": "23만회",
+          "thumb": "assets/v/CycAp3Nt5B8.jpg"
+        }
+      ]
+    },
+    {
+      "name": "에이원 개러지",
+      "desc": "자동차 딜러 채널",
+      "subs": "7.83만명",
+      "url": "https://www.youtube.com/channel/UCUWJXrxa0DDgLDbcGbrDBBQ",
+      "role": "편집",
+      "videos": [
+        {
+          "url": "https://youtu.be/2eyJqKHEdjo",
+          "title": "슈퍼카 팔다가 협박까지 받은 딜러 · A1의 하루",
+          "views": "2만회",
+          "thumb": "assets/v/2eyJqKHEdjo.jpg"
+        },
+        {
+          "url": "https://youtu.be/1mO1H-lRfoo",
+          "title": "\"고민 하지마세요! 무조건 사세요\" 재경파파가 선택한 최고의 자동차",
+          "views": "",
+          "thumb": "assets/v/1mO1H-lRfoo.jpg"
+        }
+      ]
+    }
   ],
   "prices": [
     { "name": "STANDARD", "kind": "편집", "items": "", "price": "" },
@@ -607,6 +797,7 @@ img{max-width:100%;display:block}
       <div class="cats-head"><h3 class="h2">함께 만든 채널</h3><p>구독자 수는 2026년 12월 8일 유튜브 기준이에요.<br>광고 프로젝트는 구독자 대신 매출로 적었어요.</p></div>
       <p class="cats-lbl">채널 바로가기</p>
       <div class="cats" id="cats"></div>
+      <div class="chs-head"><h3 class="h2">채널별 작업</h3><p>채널 이름을 누르면 유튜브 채널로, 썸네일을 누르면 영상이 바로 재생돼요.</p></div>
       <div id="chs"></div>
     </div>
   </section>
@@ -674,14 +865,14 @@ img{max-width:100%;display:block}
   // 채널 카드
   const vid = v => { const m = String(v || '').match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/); return m ? m[1] : ''; };
   const list = (a, hint) => (a && a.length ? a : [null]).map(t => '<p>' + or(t, hint) + '</p>').join('');
+  // 채널별 작업: 채널 이름, 구독자, 맡은 일, 대표 영상
   $('chs').innerHTML = (D.channels || []).map(c => {
-    const vids = (c.videos || []).map((v, i) => {
+    const vids = (c.videos || []).map(v => {
       const id = vid(v.url);
-      const th = id ? '<img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg"><button type="button" data-vid="' + id + '" aria-label="재생"></button>' : '<div class="ph">대표 영상 ' + (i + 1) + '</div>';
-      return '<div class="vid"><div class="thumb">' + th + '</div><p>' + or(v.title, '영상 제목') + '</p><span>조회수 ' + or(v.views, '○○만회') + '</span></div>';
+      const src = has(v.thumb) ? v.thumb : 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
+      return '<div class="vid"><div class="thumb"><img loading="lazy" alt="" src="' + esc(src) + '"><button type="button" data-vid="' + id + '" aria-label="' + esc(v.title) + ' 재생"></button></div><p>' + esc(v.title) + '</p>' + (has(v.views) ? '<span>조회수 ' + esc(v.views) + '</span>' : '') + '</div>';
     }).join('');
-    return '<article class="ch"><div class="ch-top"><div><h3>' + or(c.name, '채널 이름') + '</h3><p>' + or(c.desc, '카테고리 · 채널 한 줄 소개') + '</p></div><div><b>' + or(c.subs, '00,000') + '</b> 명<small>구독자</small></div></div>' +
-      '<div class="ch-body"><div><h5>채널 특징</h5><p>' + or(c.about, '어떤 고객의 어떤 채널인지 두세 줄') + '</p></div><div><h5>찾은 접점과 한 일</h5>' + list(c.did, '맡은 일') + '</div><div><h5>함께 만든 변화</h5>' + list(c.change, '숫자로 확인한 변화') + '</div></div>' +
+    return '<article class="ch"><div class="ch-top"><div><h3>' + (has(c.url) ? '<a href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.name) + '</a>' : esc(c.name)) + '</h3><p>' + esc(c.desc) + ' · ' + esc(c.role) + '</p></div><div class="ch-subs"><b>' + esc(c.subs) + '</b><small>구독자</small></div></div>' +
       '<div class="vids">' + vids + '</div></article>';
   }).join('');
   document.addEventListener('click', e => {
