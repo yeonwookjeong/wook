@@ -101,14 +101,17 @@ img{max-width:100%;display:block}
 .meet-out svg{width:40px;height:40px;flex:none}
 
 /* 소개 */
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);margin-top:clamp(40px,5vw,64px);align-items:start}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);margin-top:clamp(40px,5vw,64px);align-items:stretch}
+.about-text{display:flex;flex-direction:column;justify-content:flex-end}
 .about-text p+p{margin-top:16px}
-.about-text .eq{font-weight:700}
-.about img{width:100%;aspect-ratio:16/9;object-fit:cover}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin-top:28px;border-top:2px solid var(--ink)}
-.facts div{padding:14px 0;border-bottom:1px solid var(--line)}
-.facts span{display:block;font-size:13px;color:var(--mute)}
-.facts b{font-weight:900;font-size:17px}
+.about-eq{margin:0 0 clamp(24px,3vw,36px)!important;font-weight:900;font-size:clamp(28px,3.4vw,42px);line-height:1.25;letter-spacing:-.03em}
+.about-eq span{display:block;font-family:"Bodoni Moda",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(16px,1.6vw,20px);letter-spacing:0;color:var(--mute);margin-bottom:12px}
+.about img{width:100%;height:100%;min-height:320px;aspect-ratio:4/3;object-fit:cover}
+.scope{list-style:none;margin:clamp(40px,5vw,64px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}
+.scope li{padding:18px 0 4px;display:flex;align-items:baseline;gap:12px}
+.scope li+li{padding-left:clamp(14px,2vw,24px);border-left:1px solid var(--line)}
+.scope i{font-style:normal;font-family:"Unbounded","Archivo",sans-serif;font-weight:700;font-size:12px;color:var(--mute)}
+.scope b{font-weight:900;font-size:clamp(17px,1.8vw,22px);letter-spacing:-.02em}
 
 /* 방식 */
 .beliefs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:clamp(40px,5vw,64px)}
@@ -288,7 +291,7 @@ img{max-width:100%;display:block}
 .foot img{height:26px;width:auto}
 
 @media(max-width:900px){.top nav a:not(.cta){display:none}.hero-grid,.q-grid,.about,.res-grid{grid-template-columns:minmax(0,1fr)}.beliefs{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}.keys span:not(:nth-child(4n)){border-right:0}.keys span:nth-child(odd){border-right:1px solid var(--line)}.jump{grid-template-columns:repeat(3,minmax(0,1fr))}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.cat.ad{grid-column:auto;grid-row:auto}.ch-body{grid-template-columns:minmax(0,1fr)}.vids{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.meet,.facts{grid-template-columns:minmax(0,1fr)}.card{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:minmax(0,1fr)}.cats-head p{text-align:left}.jump{grid-template-columns:repeat(2,minmax(0,1fr))}.price{grid-template-columns:minmax(0,1fr) auto;gap:6px 16px}.price p{grid-column:1/-1;grid-row:2}.rows div{grid-template-columns:64px minmax(0,1fr) auto}.door img{aspect-ratio:4/3}.ch-top small{text-align:left}}
+@media(max-width:600px){.meet{grid-template-columns:minmax(0,1fr)}.card{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:minmax(0,1fr)}.cats-head p{text-align:left}.jump{grid-template-columns:repeat(2,minmax(0,1fr))}.price{grid-template-columns:minmax(0,1fr) auto;gap:6px 16px}.price p{grid-column:1/-1;grid-row:2}.rows div{grid-template-columns:64px minmax(0,1fr) auto}.door img{aspect-ratio:4/3}.ch-top small{text-align:left}.about{grid-template-columns:minmax(0,1fr)}.about img{min-height:0}.scope{grid-template-columns:repeat(2,minmax(0,1fr))}.scope li:nth-child(3){padding-left:0;border-left:0}.scope li:nth-child(n+3){border-top:1px solid var(--line);margin-top:14px}}
 .hero .slogan{font-family:"Bodoni Moda",Georgia,serif;font-style:italic;font-weight:500;font-size:1.08em}
 </style>
 </head>
@@ -301,7 +304,6 @@ img{max-width:100%;display:block}
 <script id="data" type="application/json">
 {
   "stats": [["함께한 채널 구독자 합계", ""], ["만든 영상", ""], ["누적 조회수", ""]],
-  "facts": [["제작", ""], ["함께한 채널", ""], ["평균 계약 기간", ""], ["팀 구성", "프리랜서 PD 팀"]],
   "categories": [
     {
       "name": "전문직",
@@ -625,14 +627,19 @@ img{max-width:100%;display:block}
       <div class="head"><span class="tag">About us</span><svg class="arrow"><use href="#ar"/></svg></div>
       <div class="word">ALLAROUND</div>
       <div class="about">
-        <div class="about-text rule-l">
-          <p class="eq">ALLAROUND = '모든 방향에서' '두루 바라본다'</p>
+        <div class="about-text">
+          <p class="about-eq"><span>All + Around</span>모든 방향에서<br>두루 바라봅니다</p>
           <p>콘텐츠의 완성이 아닌, 고객의 성장을 목표로 합니다. 기획부터 촬영, 편집, 발행 이후의 성과 분석까지 콘텐츠의 전 과정에 함께합니다.</p>
           <p>단순히 영상을 제작하는 데 그치지 않고, 고객의 이야기와 가치가 더 많은 사람에게 닿을 수 있도록 고민하며 채널의 성장 방향을 함께 만들어갑니다.</p>
-          <div class="facts" id="facts"></div>
         </div>
         <img src="assets/about.jpg" alt="카메라와 편집 화면이 켜진 노트북이 놓인 작업 책상" loading="lazy">
       </div>
+      <ol class="scope">
+        <li><i>01</i><b>기획</b></li>
+        <li><i>02</i><b>촬영</b></li>
+        <li><i>03</i><b>편집</b></li>
+        <li><i>04</i><b>성과 분석</b></li>
+      </ol>
     </div>
   </section>
 
@@ -797,7 +804,6 @@ img{max-width:100%;display:block}
   const or = (v, hint) => has(v) ? esc(v) : '<span class="blank">' + esc(hint) + '</span>';
 
   $('stats').innerHTML = (D.stats || []).map(s => '<div><span>' + esc(s[0]) + '</span><b>' + or(s[1], '○○○') + '</b></div>').join('');
-  $('facts').innerHTML = (D.facts || []).map(f => '<div><span>' + esc(f[0]) + '</span><b>' + or(f[1], '채울 내용') + '</b></div>').join('');
 
   // 결과 카드 (소개서 RESULT 수치)
 
