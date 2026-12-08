@@ -131,6 +131,7 @@ img{max-width:100%;display:block}
 .cmp td.them{color:#9a9a9a;width:38%}
 
 /* 결과 */
+.res-one{grid-template-columns:minmax(0,1fr)!important}
 .res-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);margin-top:clamp(40px,5vw,64px);align-items:start}
 .res-text h3{font-size:clamp(22px,2.6vw,30px);font-weight:900;letter-spacing:-.02em;line-height:1.4}
 .res-text p{margin-top:18px;line-height:1.85}
@@ -279,18 +280,6 @@ img{max-width:100%;display:block}
 {
   "stats": [["함께한 채널 구독자 합계", ""], ["만든 영상", ""], ["누적 조회수", ""]],
   "facts": [["제작", ""], ["함께한 채널", ""], ["평균 계약 기간", ""], ["팀 구성", "프리랜서 PD 팀"]],
-  "results": [
-    {
-      "kind": "채널 반응 변화",
-      "title": "롱폼 콘텐츠 평균 조회수",
-      "change": "200~300 → 1만회+",
-      "note": "콘텐츠 방향성 재설계 이후 · 롱폼 평균 조회수 50배 이상 증가",
-      "before": 250,
-      "after": 10000,
-      "bl": "200~300회",
-      "al": "1만회+"
-    }
-  ],
   "categories": [
     {
       "name": "전문직",
@@ -665,9 +654,8 @@ img{max-width:100%;display:block}
     <div class="wrap">
       <div class="head"><span class="tag">Our Result</span><svg class="arrow"><use href="#ar"/></svg></div>
       <div class="word">RESULT</div>
-      <div class="res-grid">
+      <div class="res-grid res-one">
         <div class="res-text rule-l"><h3>멈춰있던 채널도<br>다시 움직이기 시작합니다</h3><p>조회수를 쫓기보다 오래 기억되는 콘텐츠를 만듭니다. 그 반응은 결국 숫자로 증명됩니다.</p><p>결과는 우연이 아닙니다.</p></div>
-        <div><div class="cards" id="results"></div><p class="note">막대 높이는 각 사례 안에서 전후를 비교한 비율입니다.</p></div>
       </div>
       <article class="case">
         <div class="case-top">
@@ -779,11 +767,7 @@ img{max-width:100%;display:block}
   $('facts').innerHTML = (D.facts || []).map(f => '<div><span>' + esc(f[0]) + '</span><b>' + or(f[1], '채울 내용') + '</b></div>').join('');
 
   // 결과 카드 (소개서 RESULT 수치)
-  $('results').innerHTML = (D.results || []).map(r => {
-    const max = Math.max(r.before || 0, r.after || 1), h = v => Math.max(3, Math.round((v || 0) / max * 100));
-    return '<div class="card"><div><span class="k">' + esc(r.kind) + '</span><h4>' + esc(r.title) + '<br><em>' + esc(r.change) + '</em></h4><small>' + esc(r.note) + '</small></div>' +
-      '<div><div class="bars"><div class="bar">' + esc(r.bl) + '<i style="height:' + h(r.before) + '%"></i></div><div class="bar after">' + esc(r.al) + '<i style="height:' + h(r.after) + '%"></i></div></div><div class="bar-l"><span>Before</span><span>After</span></div></div></div>';
-  }).join('');
+
 
   // 카테고리: 채널 분류는 왼쪽, 광고 프로젝트(매출)는 맨 오른쪽
   const catHtml = c => {
