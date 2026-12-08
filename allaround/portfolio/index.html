@@ -176,6 +176,9 @@ img{max-width:100%;display:block}
 .rc figure{margin:0}
 .rc figure img{width:100%;border:1px solid var(--line);border-radius:10px}
 .rc figcaption{font-size:12.5px;color:var(--mute);margin-top:8px}
+.rc.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:center}
+.rc.wide .rc-col{display:flex;flex-direction:column;gap:18px}
+@media(max-width:900px){.rc.wide{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.case-grid{grid-template-columns:minmax(0,1fr)}}
 
 /* 함께한 채널 */
@@ -530,6 +533,22 @@ img{max-width:100%;display:block}
             <div class="rc-big"><b>12.5만회</b><p>이 채널의 평소 영상보다 11.5만회 더 본 영상</p></div>
             <div class="rc-stats"><div><span>이 영상으로 늘어난 구독자</span><b>+1.4천명</b></div><div><span>시청 시간</span><b>6.9천 시간</b></div></div>
             <figure><img src="assets/hr-long-studio.png" alt="유튜브 스튜디오 롱폼 조회수 그래프, 게시 이후 12.5만회, 일반적인 실적 대비 11.5만 증가" loading="lazy"><figcaption>유튜브 스튜디오 · 회색 선이 이 채널의 일반적인 실적 (2024.8.25 ~ 2026.12.4)</figcaption></figure>
+          </div>
+        </div>
+      </article>
+      <article class="case">
+        <div class="case-top">
+          <div><span class="k">CASE · 신규 채널</span><h3>결국 해낸 사람들</h3><p>업종 분석부터 다시 시작한 사업자 인터뷰 채널 · 첫 영상 하나로 구독자 0명에서 1,200명</p></div>
+          <a href="https://www.youtube.com/channel/UCBNnXBTFaWqIFzaZs0Nxkqw" target="_blank" rel="noopener">채널 보기 ↗</a>
+        </div>
+        <div class="case-grid">
+          <div class="rc wide">
+            <div class="rc-col">
+              <div class="rc-head"><img class="long" src="assets/6B7dSZ5zUZE.jpg" alt="첫 영상 썸네일" loading="lazy"><div><span>FIRST VIDEO</span><h4><a href="https://youtu.be/6B7dSZ5zUZE" target="_blank" rel="noopener">하루 30분 쇼츠로 월 700, 퇴사한 40대 아빠 이야기 ↗</a></h4></div></div>
+              <div class="rc-big"><b>0 → 1,200명</b><p>새로 만든 채널의 첫 콘텐츠 하나로 모은 구독자</p></div>
+              <div class="rc-stats"><div><span>조회수</span><b>7.4만회</b></div><div><span>시청 시간</span><b>6.6천 시간</b></div></div>
+            </div>
+            <figure><img src="assets/gn-first-studio.png" alt="유튜브 스튜디오 첫 영상 조회수 그래프, 업로드 이후 7.4만회" loading="lazy"><figcaption>유튜브 스튜디오 · 업로드 이후 조회수 (2025.7.7 ~ 2026.11.18) · 이 영상으로 늘어난 구독자 +1.2천명</figcaption></figure>
           </div>
         </div>
       </article>
