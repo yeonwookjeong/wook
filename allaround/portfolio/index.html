@@ -148,6 +148,36 @@ img{max-width:100%;display:block}
 .bar-l{display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:center;font-size:12.5px;color:var(--mute);margin-top:6px}
 .note{font-size:13px;color:var(--mute);margin-top:12px}
 
+
+/* 대표 결과 사례 */
+.case{margin-top:clamp(72px,9vw,110px);border-top:2px solid var(--ink);padding-top:28px}
+.case-top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.case-top .k{font-family:"Archivo",sans-serif;font-weight:800;font-size:13px;letter-spacing:.06em;color:var(--blue)}
+.case-top h3{font-size:clamp(26px,3vw,36px);font-weight:900;letter-spacing:-.03em;margin-top:6px}
+.case-top p{font-size:15px;color:var(--mute);margin-top:6px}
+.case-top a{font-size:14px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);white-space:nowrap}
+.case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
+.rc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:18px}
+.rc-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.rc-head img{border-radius:8px;object-fit:cover;background:#111}
+.rc-head .long{width:150px;aspect-ratio:16/9}
+.rc-head .short{width:72px;aspect-ratio:9/16}
+.rc-head span{font-family:"Archivo",sans-serif;font-weight:800;font-size:12px;letter-spacing:.06em;color:var(--blue)}
+.rc-head h4{font-size:16px;font-weight:700;line-height:1.45;margin-top:4px}
+.rc-head a{color:inherit;text-decoration:none}
+.rc-head a:hover{text-decoration:underline}
+.rc-big b{font-family:"Archivo","Noto Sans KR",sans-serif;font-size:clamp(40px,5vw,60px);font-weight:900;letter-spacing:-.03em;line-height:1;color:var(--blue)}
+.rc-big p{font-size:15px;margin-top:10px;font-weight:700}
+.rc-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+.rc-stats div{padding:12px 0}
+.rc-stats div+div{border-left:1px solid var(--line);padding-left:16px}
+.rc-stats span{display:block;font-size:12.5px;color:var(--mute)}
+.rc-stats b{font-size:20px;font-weight:900}
+.rc figure{margin:0}
+.rc figure img{width:100%;border:1px solid var(--line);border-radius:10px}
+.rc figcaption{font-size:12.5px;color:var(--mute);margin-top:8px}
+@media(max-width:900px){.case-grid{grid-template-columns:minmax(0,1fr)}}
+
 /* 함께한 채널 */
 .cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 32px;margin-top:14px;align-items:start}
 .cat.ad{grid-column:4;grid-row:1/span 2}
@@ -226,6 +256,11 @@ img{max-width:100%;display:block}
     {
       "name": "전문직",
       "items": [
+        {
+          "name": "내 친구 인사팀이야",
+          "meta": "1.41만명",
+          "url": "https://www.youtube.com/channel/UCNg5NLzEc90vQlKGN3Sj1cw"
+        },
         {
           "name": "암 유어 닥터",
           "meta": "6만명",
@@ -478,6 +513,26 @@ img{max-width:100%;display:block}
         <div class="res-text rule-l"><h3>멈춰있던 채널도<br>다시 움직이기 시작합니다</h3><p>조회수를 쫓기보다 오래 기억되는 콘텐츠를 만듭니다. 그 반응은 결국 숫자로 증명됩니다.</p><p>결과는 우연이 아닙니다.</p></div>
         <div><div class="cards" id="results"></div><p class="note">막대 높이는 각 사례 안에서 전후를 비교한 비율입니다.</p></div>
       </div>
+      <article class="case">
+        <div class="case-top">
+          <div><span class="k">CASE · 전문직 채널</span><h3>내 친구 인사팀이야</h3><p>인사팀 출신이 직장과 채용 이야기를 하는 채널 · 구독자 1.41만명</p></div>
+          <a href="https://www.youtube.com/channel/UCNg5NLzEc90vQlKGN3Sj1cw" target="_blank" rel="noopener">채널 보기 ↗</a>
+        </div>
+        <div class="case-grid">
+          <div class="rc">
+            <div class="rc-head"><img class="short" src="assets/2d8XppoBBzM.jpg" alt="쇼츠 썸네일" loading="lazy"><div><span>SHORTS</span><h4><a href="https://youtube.com/shorts/2d8XppoBBzM" target="_blank" rel="noopener">대기업이 학벌 좋은 사람을 채용하는 이유 ↗</a></h4></div></div>
+            <div class="rc-big"><b>299.4만회</b><p>구독자 1.41만 채널에서 나온, 구독자 수의 200배가 넘는 조회수</p></div>
+            <div class="rc-stats"><div><span>이 영상으로 늘어난 구독자</span><b>+1천명</b></div><div><span>시청 시간</span><b>1.4만 시간</b></div></div>
+            <figure><img src="assets/hr-shorts-studio.png" alt="유튜브 스튜디오 쇼츠 조회수 그래프, 게시 이후 299.4만회" loading="lazy"><figcaption>유튜브 스튜디오 · 게시 이후 누적 조회수 (2025.8.16 ~ 2026.12.4)</figcaption></figure>
+          </div>
+          <div class="rc">
+            <div class="rc-head"><img class="long" src="assets/kJ2fFwvc7l0.jpg" alt="롱폼 썸네일" loading="lazy"><div><span>LONG-FORM</span><h4><a href="https://youtu.be/kJ2fFwvc7l0" target="_blank" rel="noopener">겉보기엔 일잘러, 사실은 조직을 망치는 사람의 특징과 거르는 법 ↗</a></h4></div></div>
+            <div class="rc-big"><b>12.5만회</b><p>이 채널의 평소 영상보다 11.5만회 더 본 영상</p></div>
+            <div class="rc-stats"><div><span>이 영상으로 늘어난 구독자</span><b>+1.4천명</b></div><div><span>시청 시간</span><b>6.9천 시간</b></div></div>
+            <figure><img src="assets/hr-long-studio.png" alt="유튜브 스튜디오 롱폼 조회수 그래프, 게시 이후 12.5만회, 일반적인 실적 대비 11.5만 증가" loading="lazy"><figcaption>유튜브 스튜디오 · 회색 선이 이 채널의 일반적인 실적 (2024.8.25 ~ 2026.12.4)</figcaption></figure>
+          </div>
+        </div>
+      </article>
       <div class="cats-head"><h3 class="h2">함께 만든 채널</h3><p>구독자 수는 2026년 12월 8일 유튜브 기준이에요.<br>광고 프로젝트는 구독자 대신 매출로 적었어요.</p></div>
       <p class="cats-lbl">채널 바로가기</p>
       <div class="cats" id="cats"></div>
