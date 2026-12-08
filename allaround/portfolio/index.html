@@ -149,12 +149,8 @@ img{max-width:100%;display:block}
 .note{font-size:13px;color:var(--mute);margin-top:12px}
 
 /* 함께한 채널 */
-.cats{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:32px 40px;margin-top:14px;align-items:start}
-.cats-ch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 32px;align-items:start}
-.cat.ad{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px 6px}
-.cat.ad h4{color:var(--blue)}
-.cat.ad .row span{color:var(--blue);font-weight:700}
-.cat.ad .row span .blank{font-weight:400}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 32px;margin-top:14px;align-items:start}
+.cat.ad{grid-column:4;grid-row:1/span 2}
 .cat .row b{overflow-wrap:anywhere}
 .cat a.row:hover b{text-decoration:underline}
 .cats-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-top:clamp(72px,9vw,110px)}
@@ -207,8 +203,8 @@ img{max-width:100%;display:block}
 .foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center}
 .foot img{height:26px;width:auto}
 
-@media(max-width:900px){.top nav a:not(.cta){display:none}.hero-grid,.q-grid,.about,.res-grid{grid-template-columns:minmax(0,1fr)}.beliefs{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}.keys span:not(:nth-child(4n)){border-right:0}.keys span:nth-child(odd){border-right:1px solid var(--line)}.jump{grid-template-columns:repeat(3,minmax(0,1fr))}.cats{grid-template-columns:minmax(0,1fr)}.cats-ch{grid-template-columns:repeat(2,minmax(0,1fr))}.ch-body{grid-template-columns:minmax(0,1fr)}.vids{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.meet,.facts{grid-template-columns:minmax(0,1fr)}.card{grid-template-columns:minmax(0,1fr)}.cats-ch{grid-template-columns:minmax(0,1fr)}.cats-head p{text-align:left}.jump{grid-template-columns:repeat(2,minmax(0,1fr))}.price{grid-template-columns:minmax(0,1fr) auto;gap:6px 16px}.price p{grid-column:1/-1;grid-row:2}.rows div{grid-template-columns:64px minmax(0,1fr) auto}.door img{aspect-ratio:4/3}.ch-top small{text-align:left}}
+@media(max-width:900px){.top nav a:not(.cta){display:none}.hero-grid,.q-grid,.about,.res-grid{grid-template-columns:minmax(0,1fr)}.beliefs{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}.keys span:not(:nth-child(4n)){border-right:0}.keys span:nth-child(odd){border-right:1px solid var(--line)}.jump{grid-template-columns:repeat(3,minmax(0,1fr))}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.cat.ad{grid-column:auto;grid-row:auto}.ch-body{grid-template-columns:minmax(0,1fr)}.vids{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.meet,.facts{grid-template-columns:minmax(0,1fr)}.card{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:minmax(0,1fr)}.cats-head p{text-align:left}.jump{grid-template-columns:repeat(2,minmax(0,1fr))}.price{grid-template-columns:minmax(0,1fr) auto;gap:6px 16px}.price p{grid-column:1/-1;grid-row:2}.rows div{grid-template-columns:64px minmax(0,1fr) auto}.door img{aspect-ratio:4/3}.ch-top small{text-align:left}}
 </style>
 </head>
 <body>
@@ -286,10 +282,6 @@ img{max-width:100%;display:block}
       "name": "교육",
       "items": [
         {
-          "name": "티나는 영어",
-          "meta": "팔로워 13만"
-        },
-        {
           "name": "찬차니",
           "meta": "8.93천명",
           "url": "https://www.youtube.com/channel/UC0DtX4dX3Luuhie_L3bViZw"
@@ -316,28 +308,37 @@ img{max-width:100%;display:block}
       "ad": true,
       "items": [
         {
-          "name": "허니블링 인플루언서 강의",
+          "name": "허니블링 인플루언서 강의 광고",
           "meta": "매출 9억+"
         },
         {
-          "name": "온라인 판매 클래스",
+          "name": "온라인 판매 클래스 광고",
           "meta": ""
         },
         {
-          "name": "아나운서 스피치 클래스",
+          "name": "아나운서 스피치 클래스 광고",
           "meta": ""
         },
         {
-          "name": "비트코인 슈퍼 사이클 클래스",
+          "name": "비트코인 투자 클래스 광고",
           "meta": ""
         },
         {
-          "name": "아기 피부 공식 클래스",
+          "name": "아기 피부 공식 클래스 광고",
           "meta": ""
         },
         {
-          "name": "한달 5분 퀀트 투자 클래스",
+          "name": "한달 5분 퀀트 투자 클래스 광고",
           "meta": ""
+        },
+        {
+          "name": "티나는 영어 강의 편집",
+          "meta": ""
+        },
+        {
+          "name": "와디즈 · 랄프 소사 팝아트 펀딩",
+          "meta": "",
+          "url": "https://www.wadiz.io/web/campaign/detail/263715"
         }
       ]
     }
@@ -550,7 +551,7 @@ img{max-width:100%;display:block}
     return '<div class="cat' + (c.ad ? ' ad' : '') + '"><h4>' + esc(c.name) + '<span>' + String(items.length).padStart(2, '0') + '</span></h4>' + rows + '</div>';
   };
   const cs = D.categories || [];
-  $('cats').innerHTML = '<div class="cats-ch">' + cs.filter(c => !c.ad).map(catHtml).join('') + '</div>' + cs.filter(c => c.ad).map(catHtml).join('');
+  $('cats').innerHTML = cs.filter(c => !c.ad).map(catHtml).join('') + cs.filter(c => c.ad).map(catHtml).join('');
 
   // 채널 카드
   const vid = v => { const m = String(v || '').match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/); return m ? m[1] : ''; };
