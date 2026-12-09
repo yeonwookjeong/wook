@@ -256,6 +256,15 @@ img{max-width:100%;display:block}
 .thumb .ph{position:absolute;inset:0;display:grid;place-items:center;color:#8a8a8a;font-size:13px;border:1.5px dashed #c9c9c9}
 .vid p{font-size:14px;margin-top:8px;line-height:1.5;font-weight:500}
 .vid span{font-size:13px;color:var(--mute)}
+.sk-head{margin-top:clamp(64px,8vw,96px);border-top:2px solid var(--ink);padding-top:clamp(28px,3vw,40px)}
+.vids.sk{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.vids.sk small{display:block;margin-top:12px;font-size:12.5px;color:var(--blue);font-weight:700}
+.vids.sk p{margin-top:4px;font-size:15.5px;font-weight:700}
+.vids.sk .vid span{display:block;margin-top:4px}
+.thumb.ext{display:block}
+.thumb.ext em{position:absolute;right:10px;bottom:10px;font-style:normal;font-size:12px;font-weight:700;background:#fff;color:var(--ink);padding:6px 10px;border-radius:999px}
+@media(max-width:900px){.vids.sk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.vids.sk{grid-template-columns:minmax(0,1fr)}}
 
 
 /* 마무리 · 문의 */
@@ -760,6 +769,12 @@ img{max-width:100%;display:block}
       <div class="cats" id="cats"></div>
       <div class="chs-head"><h3 class="h2">채널별 작업</h3><p class="chs-lead">길게 찍은 원본 영상에서 이야기의 흐름을 찾아, 처음부터 끝까지 자연스럽게 이어지는 한 편으로 편집합니다. 같은 촬영본이라도 어떤 순서로 무엇을 남기느냐에 따라 끝까지 보는 영상이 됩니다.</p><p>채널 이름을 누르면 유튜브 채널로, 썸네일을 누르면 영상이 바로 재생돼요.</p></div>
       <div id="chs"></div>
+      <div class="chs-head sk-head"><h3 class="h2">촬영 · 행사 스케치</h3><p class="chs-lead">채널 영상 밖에서도, 행사 현장과 기관 홍보 영상을 직접 촬영하고 편집합니다.</p></div>
+      <div class="vids sk">
+        <div class="vid"><div class="thumb"><img loading="lazy" alt="" src="assets/v/_hacYHccv_s.jpg"><button type="button" data-vid="_hacYHccv_s" aria-label="귀어귀촌 박람회 어촌 홍보영상 재생"></button></div><small>귀어귀촌종합센터 · 공공기관</small><p>귀어귀촌 박람회 어촌 홍보영상 · 충남 교로어촌계</p><span>촬영 · 편집</span></div>
+        <div class="vid"><div class="thumb"><img loading="lazy" alt="" src="assets/v/N2R2hJDtPeI.jpg"><button type="button" data-vid="N2R2hJDtPeI" aria-label="태권도의 날 기념식 상영 영상 재생"></button></div><small>태권도진흥재단 · 태권도원</small><p>태권도의 날 기념식 상영 영상</p><span>촬영 · 편집</span></div>
+        <div class="vid"><a class="thumb ext" href="https://www.wadiz.io/web/campaign/detail/263715" target="_blank" rel="noopener"><img loading="lazy" alt="" src="assets/v/wadiz-popart.jpg"><em>펀딩 페이지 ↗</em></a><small>와디즈 펀딩 · (주)종인무역</small><p>심슨가족 제작자 랄프 소사 한정판 팝아트 펀딩</p><span>촬영 · 편집 · 상세페이지 · 제품 사진</span></div>
+      </div>
     </div>
   </section>
 
