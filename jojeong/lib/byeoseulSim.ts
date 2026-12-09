@@ -354,3 +354,34 @@ export function roadEnds(b: Board): { track: Track; office: Office; name: string
     (a, c) => c.office.rank - a.office.rank || (c.office.dangsang ? 1 : 0) - (a.office.dangsang ? 1 : 0),
   );
 }
+
+// 사주가 고른 길 (대표님 12/09 A안): the nine doors that take this chart highest, found by trying them all (the walk is
+// fixed by the chart, so the same doors always end the same way). A road that ends in death, 사약 or flight counts
+// lowest; among equal ends, more life left wins. Shown only after three plays or a share.
+const levelOf = (o: Office) => o.rank * 2 + (o.dangsang ? 1 : 0);
+export function bestRoad(b: Board): Life {
+  const memo = new Map<string, { score: number; life: Life }>();
+  const go = (l: Life): { score: number; life: Life } => {
+    const s = nextScene(l);
+    if (!s) {
+      const bad = l.dead || l.fled || l.sayak;
+      return { score: bad ? -1000 : levelOf(officeAt(b, l.track, l.index)) * 100 + l.life, life: l };
+    }
+    // From the second scene on, what comes next depends only on where the walk stands, not how it got there.
+    const key = l.steps.length >= 2 ? `${l.steps.length}|${l.track}|${l.index}|${l.life}` : "";
+    const hit = key ? memo.get(key) : undefined;
+    if (hit) {
+      // The same end, reached by this walk's own earlier steps.
+      const tail = hit.life.steps.slice(l.steps.length);
+      return { score: hit.score, life: { ...hit.life, steps: [...l.steps, ...tail] } };
+    }
+    let best: { score: number; life: Life } | null = null;
+    for (const d of s.doors) {
+      const r = go(walk(b, l, s, d));
+      if (!best || r.score > best.score) best = r;
+    }
+    if (key) memo.set(key, best!);
+    return best!;
+  };
+  return go(start()).life;
+}

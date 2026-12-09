@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import type { Pillars } from "@/lib/saju";
 import { RANK_NAME, TRACK, rankLabel, type Office } from "@/lib/byeoseulRanks";
-import { boardOf, nameAt, nextScene, roadEnds, start, tierOf, TRAIT_WORD, walk, type Board, type Door, type Life, type Scene, type Tier } from "@/lib/byeoseulSim";
+import { bestRoad, boardOf, nameAt, nextScene, officeAt, sceneOf, roadEnds, start, tierOf, TRAIT_WORD, walk, type Board, type Door, type Life, type Scene, type Tier } from "@/lib/byeoseulSim";
 import POP from "@/lib/byeoseulPop.json";
 import TrackLink from "./TrackLink";
 import { wordsIn } from "@/lib/byeoseulWords";
@@ -84,6 +84,20 @@ function Art({ name }: { name: string }) {
   );
 }
 
+// This browser's memory of past games; a private window or blocked storage just starts over.
+const stored = (k: string) => {
+  try {
+    return localStorage.getItem(k);
+  } catch {
+    return null;
+  }
+};
+const store = (k: string, v: string) => {
+  try {
+    localStorage.setItem(k, v);
+  } catch {}
+};
+
 const fill = (text: string, b: Board, l: Life) => text.replace("{office}", l.steps.length > 1 ? nameAt(b, l.track, l.index) : "선비");
 
 function Move({ from, to, b, l }: { from: Office; to: Office; b: Board; l: Life }) {
@@ -109,7 +123,14 @@ export default function ByeoseulGame({ pillars, name }: { pillars: Pillars; name
   const [picked, setPicked] = useState<{ scene: Scene; door: Door; before: Life } | null>(null);
   const [peek, setPeek] = useState(false);
   const [began, setBegan] = useState(false);
-  if (!b) return null;
+  // A안 (대표님 12/09): the answer is not given at once. 🔍 opens from the second game; the roads' names and the
+  // chart's own road open after three finished games or one share. Kept in this browser only.
+  // Read on the first client render; the opening screen shows neither, so the server's 0 never shows.
+  const [plays, setPlays] = useState(() => (typeof window === "undefined" ? 0 : Number(stored("byeoseul:plays")) || 0));
+  const [shared, setShared] = useState(() => typeof window !== "undefined" && stored("byeoseul:shared") === "1");
+  const road = useMemo(() => (b ? bestRoad(b) : null), [b]);
+  if (!b || !road) return null;
+  const unlocked = plays >= 3 || shared;
   const scene = nextScene(l);
   const chapter = l.steps.length + (picked ? 0 : 1);
 
@@ -120,6 +141,12 @@ export default function ByeoseulGame({ pillars, name }: { pillars: Pillars; name
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
   const goOn = () => {
+    // The last door taken: one more game played to the end.
+    if (!nextScene(l)) {
+      const n = plays + 1;
+      setPlays(n);
+      store("byeoseul:plays", String(n));
+    }
     setPicked(null);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -184,9 +211,9 @@ export default function ByeoseulGame({ pillars, name }: { pillars: Pillars; name
           {step.capped && !l.dead && <p className="mt-2 text-[13px] font-bold text-seal">그대 사주로는 이 길에서 여기가 끝이옵니다. 더 오르려면 길을 바꿔야 하옵니다.</p>}
           {step.out.life && step.out.life < 0 && !l.dead ? <p className="mt-2 text-[13px] text-seal">목숨이 위태로웠사옵니다. ♥ {Math.abs(step.out.life)} 잃음</p> : null}
 
-          <button type="button" onClick={() => setPeek((v) => !v)} className="mt-5 w-full rounded-xl py-3 text-[14px] font-bold text-seal shadow-[inset_0_0_0_1px_rgb(179_38_30/0.4)]">
+          {plays >= 1 && <button type="button" onClick={() => setPeek((v) => !v)} className="mt-5 w-full rounded-xl py-3 text-[14px] font-bold text-seal shadow-[inset_0_0_0_1px_rgb(179_38_30/0.4)]">
             {peek ? "닫기" : "다른 문을 골랐다면? 🔍"}
-          </button>
+          </button>}
           {peek && (
             <div className="animate-rise mt-3 flex flex-col gap-2">
               {others.map((d) => {
@@ -305,24 +332,60 @@ export default function ByeoseulGame({ pillars, name }: { pillars: Pillars; name
         </ol>
       </div>
 
-      <div className="mt-4 rounded-3xl bg-[#0f2236] px-5 py-5 text-hanji">
-        <p className="font-myeongjo text-[17px] font-extrabold">그대 사주로 본, 길마다의 끝</p>
-        <p className="mt-1 text-[12.5px] text-hanji/70">어느 길로 갔다면 어디까지 오를 수 있었는지, 사주가 허락한 끝이옵니다.</p>
-        <ul className="mt-3 flex flex-col gap-1.5">
-          {ends.map((e) => (
-            <li key={e.track} className={`flex items-center justify-between gap-2 rounded-lg px-3 py-2 ${e.track === l.track ? "bg-white/15" : ""}`}>
-              <span className="text-[12.5px] text-hanji/70">{TRACK[e.track].name}</span>
-              <span className="text-right font-myeongjo text-[14px] font-extrabold">
-                <span className="mr-1 text-[11.5px] text-[#d9b465]">{rankLabel(e.office)}</span>
-                {e.name}
-              </span>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-3 text-[13px] leading-relaxed text-hanji/80">
-          그대 사주가 가장 높이 닿는 길은 <b className="text-[#d9b465]">{TRACK[best.track].name}</b>, 끝은 {rankLabel(best.office)} {best.name}이옵니다.
-        </p>
-      </div>
+{unlocked ? (
+        <>
+          <div className="mt-4 rounded-3xl bg-[#0f2236] px-5 py-5 text-hanji">
+            <p className="font-myeongjo text-[17px] font-extrabold">사주가 고른 길</p>
+            <p className="mt-1 text-[12.5px] text-hanji/70">그대 사주로 가장 높이 오르는 아홉 번의 선택이옵니다.</p>
+            <ol className="mt-3 flex flex-col gap-1.5">
+              {road.steps.map((s, i) => {
+                const sc = sceneOf(s.scene);
+                const d = sc?.doors.find((x) => x.id === s.door);
+                return (
+                  <li key={s.scene} className="rounded-lg bg-white/10 px-3 py-2">
+                    <p className="text-[11.5px] text-hanji/60">
+                      第{NUM[i]} {sc?.title}
+                    </p>
+                    <p className="font-myeongjo text-[14px] leading-snug font-extrabold">{d?.label}</p>
+                  </li>
+                );
+              })}
+            </ol>
+            <p className="mt-3 text-[13px] leading-relaxed text-hanji/80">
+              이 길의 끝은 <b className="text-[#d9b465]">{rankLabel(officeAt(b, road.track, road.index))} {nameAt(b, road.track, road.index)}</b>이옵니다.
+            </p>
+          </div>
+        <div className="mt-4 rounded-3xl bg-[#0f2236] px-5 py-5 text-hanji">
+          <p className="font-myeongjo text-[17px] font-extrabold">그대 사주로 본, 길마다의 끝</p>
+          <p className="mt-1 text-[12.5px] text-hanji/70">어느 길로 갔다면 어디까지 오를 수 있었는지, 사주가 허락한 끝이옵니다.</p>
+          <ul className="mt-3 flex flex-col gap-1.5">
+            {ends.map((e) => (
+              <li key={e.track} className={`flex items-center justify-between gap-2 rounded-lg px-3 py-2 ${e.track === l.track ? "bg-white/15" : ""}`}>
+                <span className="text-[12.5px] text-hanji/70">{TRACK[e.track].name}</span>
+                <span className="text-right font-myeongjo text-[14px] font-extrabold">
+                  <span className="mr-1 text-[11.5px] text-[#d9b465]">{rankLabel(e.office)}</span>
+                  {e.name}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 text-[13px] leading-relaxed text-hanji/80">
+            그대 사주가 가장 높이 닿는 길은 <b className="text-[#d9b465]">{TRACK[best.track].name}</b>, 끝은 {rankLabel(best.office)} {best.name}이옵니다.
+          </p>
+        </div>
+        </>
+      ) : (
+        <div className="mt-4 rounded-3xl bg-[#0f2236] px-5 py-5 text-hanji">
+          <p className="font-myeongjo text-[17px] font-extrabold">그대 사주가 허락한 가장 높은 자리</p>
+          <p className="mt-2 font-myeongjo text-[22px] font-extrabold text-[#d9b465]">{rankLabel(officeAt(b, road.track, road.index))}</p>
+          <p className="mt-1 text-[13px] leading-relaxed text-hanji/80">
+            그대 사주로는 여기까지 오르는 길이 있사옵니다. 어느 문으로 가야 하는지는 직접 찾아보시옵소서.
+          </p>
+          <p className="mt-3 rounded-lg bg-white/10 px-3 py-2 text-[12.5px] leading-relaxed text-hanji/85">
+            세 번 끝까지 가 보거나 결과를 벗에게 보내면, 사주가 고른 길을 보여 드리옵니다. 지금까지 {Math.min(plays, 3)}번 끝까지 가셨사옵니다.
+          </p>
+        </div>
+      )}
 
       <div className="mt-4 grid grid-cols-2 gap-2">
         <button type="button" onClick={again} className="rounded-xl bg-seal py-3.5 font-myeongjo text-[15px] font-extrabold text-hanji">
@@ -332,6 +395,8 @@ export default function ByeoseulGame({ pillars, name }: { pillars: Pillars; name
           type="button"
           onClick={() => {
             const text = `조선에서 나는 ${rankLabel(o)} ${here}${l.fled ? " 출신 거상" : ""}. 그대는 어디까지 오를까`;
+            setShared(true);
+            store("byeoseul:shared", "1");
             if (navigator.share) navigator.share({ title: "벼슬길", text, url: "https://www.hundosaju.com/byeoseul" }).catch(() => {});
             else navigator.clipboard?.writeText(`${text} https://www.hundosaju.com/byeoseul`).catch(() => {});
           }}
@@ -348,7 +413,7 @@ export default function ByeoseulGame({ pillars, name }: { pillars: Pillars; name
       >
         <span className="flex size-11 shrink-0 -rotate-3 items-center justify-center border-[3px] border-seal font-myeongjo text-lg font-extrabold text-seal">業</span>
         <span className="min-w-0 flex-1">
-          <span className="block font-myeongjo text-[16px] leading-snug font-extrabold">조선에선 {TRACK[best.track].name}, 지금 나에게 맞는 일은?</span>
+          <span className="block font-myeongjo text-[16px] leading-snug font-extrabold">{unlocked ? `조선에선 ${TRACK[best.track].name}, 지금 나에게 맞는 일은?` : "조선에서 오른 자리, 지금 나에게 맞는 일은?"}</span>
           <span className="mt-0.5 block text-[12px] leading-snug text-ink-soft">내 사주 직업, 적성 무료로 먼저 보기</span>
         </span>
         <span className="shrink-0 font-myeongjo text-sm font-extrabold text-seal">보기 →</span>
