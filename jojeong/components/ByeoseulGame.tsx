@@ -6,6 +6,7 @@ import { RANK_NAME, TRACK, rankLabel, type Office } from "@/lib/byeoseulRanks";
 import { boardOf, nameAt, nextScene, roadEnds, start, tierOf, TRAIT_WORD, walk, type Board, type Door, type Life, type Scene, type Tier } from "@/lib/byeoseulSim";
 import POP from "@/lib/byeoseulPop.json";
 import TrackLink from "./TrackLink";
+import { wordsIn } from "@/lib/byeoseulWords";
 
 // 벼슬길 (2026-11-17, 대표님 "선택극장처럼, 내 사주로 옛날 벼슬 시뮬레이션"): nine scenes, four doors each. Pick a door
 // and its outcome lands at once, decided by the chart (the same door goes well for one chart and badly for
@@ -52,6 +53,22 @@ function Hud({ b, l }: { b: Board; l: Life }) {
           <span>정1품</span>
         </div>
       </div>
+    </div>
+  );
+}
+
+// The old words in what is on screen, each with a one-line meaning, small under the card.
+function Words({ texts }: { texts: string[] }) {
+  const ws = wordsIn(texts);
+  if (!ws.length) return null;
+  return (
+    <div className="mt-4 rounded-xl bg-ink/[0.04] px-3.5 py-2.5 text-[11.5px] leading-relaxed text-ink-soft">
+      <p className="mb-0.5 font-bold text-ink/70">낱말 풀이</p>
+      {ws.map((w) => (
+        <p key={w.k}>
+          <b className="font-bold text-ink/80">{w.k}</b> {w.v}
+        </p>
+      ))}
     </div>
   );
 }
@@ -188,6 +205,7 @@ export default function ByeoseulGame({ pillars, name }: { pillars: Pillars; name
               })}
             </div>
           )}
+          <Words texts={[picked.door.label, step.out.text, ...(peek ? others.flatMap((d) => [d.label, d.out[tierOf(b.f, d)].text]) : [])]} />
           <button type="button" onClick={goOn} className="mt-5 w-full rounded-2xl bg-[#0f2236] py-3.5 font-myeongjo text-[16px] font-extrabold text-hanji">
             {nextScene(l) ? "세월이 흐르고 ▸" : "벼슬길의 끝 ▸"}
           </button>
@@ -221,6 +239,7 @@ export default function ByeoseulGame({ pillars, name }: { pillars: Pillars; name
                 </button>
               ))}
             </div>
+            <Words texts={[fill(scene.text, b, l), ...scene.doors.map((d) => d.label)]} />
           </div>
         </div>
       </div>
