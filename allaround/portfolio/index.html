@@ -64,7 +64,7 @@ img{max-width:100%;display:block}
 .hero .head .team{font-family:"Bodoni Moda",Georgia,serif;font-weight:600;font-size:clamp(19px,2vw,25px)}
 .hero .logo-big{width:clamp(80px,10vw,130px);height:auto}
 .hero .word{font-family:"Archivo","Arial Black",sans-serif;font-weight:900;line-height:.92;letter-spacing:-.035em;font-size:clamp(68px,15vw,210px);margin-top:clamp(28px,5vw,64px)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,64px);align-items:end;margin-top:clamp(36px,5vw,64px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr);max-width:760px;gap:clamp(28px,5vw,64px);align-items:end;margin-top:clamp(36px,5vw,64px)}
 .hero h1{font-size:clamp(28px,3.6vw,44px);font-weight:900;line-height:1.3;letter-spacing:-.03em}
 .hero .lead{color:#d6d6d6}
 .slogan{font-size:15px;color:#bdbdbd;margin-top:26px}
@@ -81,11 +81,15 @@ img{max-width:100%;display:block}
 .keys span{font-weight:700;font-size:clamp(17px,2vw,24px);text-align:center;padding:22px 8px;border-bottom:1px solid var(--line)}
 .keys span:not(:nth-child(4n)){border-right:1px solid var(--line)}
 .keys-cap{text-align:center;font-weight:700;font-size:clamp(17px,2vw,21px);margin-top:28px}
-.q-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:clamp(56px,7vw,88px)}
-.q-grid h3{font-size:22px;font-weight:900;letter-spacing:-.02em}
-.checks{list-style:none;margin:18px 0 0;padding:0;border-top:2px solid var(--ink)}
-.checks li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
+.q-list{margin-top:clamp(56px,7vw,88px)}
+.q-list h3,.cause h3{font-size:22px;font-weight:900;letter-spacing:-.02em}
+.checks{list-style:none;margin:18px 0 0;padding:0;border-top:2px solid var(--ink);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,56px)}
+.checks li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:16px 0;border-bottom:1px solid var(--line);font-size:16px}
 .checks li::before{content:"✱";font-weight:900}
+.cause{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:clamp(48px,6vw,72px);padding:clamp(28px,4vw,44px);background:var(--dark);color:#fff}
+.cause h3{font-size:clamp(24px,2.8vw,34px);line-height:1.3;letter-spacing:-.03em}
+.cause p{margin:0;color:#d6d6d6;font-size:16.5px}
+.cause .cause-end{margin-top:16px;color:#fff;font-weight:900;font-size:clamp(18px,1.8vw,21px)}
 .cause p{font-size:clamp(18px,1.9vw,21px);line-height:1.75;margin-top:18px}
 .cause strong{font-weight:900}
 
@@ -219,6 +223,7 @@ img{max-width:100%;display:block}
 /* 함께한 채널 */
 .cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 32px;margin-top:14px;align-items:start}
 .cat.ad{grid-column:4;grid-row:1/span 2}
+.cats .cat:first-child{grid-row:1/span 2}
 .cat .row b{overflow-wrap:anywhere}
 .cat a.row:hover b{text-decoration:underline}
 .cats-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-top:clamp(72px,9vw,110px)}
@@ -305,8 +310,8 @@ img{max-width:100%;display:block}
 .foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center}
 .foot img{height:26px;width:auto}
 
-@media(max-width:900px){.top nav a:not(.cta){display:none}.hero-grid,.q-grid,.about,.res-grid{grid-template-columns:minmax(0,1fr)}.beliefs{grid-template-columns:minmax(0,1fr)}.cyc{grid-template-columns:minmax(0,1fr)}.cyc-fig svg{max-width:440px}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}.keys span:not(:nth-child(4n)){border-right:0}.keys span:nth-child(odd){border-right:1px solid var(--line)}.jump{grid-template-columns:repeat(3,minmax(0,1fr))}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.cat.ad{grid-column:auto;grid-row:auto}.ch-body{grid-template-columns:minmax(0,1fr)}.vids{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.meet{grid-template-columns:minmax(0,1fr)}.card{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:minmax(0,1fr)}.cats-head p{text-align:left}.jump{grid-template-columns:repeat(2,minmax(0,1fr))}.plan{grid-template-columns:minmax(0,1fr)}.plan-r{text-align:left;justify-items:start}.plan-etc{grid-template-columns:minmax(0,1fr);gap:8px}.rows div{grid-template-columns:64px minmax(0,1fr) auto}.door img{aspect-ratio:4/3}.ch-top small{text-align:left}.about{grid-template-columns:minmax(0,1fr)}.about img{min-height:0}.scope{grid-template-columns:repeat(2,minmax(0,1fr))}.scope li:nth-child(3){padding-left:0;border-left:0}.scope li:nth-child(n+3){border-top:1px solid var(--line);margin-top:14px}}
+@media(max-width:900px){.top nav a:not(.cta){display:none}.hero-grid,.about,.res-grid{grid-template-columns:minmax(0,1fr)}.beliefs{grid-template-columns:minmax(0,1fr)}.cyc{grid-template-columns:minmax(0,1fr)}.cyc-fig svg{max-width:440px}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}.keys span:not(:nth-child(4n)){border-right:0}.keys span:nth-child(odd){border-right:1px solid var(--line)}.jump{grid-template-columns:repeat(3,minmax(0,1fr))}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.cat.ad,.cats .cat:first-child{grid-column:auto;grid-row:auto}.ch-body{grid-template-columns:minmax(0,1fr)}.vids{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.meet,.checks,.cause{grid-template-columns:minmax(0,1fr)}.card{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:minmax(0,1fr)}.cats-head p{text-align:left}.jump{grid-template-columns:repeat(2,minmax(0,1fr))}.plan{grid-template-columns:minmax(0,1fr)}.plan-r{text-align:left;justify-items:start}.plan-etc{grid-template-columns:minmax(0,1fr);gap:8px}.rows div{grid-template-columns:64px minmax(0,1fr) auto}.door img{aspect-ratio:4/3}.ch-top small{text-align:left}.about{grid-template-columns:minmax(0,1fr)}.about img{min-height:0}.scope{grid-template-columns:repeat(2,minmax(0,1fr))}.scope li:nth-child(3){padding-left:0;border-left:0}.scope li:nth-child(n+3){border-top:1px solid var(--line);margin-top:14px}}
 .hero .slogan{font-family:"Bodoni Moda",Georgia,serif;font-style:italic;font-weight:500;font-size:1.08em}
 </style>
 </head>
@@ -318,33 +323,7 @@ img{max-width:100%;display:block}
 -->
 <script id="data" type="application/json">
 {
-  "stats": [["함께한 채널 구독자 합계", ""], ["만든 영상", ""], ["누적 조회수", ""]],
   "categories": [
-    {
-      "name": "전문직",
-      "items": [
-        {
-          "name": "암 유어 닥터",
-          "meta": "6만명",
-          "url": "https://www.youtube.com/channel/UCx1Q2UofwJzvt5Jq_ra0pfA"
-        },
-        {
-          "name": "솔직하얀 변호사",
-          "meta": "1.62천명",
-          "url": "https://www.youtube.com/channel/UCC1oNmNnO1mxDE0vsEqRMyQ"
-        }
-      ]
-    },
-    {
-      "name": "자영업",
-      "items": [
-        {
-          "name": "정성제사",
-          "meta": "1.13천명",
-          "url": "https://www.youtube.com/channel/UCfKnE9m5VG7MHJV8bywXmxQ"
-        }
-      ]
-    },
     {
       "name": "비즈니스",
       "items": [
@@ -352,11 +331,6 @@ img{max-width:100%;display:block}
           "name": "BZCF 비즈까페",
           "meta": "35.8만명",
           "url": "https://www.youtube.com/channel/UCWgXoKQ4rl7SY9UHuAwxvzQ"
-        },
-        {
-          "name": "머니로드",
-          "meta": "22.9만명",
-          "url": "https://www.youtube.com/channel/UCucFucgJnJKJRTEaO-_Fqsw"
         },
         {
           "name": "사장찍어주는남자",
@@ -375,28 +349,28 @@ img{max-width:100%;display:block}
       ]
     },
     {
+      "name": "자영업",
+      "items": [
+        {
+          "name": "정성제사",
+          "meta": "1.13천명",
+          "url": "https://www.youtube.com/channel/UCfKnE9m5VG7MHJV8bywXmxQ"
+        }
+      ]
+    },
+    {
       "name": "재테크",
       "items": [
         {
           "name": "Turbo832 TV",
           "meta": "42.3만명",
           "url": "https://www.youtube.com/channel/UCKR3cXHN4kCRbD9Eaa-ROpQ"
-        },
-        {
-          "name": "월세받는사람들",
-          "meta": "29.9만명",
-          "url": "https://www.youtube.com/channel/UCdneoPEDwLfnOyI6mKdn08g"
         }
       ]
     },
     {
       "name": "라이프",
       "items": [
-        {
-          "name": "믹스견 호두마루의 세계정복",
-          "meta": "28.4만명",
-          "url": "https://www.youtube.com/channel/UCHLDBhufz9pNEkZogrXpn0w"
-        },
         {
           "name": "에이원 개러지",
           "meta": "7.83만명",
@@ -583,9 +557,7 @@ img{max-width:100%;display:block}
           <p class="lead">시청자가 원하는 것과 고객이 가진 것이 만나는 곳에서 기획합니다. 기획부터 촬영, 편집, 발행 이후의 성과 분석까지 콘텐츠의 전 과정을 함께합니다.</p>
           <p class="slogan">Turning hidden value into lasting content</p>
         </div>
-        <div class="stats" id="stats"></div>
       </div>
-      <nav class="jump" aria-label="섹션 바로가기"><a href="#question">고민</a><a href="#approach">접근</a><a href="#about">소개</a><a href="#process">일하는 방식</a><a href="#result">결과</a><a href="#price">비용</a></nav>
     </div>
   </section>
 
@@ -596,19 +568,21 @@ img{max-width:100%;display:block}
       <h2 class="h2" style="margin-top:clamp(28px,4vw,48px)">꾸준히 만드는데,<br>왜 성장하지 못할까요?</h2>
       <div class="keys"><span>썸네일</span><span>후킹</span><span>편집 기술</span><span>알고리즘</span><span>기발한 아이디어</span><span>정해진 템플릿</span><span>바이럴</span><span>자극적인 제목</span></div>
       <p class="keys-cap">많은 채널들이 여전히 이런 요소들을 성공 공식처럼 여기고 있습니다</p>
-      <div class="q-grid">
-        <div><h3>혹시 이런 채널인가요?</h3>
-          <ul class="checks">
-            <li>지속적으로 영상을 발행하지만 조회수와 구독자가 정체된 채널</li>
-            <li>전문성과 경쟁력을 갖추고 있지만 이를 콘텐츠로 풀어내기 어려운 채널</li>
-            <li>어떤 콘텐츠가 좋은 성과를 내는지 명확한 기준이 없는 채널</li>
-            <li>조회수는 확보했지만 고객만의 정체성이 드러나지 않는 채널</li>
-            <li>유튜브를 시작하고 싶지만 방향을 잡지 못한 고객</li>
-          </ul>
-        </div>
-        <div class="cause rule-l"><h3>대부분 둘 중 하나를 놓치고 있습니다</h3>
+      <div class="q-list">
+        <h3>혹시 이런 채널인가요?</h3>
+        <ul class="checks">
+          <li>지속적으로 영상을 발행하지만 조회수와 구독자가 정체된 채널</li>
+          <li>전문성과 경쟁력을 갖추고 있지만 이를 콘텐츠로 풀어내기 어려운 채널</li>
+          <li>어떤 콘텐츠가 좋은 성과를 내는지 명확한 기준이 없는 채널</li>
+          <li>조회수는 확보했지만 고객만의 정체성이 드러나지 않는 채널</li>
+          <li>유튜브를 시작하고 싶지만 아직 방향을 잡지 못한 경우</li>
+        </ul>
+      </div>
+      <div class="cause">
+        <h3>대부분 둘 중<br>하나를 놓치고 있습니다</h3>
+        <div>
           <p>시청자가 원하는 것만 좇으면 어디서 본 듯한 채널이 되고, 고객이 하고 싶은 이야기만 하면 보는 사람이 없습니다.</p>
-          <p><strong>올어라운드는 그 사이의 접점부터 찾습니다.</strong></p>
+          <p class="cause-end">올어라운드는 그 사이의 접점부터 찾습니다.</p>
         </div>
       </div>
     </div>
@@ -824,7 +798,6 @@ img{max-width:100%;display:block}
   const has = v => v != null && String(v).trim() !== '';
   const or = (v, hint) => has(v) ? esc(v) : '<span class="blank">' + esc(hint) + '</span>';
 
-  $('stats').innerHTML = (D.stats || []).map(s => '<div><span>' + esc(s[0]) + '</span><b>' + or(s[1], '○○○') + '</b></div>').join('');
 
   // 결과 카드 (소개서 RESULT 수치)
 
