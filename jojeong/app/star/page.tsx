@@ -13,8 +13,8 @@ import { BRANCHES, STEMS, STEMS_KO, BRANCHES_KO } from "@/lib/saju";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "나와 같은 일주 유명인, 아이돌 배우 운동선수 가운데 나와 같은 날 기둥",
-  description: "생일만 넣으면 나와 같은 일주로 태어난 아이돌, 배우, 가수, 방송인, 유튜버, 운동선수를 찾아 드려요. 좋아하는 유명인 이름을 넣으면 나와 얼마나 잘 맞는지, 상위 몇 %인지도 보여 드려요.",
+  title: "나와 같은 일주 유명인, 아이돌 배우 운동선수 역사 인물 가운데 나와 같은 날 기둥",
+  description: "생일만 넣으면 나와 같은 일주로 태어난 아이돌, 배우, 가수, 방송인, 유튜버, 운동선수, 그리고 세종과 이순신 같은 역사 인물까지 찾아 드려요. 좋아하는 유명인 이름을 넣으면 나와 얼마나 잘 맞는지, 상위 몇 %인지도 보여 드려요.",
   alternates: { canonical: "/star" },
 };
 
@@ -28,7 +28,7 @@ export default async function StarPage() {
         <p className="font-myeongjo text-[12px] font-extrabold tracking-[0.4em] text-seal">同 日 柱</p>
         <h1 className="mt-1 font-myeongjo text-3xl font-extrabold">나와 같은 일주 유명인</h1>
         <p className="mt-2 text-[14px] leading-relaxed text-ink-soft">
-          아이돌, 배우, 가수, 방송인, 유튜버, 운동선수의 사주 가운데
+          아이돌, 배우, 가수, 방송인, 유튜버, 운동선수, 역사 인물의 사주 가운데
           <br />
           그대와 같은 날 기둥으로 태어난 이를 찾아 드리옵니다
         </p>
@@ -77,7 +77,7 @@ export default async function StarPage() {
         </section>
       )}
       <p className="mt-10 text-center text-[11.5px] leading-relaxed text-ink-soft/80">
-        유명인의 생일은 위키데이터와 위키백과의 공개 자료이옵니다. 태어난 시가 알려지지 않아 여섯 글자로만 보았고, 재미로 보는 궁합이옵니다.
+        유명인의 생일은 위키데이터와 위키백과의 공개 자료이옵니다. 역사 인물은 실록과 위키백과에 남은 생일로, 음력 생일은 음력 그대로 셈하였사옵니다. 태어난 시가 알려지지 않아 여섯 글자로만 보았고, 재미로 보는 궁합이옵니다.
         <br />
         목록에서 빼 달라는 요청은 문의하기로 주시면 바로 내리옵니다.
       </p>
