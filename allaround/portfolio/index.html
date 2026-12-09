@@ -223,7 +223,6 @@ img{max-width:100%;display:block}
 /* 함께한 채널 */
 .cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 32px;margin-top:14px;align-items:start}
 .cat.ad{grid-column:4;grid-row:1/span 2}
-.cats .cat:first-child{grid-row:1/span 2}
 .cat .row b{overflow-wrap:anywhere}
 .cat a.row:hover b{text-decoration:underline}
 .cats-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-top:clamp(72px,9vw,110px)}
@@ -310,7 +309,7 @@ img{max-width:100%;display:block}
 .foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center}
 .foot img{height:26px;width:auto}
 
-@media(max-width:900px){.top nav a:not(.cta){display:none}.hero-grid,.about,.res-grid{grid-template-columns:minmax(0,1fr)}.beliefs{grid-template-columns:minmax(0,1fr)}.cyc{grid-template-columns:minmax(0,1fr)}.cyc-fig svg{max-width:440px}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}.keys span:not(:nth-child(4n)){border-right:0}.keys span:nth-child(odd){border-right:1px solid var(--line)}.jump{grid-template-columns:repeat(3,minmax(0,1fr))}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.cat.ad,.cats .cat:first-child{grid-column:auto;grid-row:auto}.ch-body{grid-template-columns:minmax(0,1fr)}.vids{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.top nav a:not(.cta){display:none}.hero-grid,.about,.res-grid{grid-template-columns:minmax(0,1fr)}.beliefs{grid-template-columns:minmax(0,1fr)}.cyc{grid-template-columns:minmax(0,1fr)}.cyc-fig svg{max-width:440px}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}.keys span:not(:nth-child(4n)){border-right:0}.keys span:nth-child(odd){border-right:1px solid var(--line)}.jump{grid-template-columns:repeat(3,minmax(0,1fr))}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.cat.ad{grid-column:auto;grid-row:auto}.ch-body{grid-template-columns:minmax(0,1fr)}.vids{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.meet,.checks,.cause{grid-template-columns:minmax(0,1fr)}.card{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:minmax(0,1fr)}.cats-head p{text-align:left}.jump{grid-template-columns:repeat(2,minmax(0,1fr))}.plan{grid-template-columns:minmax(0,1fr)}.plan-r{text-align:left;justify-items:start}.plan-etc{grid-template-columns:minmax(0,1fr);gap:8px}.rows div{grid-template-columns:64px minmax(0,1fr) auto}.door img{aspect-ratio:4/3}.ch-top small{text-align:left}.about{grid-template-columns:minmax(0,1fr)}.about img{min-height:0}.scope{grid-template-columns:repeat(2,minmax(0,1fr))}.scope li:nth-child(3){padding-left:0;border-left:0}.scope li:nth-child(n+3){border-top:1px solid var(--line);margin-top:14px}}
 .hero .slogan{font-family:"Bodoni Moda",Georgia,serif;font-style:italic;font-weight:500;font-size:1.08em}
 </style>
@@ -325,26 +324,17 @@ img{max-width:100%;display:block}
 {
   "categories": [
     {
-      "name": "비즈니스",
+      "name": "전문직",
       "items": [
         {
-          "name": "BZCF 비즈까페",
-          "meta": "35.8만명",
-          "url": "https://www.youtube.com/channel/UCWgXoKQ4rl7SY9UHuAwxvzQ"
+          "name": "암 유어 닥터",
+          "meta": "6만명",
+          "url": "https://www.youtube.com/channel/UCx1Q2UofwJzvt5Jq_ra0pfA"
         },
         {
-          "name": "사장찍어주는남자",
-          "meta": "14.3만명",
-          "url": "https://www.youtube.com/channel/UCd0JNZPS_7yjqWA3Y6yU-vw"
-        },
-        {
-          "name": "내 친구 인사팀이야",
-          "meta": "1.41만명",
-          "url": "https://www.youtube.com/channel/UCNg5NLzEc90vQlKGN3Sj1cw"
-        },
-        {
-          "name": "결국 해낸 사람들",
-          "meta": "2.45천명"
+          "name": "솔직하얀 변호사",
+          "meta": "1.62천명",
+          "url": "https://www.youtube.com/channel/UCC1oNmNnO1mxDE0vsEqRMyQ"
         }
       ]
     },
@@ -364,18 +354,57 @@ img{max-width:100%;display:block}
       ]
     },
     {
+      "name": "비즈니스",
+      "items": [
+        {
+          "name": "BZCF 비즈까페",
+          "meta": "35.8만명",
+          "url": "https://www.youtube.com/channel/UCWgXoKQ4rl7SY9UHuAwxvzQ"
+        },
+        {
+          "name": "머니로드",
+          "meta": "22.9만명",
+          "url": "https://www.youtube.com/channel/UCucFucgJnJKJRTEaO-_Fqsw"
+        },
+        {
+          "name": "사장찍어주는남자",
+          "meta": "14.3만명",
+          "url": "https://www.youtube.com/channel/UCd0JNZPS_7yjqWA3Y6yU-vw"
+        },
+        {
+          "name": "내 친구 인사팀이야",
+          "meta": "1.41만명",
+          "url": "https://www.youtube.com/channel/UCNg5NLzEc90vQlKGN3Sj1cw"
+        },
+        {
+          "name": "결국 해낸 사람들",
+          "meta": "2.45천명"
+        }
+      ]
+    },
+    {
       "name": "재테크",
       "items": [
         {
           "name": "Turbo832 TV",
           "meta": "42.3만명",
           "url": "https://www.youtube.com/channel/UCKR3cXHN4kCRbD9Eaa-ROpQ"
+        },
+        {
+          "name": "월세받는사람들",
+          "meta": "29.9만명",
+          "url": "https://www.youtube.com/channel/UCdneoPEDwLfnOyI6mKdn08g"
         }
       ]
     },
     {
       "name": "라이프",
       "items": [
+        {
+          "name": "믹스견 호두마루의 세계정복",
+          "meta": "28.4만명",
+          "url": "https://www.youtube.com/channel/UCHLDBhufz9pNEkZogrXpn0w"
+        },
         {
           "name": "에이원 개러지",
           "meta": "7.83만명",
