@@ -84,7 +84,7 @@ export default function SinsalNote({ gift }: { gift: number }) {
             <p className="font-myeongjo text-[12px] font-bold tracking-[0.3em] text-[#d4af5f]">新 着, 無 料</p>
             <h1 className="mt-1 font-myeongjo text-[21px] leading-snug font-extrabold">나와 같은 일주로 태어난 유명인은 누구일까</h1>
             <p className="mt-2 text-[14px] leading-relaxed break-keep text-hanji/85">
-              아이돌, 배우, 방송인, 유튜버, 운동선수 가운데 나와 태어난 날 기둥이 같은 사람을 찾아 드려요. 좋아하는 유명인 이름을 넣으면 나와 얼마나 잘 맞는지도 보여 드려요.
+              아이돌, 배우, 방송인, 유튜버, 운동선수, 그리고 세종과 이순신 같은 역사 인물 가운데 나와 태어난 날 기둥이 같은 사람을 찾아 드려요. 좋아하는 유명인 이름을 넣으면 나와 얼마나 잘 맞는지도 보여 드려요.
             </p>
             <Link
               href="/star"
