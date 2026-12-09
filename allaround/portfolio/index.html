@@ -81,10 +81,10 @@ img{max-width:100%;display:block}
 .keys span{font-weight:700;font-size:clamp(17px,2vw,24px);text-align:center;padding:22px 8px;border-bottom:1px solid var(--line)}
 .keys span:not(:nth-child(4n)){border-right:1px solid var(--line)}
 .keys-cap{text-align:center;font-weight:700;font-size:clamp(17px,2vw,21px);margin-top:28px}
-.q-list{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(24px,4vw,64px);margin-top:clamp(56px,7vw,88px);align-items:start}
-.q-list h3{font-size:clamp(24px,2.6vw,32px);font-weight:900;letter-spacing:-.03em;line-height:1.3}
+.q-list{margin-top:clamp(72px,9vw,120px);padding:clamp(28px,4vw,48px);background:#efefef}
+.q-list h3{font-size:clamp(24px,2.6vw,32px);font-weight:900;letter-spacing:-.03em;line-height:1.3;margin-bottom:clamp(20px,2.4vw,28px)}
 .checks{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
-.checks li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:18px 0;border-bottom:1px solid var(--line);font-size:17px}
+.checks li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:18px 0;border-bottom:1px solid #d9d9d9;font-size:17px}
 .checks i{font-style:normal;font-family:"Unbounded","Archivo",sans-serif;font-weight:700;font-size:13px;color:var(--mute);padding-top:4px}
 .cause{margin-top:clamp(64px,8vw,104px);text-align:center}
 .cause h3{font-size:clamp(28px,3.6vw,46px);font-weight:900;line-height:1.25;letter-spacing:-.035em}
@@ -298,7 +298,7 @@ img{max-width:100%;display:block}
 .foot img{height:26px;width:auto}
 
 @media(max-width:900px){.top nav a:not(.cta){display:none}.hero-grid,.about,.res-grid{grid-template-columns:minmax(0,1fr)}.beliefs{grid-template-columns:minmax(0,1fr)}.cyc{grid-template-columns:minmax(0,1fr)}.cyc-fig svg{max-width:440px}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}.keys span:not(:nth-child(4n)){border-right:0}.keys span:nth-child(odd){border-right:1px solid var(--line)}.jump{grid-template-columns:repeat(3,minmax(0,1fr))}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.cat.ad{grid-column:auto;grid-row:auto}.ch-body{grid-template-columns:minmax(0,1fr)}.vids{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.meet,.q-list{grid-template-columns:minmax(0,1fr)}.cause p br{display:none}.cause .cause-end{border-radius:18px;text-align:left}.card{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:minmax(0,1fr)}.cats-head p{text-align:left}.jump{grid-template-columns:repeat(2,minmax(0,1fr))}.rows div{grid-template-columns:64px minmax(0,1fr) auto}.door img{aspect-ratio:4/3}.ch-top small{text-align:left}.about{grid-template-columns:minmax(0,1fr)}.about img{min-height:0}.scope{grid-template-columns:repeat(2,minmax(0,1fr))}.scope li:nth-child(3){padding-left:0;border-left:0}.scope li:nth-child(n+3){border-top:1px solid var(--line);margin-top:14px}}
+@media(max-width:600px){.meet{grid-template-columns:minmax(0,1fr)}.q-list{margin-left:-20px;margin-right:-20px;padding:28px 20px}.cause p br{display:none}.cause .cause-end{border-radius:18px;text-align:left}.card{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:minmax(0,1fr)}.cats-head p{text-align:left}.jump{grid-template-columns:repeat(2,minmax(0,1fr))}.rows div{grid-template-columns:64px minmax(0,1fr) auto}.door img{aspect-ratio:4/3}.ch-top small{text-align:left}.about{grid-template-columns:minmax(0,1fr)}.about img{min-height:0}.scope{grid-template-columns:repeat(2,minmax(0,1fr))}.scope li:nth-child(3){padding-left:0;border-left:0}.scope li:nth-child(n+3){border-top:1px solid var(--line);margin-top:14px}}
 .hero .slogan{font-family:"Bodoni Moda",Georgia,serif;font-style:italic;font-weight:500;font-size:1.08em}
 </style>
 </head>
@@ -591,7 +591,7 @@ img{max-width:100%;display:block}
       <div class="keys"><span>썸네일</span><span>후킹</span><span>편집 기술</span><span>알고리즘</span><span>기발한 아이디어</span><span>정해진 템플릿</span><span>바이럴</span><span>자극적인 제목</span></div>
       <p class="keys-cap">많은 채널들이 여전히 이런 요소들을 성공 공식처럼 여기고 있습니다</p>
       <div class="q-list">
-        <h3>혹시 이런<br>채널인가요?</h3>
+        <h3>혹시 이런 채널인가요?</h3>
         <ol class="checks">
           <li><i>01</i>지속적으로 영상을 발행하지만 조회수와 구독자가 정체된 채널</li>
           <li><i>02</i>전문성과 경쟁력을 갖추고 있지만 이를 콘텐츠로 풀어내기 어려운 채널</li>
