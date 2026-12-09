@@ -8,19 +8,20 @@
 <meta name="description" content="Making your value worth discovering. 세상이 당신을 발견할 이유를 만드는 유튜브 콘텐츠 팀 올어라운드.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Unbounded:wght@700;800&family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;1,6..96,500&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Unbounded:wght@700;800&family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;1,6..96,500&display=swap">
 <style>
 /* VOICE work: 올어라운드 회사 소개서(PDF)의 디자인 언어를 웹으로 옮긴 포트폴리오
    IDEA 소개서 슬라이드: 거대한 영어 단어(CONNECTION, PROCESS, RESULT), 영어 라벨 + 흰 선, 오른쪽 위 ↗ 화살표
    PICTURE 첫 화면의 'ALL AROUND' 대형 글자와 청록·올리브 빛 번짐, 섹션마다 흑백 사진
    COLOUR 먹색 #1c1c1c와 흰색 #fafafa 띠를 번갈아, 빛 번짐은 청록 #2a8fb0·올리브 #8a7c12, 결과 수치는 파랑 #0a4fd6
-   TYPE Archivo 900(영어 대형 단어) + Noto Sans KR(한글 전부)
+   TYPE Archivo 900(영어 대형 단어) + Pretendard(한글 전부)
    LAYOUT 노트북: 슬라이드처럼 라벨 위, 대형 단어, 그 아래 좌우 나눔. 폰: 한 줄로 쌓음 */
 :root{color-scheme:light;--dark:#1c1c1c;--dark2:#252525;--light:#fafafa;--ink:#1c1c1c;--mute:#666;--dmute:#a8a8a8;--line:#e2e2e2;--dline:#3a3a3a;--teal:#2a8fb0;--olive:#8a7c12;--blue:#0a4fd6;--blue-soft:#e8effd}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
 @font-face{font-family:"Pretendard Variable";font-weight:45 920;font-style:normal;font-display:swap;src:url("assets/fonts/PretendardVariable.woff2") format("woff2-variations"),url("assets/fonts/PretendardVariable.woff2") format("woff2")}
-body{margin:0;background:var(--light);color:var(--ink);font:400 17px/1.75 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.case,.case *{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif !important}
+body{margin:0;background:var(--light);color:var(--ink);font:400 17px/1.75 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--dark);z-index:40}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--teal);outline-offset:3px}
@@ -73,7 +74,7 @@ img{max-width:100%;display:block}
 .stats{border-top:2px solid #fff}
 .stats div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px solid var(--dline)}
 .stats span{font-size:14px;color:var(--dmute)}
-.stats b{font-family:"Archivo","Noto Sans KR",sans-serif;font-size:clamp(24px,2.6vw,32px);font-weight:900;white-space:nowrap}
+.stats b{font-family:"Archivo","Pretendard Variable",Pretendard,sans-serif;font-size:clamp(24px,2.6vw,32px);font-weight:900;white-space:nowrap}
 .jump{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 16px;margin-top:clamp(48px,6vw,72px)}
 .jump a{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-top:1px solid #4a4a4a;font-size:14px;text-decoration:none;color:#d6d6d6}
 .jump a::after{content:"↘";color:#fff}
@@ -91,8 +92,7 @@ img{max-width:100%;display:block}
 .cause{margin-top:clamp(64px,8vw,104px);text-align:center}
 .cause h3{font-size:clamp(28px,3.6vw,46px);font-weight:900;line-height:1.25;letter-spacing:-.035em}
 .cause p{margin:20px auto 0;max-width:640px;color:var(--mute);font-size:17px;line-height:1.75}
-.cause .cause-end{display:inline-flex;align-items:center;gap:12px;margin-top:28px;color:var(--ink);font-weight:900;font-size:clamp(19px,2vw,24px);letter-spacing:-.02em;padding:14px 26px;border:2px solid var(--ink);border-radius:999px}
-.cause .cause-end svg{width:22px;height:22px;flex:none}
+
 .cause p{font-size:clamp(18px,1.9vw,21px);line-height:1.75;margin-top:18px}
 .cause strong{font-weight:900}
 
@@ -101,7 +101,7 @@ img{max-width:100%;display:block}
 .door img{width:100%;aspect-ratio:21/9;object-fit:cover}
 .door p{position:absolute;left:clamp(16px,3vw,36px);bottom:clamp(14px,3vw,32px);font-weight:900;font-size:clamp(17px,2.2vw,26px);max-width:18em;line-height:1.4}
 .meet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:clamp(40px,5vw,64px)}
-.meet h4{font-family:"Archivo","Noto Sans KR",sans-serif;font-size:14px;font-weight:800;color:var(--dmute);letter-spacing:.04em;padding-bottom:12px;border-bottom:2px solid #fff}
+.meet h4{font-family:"Archivo","Pretendard Variable",Pretendard,sans-serif;font-size:14px;font-weight:800;color:var(--dmute);letter-spacing:.04em;padding-bottom:12px;border-bottom:2px solid #fff}
 .meet ul{list-style:none;margin:0;padding:0}
 .meet li{padding:13px 0;border-bottom:1px solid var(--dline)}
 .meet-out{margin-top:28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-weight:900;font-size:clamp(20px,2.4vw,28px);letter-spacing:-.02em}
@@ -129,7 +129,7 @@ img{max-width:100%;display:block}
 .sub-word{font-family:"Unbounded","Archivo",sans-serif;font-weight:800;font-size:clamp(30px,4.4vw,56px);letter-spacing:-.03em;margin-top:clamp(72px,9vw,110px)}
 .cyc{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:clamp(36px,4vw,56px)}
 .cyc-fig svg{width:100%;height:auto;display:block;max-width:560px;margin:0 auto;overflow:visible}
-.cyc-fig text{font-family:"Noto Sans KR",sans-serif}
+.cyc-fig text{font-family:"Pretendard Variable",Pretendard,sans-serif}
 .cyc-dot{offset-path:path("M300 70 A230 230 0 1 1 299.9 70");animation:cyc 10s linear infinite}
 @keyframes cyc{to{offset-distance:100%}}
 @media (prefers-reduced-motion:reduce){.cyc-dot{animation:none}}
@@ -186,7 +186,7 @@ img{max-width:100%;display:block}
 .rc-head h4{font-size:16px;font-weight:700;line-height:1.45;margin-top:4px}
 .rc-head a{color:inherit;text-decoration:none}
 .rc-head a:hover{text-decoration:underline}
-.rc-big b{font-family:"Archivo","Noto Sans KR",sans-serif;font-size:clamp(40px,5vw,60px);font-weight:900;letter-spacing:-.03em;line-height:1;color:var(--blue)}
+.rc-big b{font-family:"Archivo","Pretendard Variable",Pretendard,sans-serif;font-size:clamp(40px,5vw,60px);font-weight:900;letter-spacing:-.03em;line-height:1;color:var(--blue)}
 .rc-big p{font-size:15px;margin-top:10px;font-weight:700}
 .rc-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
 .rc-stats div{padding:12px 0}
@@ -202,11 +202,11 @@ img{max-width:100%;display:block}
 .steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .st{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:start}
 .st img{width:84px;aspect-ratio:9/14;object-fit:cover;border-radius:8px;background:#111}
-.st span{font-family:"Archivo","Noto Sans KR",sans-serif;font-weight:800;font-size:12px;letter-spacing:.04em;color:var(--mute)}
+.st span{font-family:"Archivo","Pretendard Variable",Pretendard,sans-serif;font-weight:800;font-size:12px;letter-spacing:.04em;color:var(--mute)}
 .st.now span{color:var(--blue)}
 .st h4{font-size:16px;font-weight:900;margin-top:4px;line-height:1.4}
 .st small{display:block;font-size:12.5px;color:var(--mute);margin-top:4px;line-height:1.5}
-.st b{display:block;font-family:"Archivo","Noto Sans KR",sans-serif;font-weight:900;font-size:clamp(26px,2.8vw,34px);letter-spacing:-.02em;margin-top:12px;line-height:1.1}
+.st b{display:block;font-family:"Archivo","Pretendard Variable",Pretendard,sans-serif;font-weight:900;font-size:clamp(26px,2.8vw,34px);letter-spacing:-.02em;margin-top:12px;line-height:1.1}
 .st.now b{color:var(--blue)}
 .st em{display:block;font-style:normal;font-size:12.5px;color:var(--mute);margin-top:2px}
 .avgbar{margin-top:6px;display:grid;gap:10px}
@@ -218,7 +218,6 @@ img{max-width:100%;display:block}
 @media(max-width:900px){.steps3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.case-grid{grid-template-columns:minmax(0,1fr)}}
 /* CASE 구간은 영어 디스플레이 글꼴 없이 본문 한글 글꼴로 통일 */
-.case,.case *{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif !important}
 .case .rc-big b{font-weight:900;letter-spacing:-.04em}
 .case .case-top .k,.case .rc-head span,.case .st span{letter-spacing:.02em;font-weight:700}
 
@@ -309,7 +308,7 @@ img{max-width:100%;display:block}
 .foot img{height:26px;width:auto}
 
 @media(max-width:900px){.top nav a:not(.cta){display:none}.hero-grid,.about,.res-grid{grid-template-columns:minmax(0,1fr)}.beliefs{grid-template-columns:minmax(0,1fr)}.cyc{grid-template-columns:minmax(0,1fr)}.cyc-fig svg{max-width:440px}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}.keys span:not(:nth-child(4n)){border-right:0}.keys span:nth-child(odd){border-right:1px solid var(--line)}.jump{grid-template-columns:repeat(3,minmax(0,1fr))}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.cat.ad{grid-column:auto;grid-row:auto}.ch-body{grid-template-columns:minmax(0,1fr)}.vids{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.meet{grid-template-columns:minmax(0,1fr)}.q-list{margin-left:-20px;margin-right:-20px;padding:28px 20px}.cause p br{display:none}.cause .cause-end{border-radius:999px;text-align:left;word-break:keep-all;font-size:18px;padding:13px 20px;gap:10px}.card{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:minmax(0,1fr)}.cats-head p{text-align:left}.jump{grid-template-columns:repeat(2,minmax(0,1fr))}.rows div{grid-template-columns:64px minmax(0,1fr) auto}.door img{aspect-ratio:4/3}.ch-top small{text-align:left}.about{grid-template-columns:minmax(0,1fr)}.about img{min-height:0}.scope{grid-template-columns:repeat(2,minmax(0,1fr))}.scope li:nth-child(3){padding-left:0;border-left:0}.scope li:nth-child(n+3){border-top:1px solid var(--line);margin-top:14px}}
+@media(max-width:600px){.meet{grid-template-columns:minmax(0,1fr)}.q-list{margin-left:-20px;margin-right:-20px;padding:28px 20px}.cause p br{display:none}.card{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:minmax(0,1fr)}.cats-head p{text-align:left}.jump{grid-template-columns:repeat(2,minmax(0,1fr))}.rows div{grid-template-columns:64px minmax(0,1fr) auto}.door img{aspect-ratio:4/3}.ch-top small{text-align:left}.about{grid-template-columns:minmax(0,1fr)}.about img{min-height:0}.scope{grid-template-columns:repeat(2,minmax(0,1fr))}.scope li:nth-child(3){padding-left:0;border-left:0}.scope li:nth-child(n+3){border-top:1px solid var(--line);margin-top:14px}}
 .hero .slogan{font-family:"Bodoni Moda",Georgia,serif;font-style:italic;font-weight:500;font-size:1.08em}
 </style>
 </head>
@@ -614,7 +613,6 @@ img{max-width:100%;display:block}
       <div class="cause">
         <h3>대부분 둘 중 하나를 놓치고 있습니다</h3>
         <p>시청자가 원하는 것만 좇으면 어디서 본 듯한 채널이 되고, <br>전하고 싶은 이야기만 하면 보는 사람이 없습니다.</p>
-        <p class="cause-end"><svg aria-hidden="true"><use href="#ard"/></svg>올어라운드는 두 가지를 함께 봅니다.</p>
       </div>
     </div>
   </section>
@@ -623,7 +621,7 @@ img{max-width:100%;display:block}
   <section class="sec dark glow flip" id="approach">
     <div class="wrap">
       <div class="head"><span class="tag">Our Approach</span><svg class="arrow"><use href="#ar"/></svg></div>
-      <div class="word">TOUCHPOINT</div>
+      <div class="word">STORY</div>
       <div class="door"><img src="assets/door.jpg" alt="어두운 공간 끝의 빛을 향해 선 사람"><p>모든 기획은<br>당신의 이야기에서 시작합니다</p></div>
       <h2 class="h2" style="margin-top:clamp(48px,6vw,72px)">전하고 싶은 이야기를<br>보고 싶은 콘텐츠로</h2>
       <p class="lead"><strong class="lead-em">좋은 이야기가 반드시 좋은 콘텐츠가 되는 것은 아닙니다.</strong><br>당신이 가진 콘텐츠의 가능성을 발견하고,<br class="pc"> 시장의 흐름과 시청자의 관심을 분석합니다.</p>
