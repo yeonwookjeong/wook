@@ -81,15 +81,16 @@ img{max-width:100%;display:block}
 .keys span{font-weight:700;font-size:clamp(17px,2vw,24px);text-align:center;padding:22px 8px;border-bottom:1px solid var(--line)}
 .keys span:not(:nth-child(4n)){border-right:1px solid var(--line)}
 .keys-cap{text-align:center;font-weight:700;font-size:clamp(17px,2vw,21px);margin-top:28px}
-.q-list{margin-top:clamp(56px,7vw,88px)}
-.q-list h3,.cause h3{font-size:22px;font-weight:900;letter-spacing:-.02em}
-.checks{list-style:none;margin:18px 0 0;padding:0;border-top:2px solid var(--ink);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,56px)}
-.checks li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:16px 0;border-bottom:1px solid var(--line);font-size:16px}
-.checks li::before{content:"✱";font-weight:900}
-.cause{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:clamp(48px,6vw,72px);padding:clamp(28px,4vw,44px);background:var(--dark);color:#fff}
-.cause h3{font-size:clamp(24px,2.8vw,34px);line-height:1.3;letter-spacing:-.03em}
-.cause p{margin:0;color:#d6d6d6;font-size:16.5px}
-.cause .cause-end{margin-top:16px;color:#fff;font-weight:900;font-size:clamp(18px,1.8vw,21px)}
+.q-list{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(24px,4vw,64px);margin-top:clamp(56px,7vw,88px);align-items:start}
+.q-list h3{font-size:clamp(24px,2.6vw,32px);font-weight:900;letter-spacing:-.03em;line-height:1.3}
+.checks{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.checks li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:18px 0;border-bottom:1px solid var(--line);font-size:17px}
+.checks i{font-style:normal;font-family:"Unbounded","Archivo",sans-serif;font-weight:700;font-size:13px;color:var(--mute);padding-top:4px}
+.cause{margin-top:clamp(64px,8vw,104px);text-align:center}
+.cause h3{font-size:clamp(28px,3.6vw,46px);font-weight:900;line-height:1.25;letter-spacing:-.035em}
+.cause p{margin:20px auto 0;max-width:640px;color:var(--mute);font-size:17px;line-height:1.75}
+.cause .cause-end{display:inline-flex;align-items:center;gap:12px;margin-top:28px;color:var(--ink);font-weight:900;font-size:clamp(19px,2vw,24px);letter-spacing:-.02em;padding:14px 26px;border:2px solid var(--ink);border-radius:999px}
+.cause .cause-end svg{width:22px;height:22px;flex:none}
 .cause p{font-size:clamp(18px,1.9vw,21px);line-height:1.75;margin-top:18px}
 .cause strong{font-weight:900}
 
@@ -256,20 +257,6 @@ img{max-width:100%;display:block}
 .vid p{font-size:14px;margin-top:8px;line-height:1.5;font-weight:500}
 .vid span{font-size:13px;color:var(--mute)}
 
-/* 비용 */
-.plan{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,64px);align-items:end;margin-top:clamp(36px,5vw,56px);padding:clamp(28px,4vw,48px);background:var(--dark);color:#fff;border-radius:18px}
-.plan h3{font-family:"Unbounded","Archivo",sans-serif;font-weight:800;font-size:clamp(26px,3vw,38px);letter-spacing:-.02em;margin:0}
-.plan h3 small{display:block;font-family:"Noto Sans KR",sans-serif;font-weight:500;font-size:15px;color:var(--dmute);letter-spacing:0;margin-top:10px}
-.plan-items{list-style:none;margin:clamp(24px,3vw,36px) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.plan-items li{padding:8px 14px;border:1px solid #555;border-radius:999px;font-size:15px;font-weight:500}
-.plan-r{text-align:right;display:grid;justify-items:end;gap:6px}
-.plan-r b{font-family:"Unbounded","Archivo",sans-serif;font-weight:800;font-size:clamp(48px,6vw,80px);line-height:1;letter-spacing:-.04em}
-.plan-r b span{font-family:"Noto Sans KR",sans-serif;font-size:.32em;font-weight:700;letter-spacing:0;margin-left:6px}
-.plan-r small{font-size:13px;color:var(--dmute)}
-.plan-btn{margin-top:16px;display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:#fff;color:var(--dark);font-weight:700;text-decoration:none}
-.plan-etc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr);gap:24px;align-items:baseline;padding:24px 0;margin-top:20px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
-.plan-etc b{font-weight:900;font-size:17px}
-.plan-etc p{margin:0;font-size:15px;color:var(--mute)}
 
 /* 마무리 · 문의 */
 .closing{padding:0;background:var(--dark);color:#fff}
@@ -283,7 +270,8 @@ img{max-width:100%;display:block}
 .toast{min-height:24px;margin-top:16px;font-size:14px;color:#cfcfcf;opacity:0;transition:opacity .2s}
 .toast.on{opacity:1}
 .btn.ghost{cursor:pointer;font:inherit;font-weight:700;background:transparent;color:#fff;border-color:#666}
-.ask{max-width:720px;margin:40px auto 0;text-align:left;display:grid;gap:14px}
+.ask-cap{margin:36px 0 0;font-size:14px;color:var(--dmute)}
+.ask{max-width:720px;margin:20px auto 0;text-align:left;display:grid;gap:14px}
 .ask-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .ask label{display:grid;gap:7px}
 .ask label span{font-size:13px;color:var(--dmute)}
@@ -310,7 +298,7 @@ img{max-width:100%;display:block}
 .foot img{height:26px;width:auto}
 
 @media(max-width:900px){.top nav a:not(.cta){display:none}.hero-grid,.about,.res-grid{grid-template-columns:minmax(0,1fr)}.beliefs{grid-template-columns:minmax(0,1fr)}.cyc{grid-template-columns:minmax(0,1fr)}.cyc-fig svg{max-width:440px}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}.keys span:not(:nth-child(4n)){border-right:0}.keys span:nth-child(odd){border-right:1px solid var(--line)}.jump{grid-template-columns:repeat(3,minmax(0,1fr))}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.cat.ad{grid-column:auto;grid-row:auto}.ch-body{grid-template-columns:minmax(0,1fr)}.vids{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.meet,.checks,.cause{grid-template-columns:minmax(0,1fr)}.card{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:minmax(0,1fr)}.cats-head p{text-align:left}.jump{grid-template-columns:repeat(2,minmax(0,1fr))}.plan{grid-template-columns:minmax(0,1fr)}.plan-r{text-align:left;justify-items:start}.plan-etc{grid-template-columns:minmax(0,1fr);gap:8px}.rows div{grid-template-columns:64px minmax(0,1fr) auto}.door img{aspect-ratio:4/3}.ch-top small{text-align:left}.about{grid-template-columns:minmax(0,1fr)}.about img{min-height:0}.scope{grid-template-columns:repeat(2,minmax(0,1fr))}.scope li:nth-child(3){padding-left:0;border-left:0}.scope li:nth-child(n+3){border-top:1px solid var(--line);margin-top:14px}}
+@media(max-width:600px){.meet,.q-list{grid-template-columns:minmax(0,1fr)}.cause p br{display:none}.cause .cause-end{border-radius:18px;text-align:left}.card{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:minmax(0,1fr)}.cats-head p{text-align:left}.jump{grid-template-columns:repeat(2,minmax(0,1fr))}.rows div{grid-template-columns:64px minmax(0,1fr) auto}.door img{aspect-ratio:4/3}.ch-top small{text-align:left}.about{grid-template-columns:minmax(0,1fr)}.about img{min-height:0}.scope{grid-template-columns:repeat(2,minmax(0,1fr))}.scope li:nth-child(3){padding-left:0;border-left:0}.scope li:nth-child(n+3){border-top:1px solid var(--line);margin-top:14px}}
 .hero .slogan{font-family:"Bodoni Moda",Georgia,serif;font-style:italic;font-weight:500;font-size:1.08em}
 </style>
 </head>
@@ -575,7 +563,7 @@ img{max-width:100%;display:block}
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top"><img src="assets/logo.png" alt="">ALLAROUND</a>
-    <nav aria-label="페이지 메뉴"><a href="#question">고민</a><a href="#approach">접근</a><a href="#about">소개</a><a href="#process">방식</a><a href="#result">결과</a><a href="#price">비용</a><a class="cta" href="#contact">문의하기</a></nav>
+    <nav aria-label="페이지 메뉴"><a href="#question">고민</a><a href="#approach">접근</a><a href="#about">소개</a><a href="#process">방식</a><a href="#result">결과</a><a class="cta" href="#contact">문의하기</a></nav>
   </div>
 </header>
 
@@ -603,21 +591,19 @@ img{max-width:100%;display:block}
       <div class="keys"><span>썸네일</span><span>후킹</span><span>편집 기술</span><span>알고리즘</span><span>기발한 아이디어</span><span>정해진 템플릿</span><span>바이럴</span><span>자극적인 제목</span></div>
       <p class="keys-cap">많은 채널들이 여전히 이런 요소들을 성공 공식처럼 여기고 있습니다</p>
       <div class="q-list">
-        <h3>혹시 이런 채널인가요?</h3>
-        <ul class="checks">
-          <li>지속적으로 영상을 발행하지만 조회수와 구독자가 정체된 채널</li>
-          <li>전문성과 경쟁력을 갖추고 있지만 이를 콘텐츠로 풀어내기 어려운 채널</li>
-          <li>어떤 콘텐츠가 좋은 성과를 내는지 명확한 기준이 없는 채널</li>
-          <li>조회수는 확보했지만 고객만의 정체성이 드러나지 않는 채널</li>
-          <li>유튜브를 시작하고 싶지만 아직 방향을 잡지 못한 경우</li>
-        </ul>
+        <h3>혹시 이런<br>채널인가요?</h3>
+        <ol class="checks">
+          <li><i>01</i>지속적으로 영상을 발행하지만 조회수와 구독자가 정체된 채널</li>
+          <li><i>02</i>전문성과 경쟁력을 갖추고 있지만 이를 콘텐츠로 풀어내기 어려운 채널</li>
+          <li><i>03</i>어떤 콘텐츠가 좋은 성과를 내는지 명확한 기준이 없는 채널</li>
+          <li><i>04</i>조회수는 확보했지만 고객만의 정체성이 드러나지 않는 채널</li>
+          <li><i>05</i>유튜브를 시작하고 싶지만 아직 방향을 잡지 못한 경우</li>
+        </ol>
       </div>
       <div class="cause">
-        <h3>대부분 둘 중<br>하나를 놓치고 있습니다</h3>
-        <div>
-          <p>시청자가 원하는 것만 좇으면 어디서 본 듯한 채널이 되고, 고객이 하고 싶은 이야기만 하면 보는 사람이 없습니다.</p>
-          <p class="cause-end">올어라운드는 그 사이의 접점부터 찾습니다.</p>
-        </div>
+        <h3>대부분 둘 중 하나를 놓치고 있습니다</h3>
+        <p>시청자가 원하는 것만 좇으면 어디서 본 듯한 채널이 되고, <br>고객이 하고 싶은 이야기만 하면 보는 사람이 없습니다.</p>
+        <p class="cause-end"><svg aria-hidden="true"><use href="#ard"/></svg>올어라운드는 그 사이의 접점부터 찾습니다.</p>
       </div>
     </div>
   </section>
@@ -777,22 +763,6 @@ img{max-width:100%;display:block}
     </div>
   </section>
 
-  <!-- 비용 -->
-  <section class="sec" id="price" style="background:#f0f0f0">
-    <div class="wrap">
-      <div class="head"><span class="tag">Price</span><svg class="arrow"><use href="#ar"/></svg></div>
-      <h2 class="h2" style="margin-top:clamp(28px,4vw,48px)">기본 가격입니다.</h2>
-      <p class="lead">한 달 기준 가격입니다. 촬영 장소, 영상 길이, 채널 성격 같은 세부 내용은 상담 후에 함께 정합니다.</p>
-      <div class="plan">
-        <div class="plan-l">
-          <h3>PREMIUM<small>기획부터 촬영, 편집, 채널 관리까지</small></h3>
-          <ul class="plan-items"><li>기획</li><li>촬영 1회</li><li>편집 4회</li><li>썸네일</li><li>숏폼</li><li>채널 관리</li></ul>
-        </div>
-        <div class="plan-r"><b>250<span>만 원</span></b><small>월 · 부가세 별도</small><a class="plan-btn" href="#contact">상담 신청하기</a></div>
-      </div>
-      <div class="plan-etc"><b>필요한 부분만 맡기고 싶다면</b><p>채널 상황에 따라 일부만 진행하는 경우는 상담 후 범위와 가격을 협의합니다.</p></div>
-    </div>
-  </section>
 
   <!-- 마무리 · 문의 -->
   <section class="closing" id="contact">
@@ -800,6 +770,7 @@ img{max-width:100%;display:block}
     <div class="inner">
       <h2>당신 안에는<br>이미 충분한 이야기가 있습니다</h2>
       <p class="lead">더 자극적인 소재가 필요하지 않습니다. 이미 가지고 있는 경험과 철학, 그리고 당신만의 태도 안에 사람들이 듣고 싶어 할 이유가 있습니다. 올어라운드는 그 이유를 발견하고, 오래 기억되는 콘텐츠로 완성합니다.</p>
+      <p class="ask-cap">비용과 진행 범위는 채널 상황을 듣고 상담에서 안내해 드립니다.</p>
       <form class="ask" id="ask" novalidate>
         <div class="ask-row">
           <label><span>이름 또는 상호</span><input name="이름" autocomplete="name" required maxlength="40"></label>
@@ -865,8 +836,6 @@ img{max-width:100%;display:block}
     const b = e.target.closest('.thumb button'); if (!b) return;
     b.parentNode.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + b.dataset.vid + '?autoplay=1&rel=0&playsinline=1" title="대표 영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
   });
-
-  // 비용
 
   // 연락처
   [['email', '메일 주소']].forEach(([k, hint]) => {
