@@ -123,8 +123,8 @@ export default function ByeoseulGame({ pillars, name }: { pillars: Pillars; name
   const [picked, setPicked] = useState<{ scene: Scene; door: Door; before: Life } | null>(null);
   const [peek, setPeek] = useState(false);
   const [began, setBegan] = useState(false);
-  // A안 (대표님 12/09): the answer is not given at once. 🔍 opens from the second game; the roads' names and the
-  // chart's own road open after three finished games or one share. Kept in this browser only.
+  // A안 (대표님 12/09): the answer is not given at once. The roads' names and the chart's own road open after three
+  // finished games or one share; 🔍 stays on every scene (대표님: 선택마다 있던 것은 그대로). Kept in this browser only.
   // Read on the first client render; the opening screen shows neither, so the server's 0 never shows.
   const [plays, setPlays] = useState(() => (typeof window === "undefined" ? 0 : Number(stored("byeoseul:plays")) || 0));
   const [shared, setShared] = useState(() => typeof window !== "undefined" && stored("byeoseul:shared") === "1");
@@ -211,9 +211,9 @@ export default function ByeoseulGame({ pillars, name }: { pillars: Pillars; name
           {step.capped && !l.dead && <p className="mt-2 text-[13px] font-bold text-seal">그대 사주로는 이 길에서 여기가 끝이옵니다. 더 오르려면 길을 바꿔야 하옵니다.</p>}
           {step.out.life && step.out.life < 0 && !l.dead ? <p className="mt-2 text-[13px] text-seal">목숨이 위태로웠사옵니다. ♥ {Math.abs(step.out.life)} 잃음</p> : null}
 
-          {plays >= 1 && <button type="button" onClick={() => setPeek((v) => !v)} className="mt-5 w-full rounded-xl py-3 text-[14px] font-bold text-seal shadow-[inset_0_0_0_1px_rgb(179_38_30/0.4)]">
+          <button type="button" onClick={() => setPeek((v) => !v)} className="mt-5 w-full rounded-xl py-3 text-[14px] font-bold text-seal shadow-[inset_0_0_0_1px_rgb(179_38_30/0.4)]">
             {peek ? "닫기" : "다른 문을 골랐다면? 🔍"}
-          </button>}
+          </button>
           {peek && (
             <div className="animate-rise mt-3 flex flex-col gap-2">
               {others.map((d) => {
