@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { Pillars } from "@/lib/saju";
 import { RANK_NAME, TRACK, rankLabel, type Office } from "@/lib/byeoseulRanks";
-import { bestRoad, boardOf, nameAt, nextScene, officeAt, roadWhy, sceneOf, roadEnds, start, tierOf, TRAIT_WORD, vessel, vesselTop, walk, type Why, type Board, type Door, type Life, type Scene, type Tier } from "@/lib/byeoseulSim";
+import { bestRoad, boardOf, nameAt, nextScene, officeAt, roadWhy, sceneOf, roadEnds, start, tierOf, TRAIT_WORD, vessel, vesselTop, walk, type Why, type Board, type Door, type Life, type Scene, type Step, type Tier } from "@/lib/byeoseulSim";
 import POP from "@/lib/byeoseulPop.json";
 import TrackLink from "./TrackLink";
 import { wordsIn } from "@/lib/byeoseulWords";
@@ -161,7 +161,7 @@ function Reading({ b }: { b: Board }) {
         </p>
       </div>
       <p className="mt-1 text-[12.5px] leading-relaxed text-ink-soft">
-        1950~2008년생 8만 6천 명의 사주 가운데 <b className="text-ink">{vesselTop(v.total) <= 50 ? `상위 ${vesselTop(v.total)}%` : `하위 ${100 - vesselTop(v.total)}%`}</b>이옵니다. 벼슬의 별 관성 30점, 관성과 인성이 받쳐 주는 관인상생 20점, 몸의 힘 신강약 20점, 재물이 벼슬을 살리는 재생관 10점, 귀인과 문창 10점, 무관의 힘 10점으로 매기고, 관살혼잡과 상관견관은 10점씩 깎사옵니다.
+        그대 사주는 <b className="text-ink">{vesselTop(v.total) <= 50 ? `상위 ${vesselTop(v.total)}%` : `하위 ${100 - vesselTop(v.total)}%`}</b>이옵니다. 벼슬의 별 관성 30점, 관성과 인성이 받쳐 주는 관인상생 20점, 몸의 힘 신강약 20점, 재물이 벼슬을 살리는 재생관 10점, 귀인과 문창 10점, 무관의 힘 10점으로 매기고, 관살혼잡과 상관견관은 10점씩 깎사옵니다.
       </p>
       <ul className="mt-2 flex flex-col gap-2">
         {v.items.map((x) => (
@@ -187,41 +187,54 @@ function Reading({ b }: { b: Board }) {
 
 // 그대가 거친 자리 as a climb: one point per office held, higher for a higher rank, the start, the peak and the end
 // named. Replaces the ▲▼ list, which read as noise (대표님 12/10).
-function Road({ held, jo }: { held: Office[]; jo: string }) {
+function Road({ held, jo }: { held: Step[]; jo: string }) {
   if (held.length < 2) return null;
   const W = 300;
-  const H = 150;
+  const H = 160;
   const px = 18;
-  const py = 22;
-  const vals = held.map(lv);
+  const py = 26;
+  const vals = held.map((s) => lv(s.to));
   const lo = Math.max(0, Math.min(...vals) - 2);
   const hi = Math.min(35, Math.max(...vals) + 2);
   const x = (i: number) => px + ((W - px * 2) * i) / (held.length - 1);
   const y = (v: number) => py + (H - py * 2) * (1 - (v - lo) / Math.max(1, hi - lo));
   const peak = vals.indexOf(Math.max(...vals));
-  const marks = [...new Set([0, peak, held.length - 1])];
   const nm = (o: Office) => o.name.replace("{조}", jo);
+  const NUMS = "①②③④⑤⑥⑦⑧⑨";
   return (
     <div className="mt-5 rounded-sm bg-[#fbf5e6] px-4 pt-4 pb-3 shadow-[0_6px_18px_rgb(33_27_23/0.1),inset_0_0_0_4px_#fbf5e6,inset_0_0_0_5px_rgb(179_38_30/0.45)]">
       <p className="px-1 font-myeongjo text-[17px] font-extrabold">그대가 걸어온 벼슬길</p>
-      <svg viewBox={`0 0 ${W} ${H}`} className="mt-2 w-full" role="img" aria-label={held.map((o) => `${rankLabel(o)} ${nm(o)}`).join(", ")}>
+      <svg viewBox={`0 0 ${W} ${H}`} className="mt-2 w-full" role="img" aria-label={held.map((s) => `${rankLabel(s.to)} ${nm(s.to)}`).join(", ")}>
         {[0, 1, 2, 3].map((r) => (
           <line key={r} x1={px} x2={W - px} y1={py + ((H - py * 2) * r) / 3} y2={py + ((H - py * 2) * r) / 3} stroke="rgb(33 27 23 / 0.08)" />
         ))}
         <polyline points={vals.map((v, i) => `${x(i)},${y(v)}`).join(" ")} fill="none" stroke="#b3261e" strokeWidth={2.5} strokeLinejoin="round" />
         {vals.map((v, i) => (
-          <circle key={i} cx={x(i)} cy={y(v)} r={i === held.length - 1 ? 5 : 3.2} fill={i === held.length - 1 ? "#b3261e" : "#fbf5e6"} stroke="#b3261e" strokeWidth={2} />
+          <g key={i}>
+            <circle cx={x(i)} cy={y(v)} r={i === held.length - 1 ? 5 : 3.2} fill={i === held.length - 1 ? "#b3261e" : "#fbf5e6"} stroke="#b3261e" strokeWidth={2} />
+            <text x={x(i)} y={y(v) - 9} textAnchor="middle" fontSize="11" fontWeight="700" fill="#b3261e">
+              {NUMS[i]}
+            </text>
+          </g>
         ))}
       </svg>
-      <ul className="mt-1 flex flex-col gap-1 px-1 text-[13px]">
-        {marks.map((i) => (
-          <li key={i} className="flex items-baseline gap-2">
-            <span className="w-[3.6rem] shrink-0 whitespace-nowrap text-[11.5px] font-bold text-seal">{i === 0 ? "처음" : i === held.length - 1 ? "마지막" : "가장 높이"}</span>
-            <span className="w-[4.2rem] shrink-0 whitespace-nowrap text-ink-soft">{rankLabel(held[i])}</span>
-            <span className="min-w-0 flex-1 font-myeongjo font-extrabold">{nm(held[i])}</span>
-          </li>
-        ))}
-      </ul>
+      <ol className="mt-2 flex flex-col gap-1.5 px-1 text-[13px]">
+        {held.map((s, i) => {
+          const sc = sceneOf(s.scene);
+          const tag = i === 0 ? "처음" : i === held.length - 1 ? "마지막" : i === peak ? "가장 높이" : "";
+          return (
+            <li key={i} className="flex items-baseline gap-2">
+              <span className="w-4 shrink-0 font-bold text-seal">{NUMS[i]}</span>
+              <span className="w-[4.6rem] shrink-0 whitespace-nowrap text-ink-soft">{rankLabel(s.to)}</span>
+              <span className="min-w-0 flex-1">
+                <span className="font-myeongjo font-extrabold">{nm(s.to)}</span>
+                {tag && <span className="ml-1 text-[11px] font-bold text-seal">{tag}</span>}
+                {sc && <span className="block text-[11px] text-ink-soft">{sc.title}에서</span>}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
     </div>
   );
 }
@@ -485,7 +498,7 @@ export default function ByeoseulGame({ pillars, name }: { pillars: Pillars; name
         </p>
       </div>
 
-      <Road held={held.map((s) => s.to)} jo={b.jo} />
+      <Road held={held} jo={b.jo} />
       <Reading b={b} />
 
       {unlocked ? (
