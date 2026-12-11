@@ -190,6 +190,15 @@ export function tierOf(f: Facts, d: Door): Tier {
   return s > hi ? 0 : s < lo || (lo === 0 && s === 0) ? 2 : 1;
 }
 
+// The parts of the chart that decided a door, for the 命 line: the strongest of its traits this chart holds and the
+// weakest. Naming only the door's first trait said "정인이 없어 열렸다" when 문창 had carried it (대표님 12/11 검수).
+export function doorKeys(f: Facts, d: Door): { strong: Trait; weak: Trait } {
+  const by = d.trait.map(([k, w]) => ({ k, w, v: traitOf(f, k) }));
+  const strong = [...by].sort((a, c) => c.v - a.v || c.w - a.w)[0].k;
+  const weak = [...by].sort((a, c) => a.v - c.v || c.w - a.w)[0].k;
+  return { strong, weak };
+}
+
 export function joOf(f: Facts): Jo {
   const c: [Jo, number][] = [
     ["이조", f.g.관성 * 1.05],

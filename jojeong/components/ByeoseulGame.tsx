@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { Pillars } from "@/lib/saju";
 import { RANK_NAME, TRACK, rankLabel, type Office } from "@/lib/byeoseulRanks";
-import { amountOf, traitOf, bestRoad, boardOf, nameAt, nextScene, officeAt, roadWhy, sceneOf, roadEnds, start, tierOf, TRAIT_WORD, vessel, vesselTop, walk, type Why, type Board, type Door, type Life, type Scene, type Step, type Tier } from "@/lib/byeoseulSim";
+import { amountOf, doorKeys, traitOf, bestRoad, boardOf, nameAt, nextScene, officeAt, roadWhy, sceneOf, roadEnds, start, tierOf, TRAIT_WORD, vessel, vesselTop, walk, type Why, type Board, type Door, type Life, type Scene, type Step, type Tier } from "@/lib/byeoseulSim";
 import POP from "@/lib/byeoseulPop.json";
 import TrackLink from "./TrackLink";
 import { wordsIn } from "@/lib/byeoseulWords";
@@ -342,7 +342,6 @@ export default function ByeoseulGame({ pillars, name }: { pillars: Pillars; name
   // ── The outcome of the door just taken.
   if (picked) {
     const step = l.steps[l.steps.length - 1];
-    const main = picked.door.trait[0][0];
     const others = picked.scene.doors.filter((d) => d.id !== picked.door.id);
     return (
       <div className="mt-2">
@@ -358,14 +357,17 @@ export default function ByeoseulGame({ pillars, name }: { pillars: Pillars; name
             <span className="mt-px shrink-0 rounded border border-seal/50 px-1 font-myeongjo text-[10px] font-extrabold text-seal">命</span>
             <span>
               {(() => {
-                // Say what the chart really holds: an absent trait reads "없어", not "옅어" (대표님 기근 장면, 정관 0).
-                const a = amountOf(traitOf(b.f, main));
-                const how = a === "없음" ? "없어" : a === "옅음" ? "옅어" : a === "보통" ? "보통이라" : "두터워";
-                return step.tier === 0
-                  ? `그대 사주는 ${TRAIT_WORD[main]} 쪽이 ${how} 이 문이 열렸사옵니다.`
-                  : step.tier === 2
-                    ? `그대 사주는 ${TRAIT_WORD[main]} 쪽이 ${how} 이 문에서 역풍을 맞았사옵니다.`
-                    : `그대 사주는 ${TRAIT_WORD[main]} 쪽이 ${how} 그럭저럭이었사옵니다.`;
+                // Name what really decided the door: what carried it, what was missing (대표님 12/11: 없는 기운은 "없어").
+                const { strong, weak } = doorKeys(b.f, picked.door);
+                const amt = (k: keyof typeof TRAIT_WORD) => amountOf(traitOf(b.f, k));
+                const how = (k: keyof typeof TRAIT_WORD) => ({ 없음: "없어", 옅음: "옅어", 보통: "보통이라", 두터움: "두터워" })[amt(k)];
+                const has = (k: keyof typeof TRAIT_WORD) => amt(k) === "두터움" || amt(k) === "보통";
+                if (step.tier === 0)
+                  return `그대 사주는 ${TRAIT_WORD[strong]} 쪽이 ${amt(strong) === "두터움" ? "두터워" : "받쳐 주어"} 이 문이 열렸사옵니다.`;
+                if (step.tier === 2) return `그대 사주는 ${TRAIT_WORD[weak]} 쪽이 ${how(weak)} 이 문에서 역풍을 맞았사옵니다.`;
+                return strong !== weak && has(strong) && !has(weak)
+                  ? `그대 사주는 ${TRAIT_WORD[strong]} 쪽은 있으나 ${TRAIT_WORD[weak]} 쪽이 ${how(weak)} 그럭저럭이었사옵니다.`
+                  : `그대 사주는 ${TRAIT_WORD[strong]} 쪽이 ${how(strong)} 그럭저럭이었사옵니다.`;
               })()}
             </span>
           </p>
