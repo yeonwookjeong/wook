@@ -1,11 +1,11 @@
 // Builds lib/byeoseulPop.json for 벼슬길 (lib/byeoseulSim.ts): over real births (every 3rd day 1950–2008, every
-// hour), the spread of each road's fit (101 quantiles), the spread of each chart's best fit (1001 quantiles, its
-// standing among all charts), each door's score (the thirds that make 잘 풀림 / 그럭저럭 / 역풍) and, from those, the
+// hour), the spread of each road's fit (101 quantiles), the spread of the 벼슬 그릇 score (1001 quantiles, a
+// chart's standing among all charts), each door's score (the thirds that make 잘 풀림 / 그럭저럭 / 역풍) and, from those, the
 // share of charts whose highest end reaches each rank ("100명 중 n명"). Run: npx tsx scripts/byeoseulPop.mts
 import { writeFileSync } from "node:fs";
 import { factsOf } from "../lib/byeoseul";
 import { TRACKS } from "../lib/byeoseulRanks";
-import { ALL_DOORS, ceilingOf, standing, trackRaw, traitOf, type Tables } from "../lib/byeoseulSim";
+import { ALL_DOORS, ceilingOf, standing, trackRaw, traitOf, vessel, type Tables } from "../lib/byeoseulSim";
 import { TRACK } from "../lib/byeoseulRanks";
 import type { Facts } from "../lib/byeoseul";
 import { computePillars } from "../lib/saju";
@@ -31,7 +31,7 @@ const track = Object.fromEntries(TRACKS.map((k) => { const a = tr[k].sort((x, y)
 const door = Object.fromEntries(ALL_DOORS.map((d) => { const a = dr[d.id].sort((x, y) => x - y); return [d.id, [r4(q(a, 1 / 3)), r4(q(a, 2 / 3))]]; }));
 // Each chart's standing (its best road among all births), then the highest end each chart reaches on any road.
 const tables: Tables = { track };
-const bests = all.map((f) => standing(f, tables).g).sort((x, y) => x - y); // no `best` yet: g is the raw score
+const bests = all.map((f) => vessel(f).total).sort((x, y) => x - y);
 tables.best = Array.from({ length: 1001 }, (_, i) => r4(q(bests, i / 1000)));
 const reach = new Array(18).fill(0);
 for (const f of all) {

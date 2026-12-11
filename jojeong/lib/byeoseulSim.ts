@@ -83,16 +83,48 @@ const pctOf = (sorted: number[], v: number) => {
   return lo / sorted.length;
 };
 
-// 사주에 맞는 끝 (대표님 12/11 "난이도를 조이지 말고 그 사주에 맞게"): how high a chart can climb is where it stands
-// among all births, not a difficulty knob. Each road's fit is ranked among all births (p); the best road's rank is
-// ranked again among everyone's best (g, 0..1), so g is plainly "this chart is above g of all charts". g is then
-// read off a pyramid of the ranks above a floor: everyone climbs to 종6품 (참상관), and above it each 품 holds half as many
-// charts as the one below (대표님 12/11: 9품에 갇히면 게임이 안 된다), 정 and 종 sharing a 품. That is the chart's own rank (그릇). The best-fitting road
-// leads all the way to it; a road that fits less leads that many ranks lower (8 ranks for no fit at all), and a
-// road whose ladder stops lower (기술관 at 정3품 당하) stops there.
+// 벼슬 그릇 (대표님 12/11, 재미용): a 명리 score out of 100 for how high a chart can climb. 관성 is the office
+// itself; 관인상생, 재생관, 신강약, 귀인과 문창, 무관 보정 add; 관살혼잡 and 상관견관 take away. Ranked among all
+// births (g, 0..1) and read off a pyramid above a floor: everyone climbs to 종6품, and above it each 품 holds 0.6
+// as many charts as the one below (정3품 이상 about one in eight). The best-fitting road leads all the way to it; a
+// road that fits less leads that many ranks lower (8 ranks for no fit at all), and a road whose ladder stops lower
+// (기술관 at 정3품 당하) stops there.
+export type VesselItem = { key: string; score: number; max: number; line: string };
+export function vessel(f: Facts): { total: number; items: VesselItem[] } {
+  const 관 = f.g.관성;
+  const 인 = f.g.인성;
+  const 재 = f.g.재성;
+  const st = f.r.strength;
+  const items: VesselItem[] = [];
+  const gs = 관 === 0 ? 0 : 관 < 0.15 ? Math.round((30 * 관) / 0.15) : 관 <= 0.35 ? 30 : Math.max(5, Math.round(30 - (관 - 0.35) * 60));
+  items.push({
+    key: "관성",
+    score: gs,
+    max: 30,
+    line: 관 === 0 ? "사주에 벼슬의 별 관성이 없어, 벼슬보다 다른 데 힘이 쏠렸사옵니다" : 관 > 0.35 ? "관성이 넘쳐 벼슬이 짐이 되기도 하옵니다" : 관 < 0.15 ? "벼슬의 별 관성이 옅게 있사옵니다" : "벼슬의 별 관성이 알맞게 자리 잡았사옵니다",
+  });
+  const both = 관 >= 0.08 && 인 >= 0.08;
+  items.push({
+    key: "관인상생",
+    score: both ? 20 : 관 >= 0.08 || 인 >= 0.08 ? 8 : 0,
+    max: 20,
+    line: both ? "관성과 인성이 서로 받쳐 주는 관인상생이옵니다" : 인 >= 0.08 ? "인성은 두터우나 받쳐 줄 관성이 없사옵니다" : 관 >= 0.08 ? "관성은 있으나 지켜 줄 인성이 아쉽사옵니다" : "관성도 인성도 옅사옵니다",
+  });
+  const sc = f.r.balanced || st === "신강" ? 20 : st === "극신강" ? 14 : st === "신약" ? 10 : 4;
+  items.push({ key: "신강약", score: sc, max: 20, line: sc >= 14 ? "몸이 튼튼해 벼슬을 감당하옵니다" : "몸이 여려 높은 자리가 버겁사옵니다" });
+  if (재 >= 0.08 && 관 >= 0.08) items.push({ key: "재생관", score: 10, max: 10, line: "재물이 벼슬을 살리는 재생관이옵니다" });
+  if (f.sals.has("천을귀인")) items.push({ key: "천을귀인", score: 5, max: 5, line: "천을귀인이 있어 윗사람이 끌어 주옵니다" });
+  if (f.sals.has("문창귀인")) items.push({ key: "문창귀인", score: 5, max: 5, line: "문창귀인이 있어 글로 이름을 얻사옵니다" });
+  if (f.t.편관 > f.t.정관 && (f.sals.has("양인") || f.sals.has("괴강") || 인 >= 0.08))
+    items.push({ key: "무관", score: 10, max: 10, line: "칠살을 다스리는 힘이 있어 무관으로 크게 되옵니다" });
+  if (f.t.정관 > 0 && f.t.편관 > 0) items.push({ key: "관살혼잡", score: -10, max: 0, line: "정관과 편관이 뒤섞여 줄을 잘못 서기 쉽사옵니다" });
+  if (f.t.상관 > 0 && f.t.정관 > 0 && 인 < 0.08) items.push({ key: "상관견관", score: -10, max: 0, line: "상관이 정관을 쳐 윗사람과 부딪히옵니다" });
+  return { total: items.reduce((a, x) => a + x.score, 0), items };
+}
+
 export type Tables = { track: Record<string, number[]>; best?: number[] };
 const PYRAMID = (() => {
-  const w = Array.from({ length: 18 }, (_, r) => (r < 6 ? 0 : 0.5 ** Math.floor((r - 6) / 2)));
+  const w = Array.from({ length: 18 }, (_, r) => (r < 6 ? 0 : 0.6 ** Math.floor((r - 6) / 2)));
   const sum = w.reduce((a, b) => a + b, 0);
   let c = 0;
   return w.map((x) => (c += x / sum)); // cumulative share up to and including rank r
@@ -102,9 +134,11 @@ export const rankFor = (g: number) => Math.min(17, PYRAMID.findIndex((c) => g < 
 
 export function standing(f: Facts, tables: Tables = POP as Tables): { p: Record<Track, number>; g: number } {
   const p = Object.fromEntries(TRACKS.map((t) => [t, pctOf(tables.track[t], trackRaw(f, t))])) as Record<Track, number>;
-  // Many charts top out together on some road (the top hundredth of it), so the other roads' fit breaks the tie.
-  const m = Math.max(...TRACKS.map((t) => p[t])) + (0.1 * TRACKS.reduce((a, t) => a + p[t], 0)) / TRACKS.length;
-  return { p, g: tables.best ? pctOf(tables.best, m) : m };
+  // Ties on the score are split evenly, so a score shared by many charts sits in the middle of them.
+  const v = vessel(f).total;
+  if (!tables.best) return { p, g: v };
+  const lo = pctOf(tables.best, v - 0.5);
+  return { p, g: (lo + pctOf(tables.best, v)) / 2 };
 }
 
 export function ceilingOf(f: Facts, t: Track, s = standing(f)): number {

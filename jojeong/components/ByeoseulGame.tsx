@@ -2,9 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import type { Pillars } from "@/lib/saju";
-import type { Track } from "@/lib/byeoseulRanks";
 import { RANK_NAME, TRACK, rankLabel, type Office } from "@/lib/byeoseulRanks";
-import { bestRoad, boardOf, nameAt, nextScene, officeAt, roadWhy, sceneOf, roadEnds, start, tierOf, TRAIT_WORD, walk, type Board, type Door, type Life, type Scene, type Tier } from "@/lib/byeoseulSim";
+import { bestRoad, boardOf, nameAt, nextScene, officeAt, roadWhy, sceneOf, roadEnds, start, tierOf, TRAIT_WORD, vessel, walk, type Board, type Door, type Life, type Scene, type Tier } from "@/lib/byeoseulSim";
 import POP from "@/lib/byeoseulPop.json";
 import TrackLink from "./TrackLink";
 import { wordsIn } from "@/lib/byeoseulWords";
@@ -135,28 +134,35 @@ const josa = (w: string, a: string, b: string) => {
   return w + (h && (h.charCodeAt(0) - 0xac00) % 28 ? a : b);
 };
 
-// 그대 사주로 본 벼슬 그릇 (대표님 12/11 "그 사람이 최대로 오를 수 있는 것들을 해석해서 게임이 돼야"): why this chart
-// tops out where it does, in the chart's own words. The road names stay hidden until unlocked; the traits do not.
+// 그대 사주로 본 벼슬 그릇 (대표님 12/11, 재미용): the 명리 score behind the chart's highest end, item by item.
 function Reading({ b, top }: { b: Board; top: Office }) {
-  const order = (Object.keys(b.p) as Track[]).sort((x, y) => b.p[y] - b.p[x]);
-  // Strong and weak within this chart: its best-fitting roads' traits, and its worst one's.
-  const words = [...new Set(order.map((t) => roadWhy(b, t).word))];
-  const strong = words.slice(0, 2);
-  const weak = words.length > 2 ? words[words.length - 1] : undefined;
+  const v = vessel(b.f);
   return (
     <div className="mt-4 rounded-sm bg-[#fbf5e6] px-5 py-5 shadow-[0_6px_18px_rgb(33_27_23/0.1),inset_0_0_0_4px_#fbf5e6,inset_0_0_0_5px_rgb(179_38_30/0.45)]">
-      <p className="font-myeongjo text-[17px] font-extrabold">그대 사주로 본 벼슬 그릇</p>
-      <p className="mt-2 font-myeongjo text-[22px] font-extrabold">
-        <span className="text-seal">{rankLabel(top)}</span>까지
+      <div className="flex items-baseline justify-between gap-2">
+        <p className="font-myeongjo text-[17px] font-extrabold">그대 사주로 본 벼슬 그릇</p>
+        <p className="shrink-0 font-myeongjo text-[15px] font-extrabold text-seal">{Math.max(0, v.total)}점</p>
+      </div>
+      <p className="mt-1 font-myeongjo text-[22px] font-extrabold">
+        <span className="text-seal">{rankLabel(top)}</span>까지 열려 있사옵니다
       </p>
-      <ul className="mt-2 flex flex-col gap-1.5 text-[13.5px] leading-relaxed">
-        <li>
-          · 그대 사주가 닿을 수 있는 가장 높은 자리는 {rankLabel(top)}이옵니다.
-        </li>
-        <li>· 그대 사주에서 가장 두터운 것은 {strong.join(", ")}, 이 힘이 그대를 끌어올리옵니다.</li>
-        {weak && <li>· 가장 옅은 것은 {josa(weak, "이라", "라")}, 그 힘을 쓰는 길로 가면 일찍 막히옵니다.</li>}
-        <li>· 갈림길에서 이 힘을 쓰는 문을 고를수록 그릇 끝까지 오르옵니다.</li>
+      <ul className="mt-3 flex flex-col gap-2">
+        {v.items.map((x) => (
+          <li key={x.key} className="flex items-start gap-2.5 text-[13.5px] leading-snug">
+            <span
+              className={`mt-px w-11 shrink-0 rounded-md py-0.5 text-center font-myeongjo text-[12px] font-extrabold ${
+                x.score < 0 ? "bg-[#1e4f8a] text-white" : x.score === 0 ? "bg-ink/10 text-ink-soft" : "bg-seal text-white"
+              }`}
+            >
+              {x.score > 0 ? `+${x.score}` : x.score}
+            </span>
+            <span className="min-w-0 flex-1">
+              <b className="font-bold">{x.key}</b> {x.line}
+            </span>
+          </li>
+        ))}
       </ul>
+      <p className="mt-3 text-[11.5px] text-ink-soft">재미로 보는 명리 점수이옵니다. 관성, 관인상생, 신강약을 중심으로 매겼사옵니다.</p>
     </div>
   );
 }
