@@ -19,7 +19,7 @@ export default async function ByeoseulPage() {
   const me = await readMe();
   return (
     <>
-      <header className="pt-6 text-center">
+      <header className="byeoseul-intro pt-6 text-center">
         <p className="font-myeongjo text-[12px] font-extrabold tracking-[0.4em] text-seal">官 路</p>
         <h1 className="mt-1 font-myeongjo text-3xl font-extrabold">벼슬길</h1>
         <p className="mt-2 text-[14px] leading-relaxed text-ink-soft">
@@ -36,7 +36,7 @@ export default async function ByeoseulPage() {
       ) : (
         <section className="doc-paper mt-6 px-5 py-5">
           <p className="mb-4 text-center text-[14px] text-ink-soft">생일을 넣으면 과거장 문이 열리옵니다</p>
-          <MeForm next="/byeoseul" submit="과거 보러 가기" />
+          <MeForm next="/byeoseul" submit="과거 보러 가기" foldExtras />
         </section>
       )}
     </>
