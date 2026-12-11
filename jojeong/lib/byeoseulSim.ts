@@ -143,7 +143,9 @@ export function standing(f: Facts, tables: Tables = POP as Tables): { p: Record<
 
 export function ceilingOf(f: Facts, t: Track, s = standing(f)): number {
   const m = Math.max(...TRACKS.map((k) => s.p[k])) || 1;
-  const r = rankFor(s.g) - Math.round(8 * (1 - s.p[t] / m));
+  const R = rankFor(s.g);
+  // 정승 그릇 (1품): the 이조 road, the only one that leads to 정승, opens to it with a lighter penalty.
+  const r = R - Math.round((R >= 16 && t === "jo" ? 1 : 8) * (1 - s.p[t] / m));
   const ladder = TRACK[t].ladder;
   let i = 0;
   while (i + 1 < ladder.length && ladder[i + 1].rank <= r) i++;
