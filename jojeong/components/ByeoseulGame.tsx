@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { Pillars } from "@/lib/saju";
 import { RANK_NAME, TRACK, rankLabel, type Office } from "@/lib/byeoseulRanks";
-import { bestRoad, boardOf, nameAt, nextScene, officeAt, roadWhy, sceneOf, roadEnds, start, tierOf, TRAIT_WORD, vessel, vesselTop, walk, type Why, type Board, type Door, type Life, type Scene, type Step, type Tier } from "@/lib/byeoseulSim";
+import { amountOf, traitOf, bestRoad, boardOf, nameAt, nextScene, officeAt, roadWhy, sceneOf, roadEnds, start, tierOf, TRAIT_WORD, vessel, vesselTop, walk, type Why, type Board, type Door, type Life, type Scene, type Step, type Tier } from "@/lib/byeoseulSim";
 import POP from "@/lib/byeoseulPop.json";
 import TrackLink from "./TrackLink";
 import { wordsIn } from "@/lib/byeoseulWords";
@@ -357,11 +357,16 @@ export default function ByeoseulGame({ pillars, name }: { pillars: Pillars; name
           <p className="mt-3 flex items-start gap-1.5 text-[12.5px] leading-snug text-ink-soft">
             <span className="mt-px shrink-0 rounded border border-seal/50 px-1 font-myeongjo text-[10px] font-extrabold text-seal">命</span>
             <span>
-              {step.tier === 0
-                ? `그대 사주는 ${TRAIT_WORD[main]} 쪽이 두터워 이 문이 열렸사옵니다.`
-                : step.tier === 2
-                  ? `그대 사주는 ${TRAIT_WORD[main]} 쪽이 옅어 이 문에서 역풍을 맞았사옵니다.`
-                  : `그대 사주는 ${TRAIT_WORD[main]} 쪽이 보통이라 그럭저럭이었사옵니다.`}
+              {(() => {
+                // Say what the chart really holds: an absent trait reads "없어", not "옅어" (대표님 기근 장면, 정관 0).
+                const a = amountOf(traitOf(b.f, main));
+                const how = a === "없음" ? "없어" : a === "옅음" ? "옅어" : a === "보통" ? "보통이라" : "두터워";
+                return step.tier === 0
+                  ? `그대 사주는 ${TRAIT_WORD[main]} 쪽이 ${how} 이 문이 열렸사옵니다.`
+                  : step.tier === 2
+                    ? `그대 사주는 ${TRAIT_WORD[main]} 쪽이 ${how} 이 문에서 역풍을 맞았사옵니다.`
+                    : `그대 사주는 ${TRAIT_WORD[main]} 쪽이 ${how} 그럭저럭이었사옵니다.`;
+              })()}
             </span>
           </p>
           {!l.fled && !l.dead && picked.scene.id !== "exam" && <Move from={step.from} to={step.to} b={b} l={l} />}
@@ -385,6 +390,21 @@ export default function ByeoseulGame({ pillars, name }: { pillars: Pillars; name
           </button>
           {peek && (
             <div className="animate-rise mt-3 flex flex-col gap-2">
+              {!picked.scene.doors.some((d) => tierOf(b.f, d) === 0) && (() => {
+                // 대표님 "왜 없는지 조그맣게 설명": some scenes use none of this chart's strong parts, so no door goes well.
+                const strong = (Object.keys(TRAIT_WORD) as (keyof typeof TRAIT_WORD)[])
+                  .map((k) => [k, traitOf(b.f, k)] as const)
+                  .filter(([, v]) => v >= 0.1)
+                  .sort((x, y) => y[1] - x[1])
+                  .slice(0, 2)
+                  .map(([k]) => k);
+                return (
+                  <p className="rounded-xl bg-[#f3ead8] px-3.5 py-2.5 text-[12.5px] leading-snug text-ink-soft">
+                    <b className="text-ink">이 갈림길엔 잘 풀리는 문이 없사옵니다.</b>
+                    {strong.length ? ` 그대 사주에서 두터운 ${josa(strong.join("·"), "을", "를")} 쓰는 문이 여기엔 없기 때문이옵니다.` : " 어느 문도 그대 사주의 힘을 쓰지 않기 때문이옵니다."} 이런 갈림길은 크게 잃지 않고 버티는 것이 상책이옵니다.
+                  </p>
+                );
+              })()}
               {others.map((d) => {
                 const t = tierOf(b.f, d);
                 return (
