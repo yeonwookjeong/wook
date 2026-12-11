@@ -155,10 +155,31 @@ export function ceilingOf(f: Facts, t: Track, s = standing(f)): number {
 
 // Why a road ends where it does, read from the chart: the road's main trait and how much of it this chart holds
 // among all births (두터움 top third, 옅음 bottom third).
-export type Why = { word: string; level: "두터워" | "보통이라" | "옅어" };
+// 대표님 12/11 버그: the level used to come from the whole road's standing, so a chart with no 관성 read "정관
+// 두터움". Now `amount` is how much of the road's main trait the chart itself holds, and `fit` is how well the
+// road suits this chart next to its own road (what the road's end follows).
+export type Amount = "두터움" | "보통" | "옅음" | "없음";
+export type Fit = "가장 잘 맞음" | "잘 맞음" | "보통" | "안 맞음";
+// by: when the main trait is thin, the trait of this road that the chart does hold and that carries the road.
+export type Why = { word: string; amount: Amount; fit: Fit; by?: string };
+export const amountOf = (v: number): Amount => (v <= 0 ? "없음" : v < 0.1 ? "옅음" : v < 0.22 ? "보통" : "두터움");
+const lvOf = (o: Office) => o.rank * 2 + (o.dangsang ? 1 : 0);
 export function roadWhy(b: Board, t: Track): Why {
-  const p = b.p[t];
-  return { word: TRAIT_WORD[TRACK_TRAIT[t][0][0]], level: p >= 2 / 3 ? "두터워" : p <= 1 / 3 ? "옅어" : "보통이라" };
+  const main = TRACK_TRAIT[t][0][0];
+  // The fit is read off where the road ends, so the label and the office never disagree: the chart's own road,
+  // then roads ending at or above what any picks reach on the own road, then within two 품 of it, then the rest.
+  const end = lvOf(officeAt(b, t, b.ceil[t]));
+  const easy = lvOf(officeAt(b, b.own, b.soft[b.own]));
+  const fit: Fit = t === b.own ? "가장 잘 맞음" : end >= easy ? "잘 맞음" : end >= easy - 4 ? "보통" : "안 맞음";
+  const amount = amountOf(traitOf(b.f, main));
+  const carry = [...TRACK_TRAIT[t]].sort((x, y) => traitOf(b.f, y[0]) * y[1] - traitOf(b.f, x[0]) * x[1])[0];
+  const by = (amount === "없음" || amount === "옅음") && carry[0] !== main && traitOf(b.f, carry[0]) > 0 ? TRAIT_WORD[carry[0]] : undefined;
+  return { word: TRAIT_WORD[main], amount, fit, by };
+}
+// Out of 100 charts, how many score higher on the 벼슬 그릇 (for "상위 n%").
+export function vesselTop(total: number, tables: Tables = POP as Tables): number {
+  if (!tables.best) return 50;
+  return Math.max(1, Math.round((1 - pctOf(tables.best, total)) * 100));
 }
 
 // 잘 풀림 / 그럭저럭 / 역풍 for a door: where the chart stands among all births on that door's trait, in thirds.
@@ -416,7 +437,8 @@ export function walk(b: Board, l: Life, scene: Scene, door: Door): Life {
   // Past the ceiling this chart reaches on this road, it goes no further.
   const capped = index >= ceil;
   index = Math.max(0, Math.min(top, ceil, index));
-  const life = l.life + (out.life ?? 0);
+  // 대표님 12/11: no hearts. A life ends only on the doors that stake it in their name (사약).
+  const life = out.flag === "sayak" ? 0 : l.life;
   const step: Step = { scene: scene.id, door: door.id, tier, out, from: fromOffice, to: officeAt(b, track, index), track, capped, held };
   return {
     track,
