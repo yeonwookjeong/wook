@@ -135,18 +135,24 @@ const josa = (w: string, a: string, b: string) => {
 };
 
 // 그대 사주로 본 벼슬 그릇 (대표님 12/11, 재미용): the 명리 score behind the chart's highest end, item by item.
-function Reading({ b, top }: { b: Board; top: Office }) {
+function Reading({ b }: { b: Board }) {
   const v = vessel(b.f);
+  const own = officeAt(b, b.own, b.ceil[b.own]);
+  const easy = officeAt(b, b.own, b.soft[b.own]);
   return (
     <div className="mt-4 rounded-sm bg-[#fbf5e6] px-5 py-5 shadow-[0_6px_18px_rgb(33_27_23/0.1),inset_0_0_0_4px_#fbf5e6,inset_0_0_0_5px_rgb(179_38_30/0.45)]">
-      <div className="flex items-baseline justify-between gap-2">
-        <p className="font-myeongjo text-[17px] font-extrabold">그대 사주로 본 벼슬 그릇</p>
+      <p className="font-myeongjo text-[17px] font-extrabold">그대 사주의 최고 결말</p>
+      <p className="mt-1 font-myeongjo text-[22px] leading-snug font-extrabold">
+        <span className="text-seal">{rankLabel(own)}</span> {nameAt(b, b.own, b.ceil[b.own])}
+      </p>
+      <p className="mt-2 text-[13.5px] leading-relaxed">
+        그대 사주에 가장 맞는 {TRACK[b.own].name} 길의 꼭대기이옵니다. 아무 문이나 고르면 {rankLabel(easy)} 언저리에서 멈추고, 사주에 맞는 문을 고를수록 여기까지 오르옵니다.
+      </p>
+      <div className="mt-4 flex items-baseline justify-between gap-2 border-t border-seal/20 pt-3">
+        <p className="font-myeongjo text-[15px] font-extrabold">그대 사주로 본 벼슬 그릇</p>
         <p className="shrink-0 font-myeongjo text-[15px] font-extrabold text-seal">{Math.max(0, v.total)}점</p>
       </div>
-      <p className="mt-1 font-myeongjo text-[22px] font-extrabold">
-        <span className="text-seal">{rankLabel(top)}</span>까지 열려 있사옵니다
-      </p>
-      <ul className="mt-3 flex flex-col gap-2">
+      <ul className="mt-2 flex flex-col gap-2">
         {v.items.map((x) => (
           <li key={x.key} className="flex items-start gap-2.5 text-[13.5px] leading-snug">
             <span
@@ -162,7 +168,7 @@ function Reading({ b, top }: { b: Board; top: Office }) {
           </li>
         ))}
       </ul>
-      <p className="mt-3 text-[11.5px] text-ink-soft">재미로 보는 명리 점수이옵니다. 관성, 관인상생, 신강약을 중심으로 매겼사옵니다.</p>
+      <p className="mt-3 text-[11.5px] text-ink-soft">그릇이 클수록 아무 문을 골라도 높이 오르옵니다. 재미로 보는 명리 점수이옵니다.</p>
     </div>
   );
 }
@@ -334,7 +340,11 @@ export default function ByeoseulGame({ pillars, name }: { pillars: Pillars; name
             </span>
           </p>
           {!l.fled && !l.dead && picked.scene.id !== "exam" && <Move from={step.from} to={step.to} b={b} l={l} />}
-          {step.capped && !l.dead && (() => {
+          {step.capped && !l.dead && step.track === b.own && (
+            <p className="mt-2 text-[13px] leading-snug font-bold text-seal">그대 사주의 최고 결말, 이 길의 꼭대기에 올랐사옵니다!</p>
+          )}
+          {step.held && !l.dead && <p className="mt-2 text-[13px] leading-snug text-seal">그대 사주의 그릇 위로는 잘 풀리는 문을 골라야만 오르옵니다.</p>}
+          {step.capped && !l.dead && step.track !== b.own && (() => {
             const w = roadWhy(b, step.track);
             return (
               <p className="mt-2 text-[13px] leading-snug font-bold text-seal">
@@ -424,8 +434,8 @@ export default function ByeoseulGame({ pillars, name }: { pillars: Pillars; name
   const here = nameAt(b, l.track, l.index);
   const ends = roadEnds(b);
   const best = ends[0];
-  // Out of 100 charts, how many reach this chart's highest end on some road (not how far players get: by the chart).
-  const share = (POP.atLeast as number[])[best.office.rank];
+  // Out of 100 players picking at random, how many end at this office's rank or higher.
+  const share = (POP.played as number[])[o.rank];
   const shareText = share < 1 ? (share < 0.1 ? "1만 명 중 몇 명" : `1000명 중 ${Math.max(1, Math.round(share * 10))}명`) : `100명 중 ${Math.round(share)}명`;
   const fate = l.sayak
     ? "목숨을 건 상소 끝에 사약을 받았사옵니다"
@@ -433,7 +443,9 @@ export default function ByeoseulGame({ pillars, name }: { pillars: Pillars; name
       ? "뜻을 다 펴지 못하고 생을 마쳤사옵니다"
       : l.fled
         ? "벼슬을 버리고 국경 너머 거상이 되었사옵니다"
-        : l.capped
+        : l.capped && l.track === b.own
+          ? "그대 사주의 최고 결말에 올랐사옵니다"
+          : l.capped
           ? "그대 사주가 이 길에서 허락한 끝까지 올랐사옵니다"
           : `이 길의 끝은 ${nameAt(b, l.track, b.ceil[l.track])}였으니, 아직 오를 곳이 남아 있었사옵니다`;
   const held = l.steps.slice(1).filter((s, i, a) => i === 0 || s.to !== a[i - 1].to);
@@ -457,12 +469,12 @@ export default function ByeoseulGame({ pillars, name }: { pillars: Pillars; name
           <Ladder office={o} labels />
         </div>
         <p className={`mt-4 rounded-xl bg-white/70 px-3 py-2 text-[13px] ${share > 50 ? "hidden" : ""}`}>
-          그대 사주는 {RANK_NAME[best.office.rank]}까지 닿는 사주, <b className="text-seal">{shareText}</b>
+          {RANK_NAME[o.rank]} 이상 오른 선비는 <b className="text-seal">{shareText}</b>
         </p>
       </div>
 
       <Road held={held.map((s) => s.to)} jo={b.jo} />
-      <Reading b={b} top={best.office} />
+      <Reading b={b} />
 
       {unlocked ? (
         <>
@@ -535,7 +547,7 @@ export default function ByeoseulGame({ pillars, name }: { pillars: Pillars; name
               office: `${here}${l.fled ? " 출신 거상" : ""}`,
               robe: robe(o),
               fate,
-              shareRank: `그대 사주는 ${RANK_NAME[best.office.rank]}까지 닿는 사주,`,
+              shareRank: share > 50 ? "벼슬길을 끝까지 걸었사옵니다" : `${RANK_NAME[o.rank]} 이상 오른 선비는`,
               share: share > 50 ? "" : shareText,
               path: held.map((s) => lv(s.to)),
             });

@@ -340,7 +340,8 @@ export const ALL_DOORS: Door[] = [EXAM, ...Object.values(FIRST), ...EVENTS].flat
 
 // ── Walking the road.
 
-export type Step = { scene: string; door: string; tier: Tier; out: Out; from: Office; to: Office; track: Track; capped: boolean };
+// held: above the 그릇, a door that did not go well kept the office where it was.
+export type Step = { scene: string; door: string; tier: Tier; out: Out; from: Office; to: Office; track: Track; capped: boolean; held: boolean };
 export type Life = {
   track: Track;
   index: number;
@@ -352,13 +353,19 @@ export type Life = {
   capped: boolean; // reached this chart's ceiling on the road and went no further
 };
 
-export type Board = { f: Facts; jo: Jo; ceil: Record<Track, number>; p: Record<Track, number>; g: number };
+// soft: how far each road goes with any picks (the 그릇); ceil: how far it can go at all. own: the road that fits
+// the chart best, whose top is this chart's best ending (대표님 12/11 "모든 사주가 최소 한 길은 최종 좋은 모습이").
+export type Board = { f: Facts; jo: Jo; ceil: Record<Track, number>; soft: Record<Track, number>; own: Track; p: Record<Track, number>; g: number };
 
 export function boardOf(p: Pillars): Board | null {
   const f = factsOf(p);
   if (!f) return null;
   const s = standing(f);
-  return { f, jo: joOf(f), ceil: Object.fromEntries(TRACKS.map((t) => [t, ceilingOf(f, t, s)])) as Record<Track, number>, p: s.p, g: s.g };
+  const soft = Object.fromEntries(TRACKS.map((t) => [t, ceilingOf(f, t, s)])) as Record<Track, number>;
+  // The chart's own road: the best fit, ties to the road whose top is higher.
+  const own = [...TRACKS].sort((a, c) => s.p[c] - s.p[a] || TRACK[c].ladder.length - TRACK[a].ladder.length)[0];
+  const ceil = { ...soft, [own]: TRACK[own].ladder.length - 1 };
+  return { f, jo: joOf(f), ceil, soft, own, p: s.p, g: s.g };
 }
 
 export const officeAt = (b: Board, t: Track, i: number) => TRACK[t].ladder[i];
@@ -387,14 +394,30 @@ export function walk(b: Board, l: Life, scene: Scene, door: Door): Life {
   }
   // Years pass: a step of seniority every other scene, besides what the door brought.
   // A setback is never softened by seniority, so the words and the move agree.
+  const prev = index;
   index += out.step + (scene.id === "exam" || first || out.step < 0 || l.steps.length % 2 === 1 ? 0 : 1);
+  // On the chart's own road a door that goes well lifts one step more.
+  if (!first && track === b.own && tier === 0 && out.step >= 0) index += 1;
+  // Above the 그릇 only a door that goes well climbs; others hold where they are (a setback still falls). On the
+  // chart's own road a middling door climbs too, so a well-played life always reaches that road's top.
+  let held = false;
+  if (tier !== 0 && !(track === b.own && tier === 1) && index > Math.max(prev, b.soft[track])) {
+    index = Math.max(prev, b.soft[track]);
+    held = true;
+  }
+  // The last scene on the chart's own road: having climbed to about its 그릇 and taking the door that suits this chart
+  // best of the four, a life's work is crowned with the road's top; any other door that does not go badly, one more step.
+  if (scene.id === "last" && track === b.own && !l.dead) {
+    if (prev >= b.soft[track] - 1 && tier === Math.min(...scene.doors.map((d) => tierOf(b.f, d)))) index = TRACK[track].ladder.length - 1;
+    else if (tier !== 2) index += 1;
+  }
   const top = TRACK[track].ladder.length - 1;
   const ceil = b.ceil[track];
   // Past the ceiling this chart reaches on this road, it goes no further.
   const capped = index >= ceil;
   index = Math.max(0, Math.min(top, ceil, index));
   const life = l.life + (out.life ?? 0);
-  const step: Step = { scene: scene.id, door: door.id, tier, out, from: fromOffice, to: officeAt(b, track, index), track, capped };
+  const step: Step = { scene: scene.id, door: door.id, tier, out, from: fromOffice, to: officeAt(b, track, index), track, capped, held };
   return {
     track,
     index,
