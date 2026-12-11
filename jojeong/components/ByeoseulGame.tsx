@@ -394,7 +394,8 @@ export default function ByeoseulGame({ pillars, name }: { pillars: Pillars; name
                 // 대표님 "왜 없는지 조그맣게 설명": some scenes use none of this chart's strong parts, so no door goes well.
                 const strong = (Object.keys(TRAIT_WORD) as (keyof typeof TRAIT_WORD)[])
                   .map((k) => [k, traitOf(b.f, k)] as const)
-                  .filter(([, v]) => v >= 0.1)
+                  // only strong parts no door here uses at all, so the sentence stays true (도화 rides 부자 설득 as a side trait)
+                  .filter(([k, v]) => v >= 0.1 && !picked.scene.doors.some((d) => d.trait.some(([t]) => t === k)))
                   .sort((x, y) => y[1] - x[1])
                   .slice(0, 2)
                   .map(([k]) => k);
