@@ -2,8 +2,9 @@
 
 import { useEffect, useMemo, useState } from "react";
 import type { Pillars } from "@/lib/saju";
+import type { Track } from "@/lib/byeoseulRanks";
 import { RANK_NAME, TRACK, rankLabel, type Office } from "@/lib/byeoseulRanks";
-import { bestRoad, boardOf, nameAt, nextScene, officeAt, sceneOf, roadEnds, start, tierOf, TRAIT_WORD, walk, type Board, type Door, type Life, type Scene, type Tier } from "@/lib/byeoseulSim";
+import { bestRoad, boardOf, nameAt, nextScene, officeAt, roadWhy, sceneOf, roadEnds, start, tierOf, TRAIT_WORD, walk, type Board, type Door, type Life, type Scene, type Tier } from "@/lib/byeoseulSim";
 import POP from "@/lib/byeoseulPop.json";
 import TrackLink from "./TrackLink";
 import { wordsIn } from "@/lib/byeoseulWords";
@@ -127,6 +128,38 @@ const store = (k: string, v: string) => {
 };
 
 const fill = (text: string, b: Board, l: Life) => text.replace("{office}", l.steps.length > 1 ? nameAt(b, l.track, l.index) : "선비");
+
+// 이/가, 은/는 after a trait word like "질서와 신용(정관)": read on the last Hangul syllable.
+const josa = (w: string, a: string, b: string) => {
+  const h = [...w].reverse().find((c) => c >= "가" && c <= "힣");
+  return w + (h && (h.charCodeAt(0) - 0xac00) % 28 ? a : b);
+};
+
+// 그대 사주로 본 벼슬 그릇 (대표님 12/11 "그 사람이 최대로 오를 수 있는 것들을 해석해서 게임이 돼야"): why this chart
+// tops out where it does, in the chart's own words. The road names stay hidden until unlocked; the traits do not.
+function Reading({ b, top }: { b: Board; top: Office }) {
+  const order = (Object.keys(b.p) as Track[]).sort((x, y) => b.p[y] - b.p[x]);
+  // Strong and weak within this chart: its best-fitting roads' traits, and its worst one's.
+  const words = [...new Set(order.map((t) => roadWhy(b, t).word))];
+  const strong = words.slice(0, 2);
+  const weak = words.length > 2 ? words[words.length - 1] : undefined;
+  return (
+    <div className="mt-4 rounded-sm bg-[#fbf5e6] px-5 py-5 shadow-[0_6px_18px_rgb(33_27_23/0.1),inset_0_0_0_4px_#fbf5e6,inset_0_0_0_5px_rgb(179_38_30/0.45)]">
+      <p className="font-myeongjo text-[17px] font-extrabold">그대 사주로 본 벼슬 그릇</p>
+      <p className="mt-2 font-myeongjo text-[22px] font-extrabold">
+        <span className="text-seal">{rankLabel(top)}</span>까지
+      </p>
+      <ul className="mt-2 flex flex-col gap-1.5 text-[13.5px] leading-relaxed">
+        <li>
+          · 그대 사주가 닿을 수 있는 가장 높은 자리는 {rankLabel(top)}이옵니다.
+        </li>
+        <li>· 그대 사주에서 가장 두터운 것은 {strong.join(", ")}, 이 힘이 그대를 끌어올리옵니다.</li>
+        {weak && <li>· 가장 옅은 것은 {josa(weak, "이라", "라")}, 그 힘을 쓰는 길로 가면 일찍 막히옵니다.</li>}
+        <li>· 갈림길에서 이 힘을 쓰는 문을 고를수록 그릇 끝까지 오르옵니다.</li>
+      </ul>
+    </div>
+  );
+}
 
 // 그대가 거친 자리 as a climb: one point per office held, higher for a higher rank, the start, the peak and the end
 // named. Replaces the ▲▼ list, which read as noise (대표님 12/10).
@@ -252,9 +285,9 @@ export default function ByeoseulGame({ pillars, name }: { pillars: Pillars; name
           <p className="font-myeongjo text-[24px] leading-snug font-extrabold">
             {name} 선비,
             <br />
-            조선에서 벼슬을 산다면
+            조선에서 벼슬길에 오른다면
             <br />
-            어디까지 오를 수 있을까요
+            어디까지 올라갈까요
           </p>
           <ul className="mt-4 flex flex-col gap-1.5 text-[14px] leading-snug text-ink-soft">
             <li>· 갈림길 아홉 번, 문은 매번 넷</li>
@@ -295,7 +328,16 @@ export default function ByeoseulGame({ pillars, name }: { pillars: Pillars; name
             </span>
           </p>
           {!l.fled && !l.dead && picked.scene.id !== "exam" && <Move from={step.from} to={step.to} b={b} l={l} />}
-          {step.capped && !l.dead && <p className="mt-2 text-[13px] font-bold text-seal">그대 사주로는 이 길에서 여기가 끝이옵니다. 더 오르려면 길을 바꿔야 하옵니다.</p>}
+          {step.capped && !l.dead && (() => {
+            const w = roadWhy(b, step.track);
+            return (
+              <p className="mt-2 text-[13px] leading-snug font-bold text-seal">
+                {w.level === "두터워"
+                  ? "그대 사주의 벼슬 그릇이 여기까지이옵니다."
+                  : `이 길은 ${josa(w.word, "이", "가")} 받쳐 줘야 오르는데, 그대 사주는 그 힘이 ${w.level === "옅어" ? "옅어" : "보통이라"} 여기가 끝이옵니다.`}
+              </p>
+            );
+          })()}
           {step.out.life && step.out.life < 0 && !l.dead ? <p className="mt-2 text-[13px] text-seal">목숨이 위태로웠사옵니다. ♥ {Math.abs(step.out.life)} 잃음</p> : null}
 
           <button type="button" onClick={() => setPeek((v) => !v)} className="mt-5 w-full rounded-xl py-3 text-[14px] font-bold text-seal shadow-[inset_0_0_0_1px_rgb(179_38_30/0.4)]">
@@ -374,9 +416,11 @@ export default function ByeoseulGame({ pillars, name }: { pillars: Pillars; name
   // ── The end.
   const o = TRACK[l.track].ladder[l.index];
   const here = nameAt(b, l.track, l.index);
-  const share = (POP.atLeast as number[])[o.rank];
   const ends = roadEnds(b);
   const best = ends[0];
+  // Out of 100 charts, how many reach this chart's highest end on some road (not how far players get: by the chart).
+  const share = (POP.atLeast as number[])[best.office.rank];
+  const shareText = share < 1 ? (share < 0.1 ? "1만 명 중 몇 명" : `1000명 중 ${Math.max(1, Math.round(share * 10))}명`) : `100명 중 ${Math.round(share)}명`;
   const fate = l.sayak
     ? "목숨을 건 상소 끝에 사약을 받았사옵니다"
     : l.dead
@@ -406,12 +450,13 @@ export default function ByeoseulGame({ pillars, name }: { pillars: Pillars; name
         <div className="mx-auto mt-4 max-w-[280px]">
           <Ladder office={o} labels />
         </div>
-        <p className="mt-4 rounded-xl bg-white/70 px-3 py-2 text-[13px]">
-          {RANK_NAME[o.rank]} 이상까지 오르는 사람은 <b className="text-seal">100명 중 {share < 1 ? "1명도 안 되옵니다" : `${Math.round(share)}명`}</b>
+        <p className={`mt-4 rounded-xl bg-white/70 px-3 py-2 text-[13px] ${share > 50 ? "hidden" : ""}`}>
+          그대 사주는 {RANK_NAME[best.office.rank]}까지 닿는 사주, <b className="text-seal">{shareText}</b>
         </p>
       </div>
 
       <Road held={held.map((s) => s.to)} jo={b.jo} />
+      <Reading b={b} top={best.office} />
 
       {unlocked ? (
         <>
@@ -442,7 +487,12 @@ export default function ByeoseulGame({ pillars, name }: { pillars: Pillars; name
           <ul className="mt-3 flex flex-col gap-1.5">
             {ends.map((e) => (
               <li key={e.track} className={`flex items-center justify-between gap-2 rounded-lg px-3 py-2 ${e.track === l.track ? "bg-seal/10" : ""}`}>
-                <span className="text-[12.5px] text-ink-soft">{TRACK[e.track].name}</span>
+                <span className="min-w-0 text-[12.5px] text-ink-soft">
+                  {TRACK[e.track].name}
+                  <span className="block text-[11px] text-ink-soft/80">
+                    {roadWhy(b, e.track).word.replace(/\(.*\)/, "")} {{ 두터워: "두터움", 보통이라: "보통", 옅어: "옅음" }[roadWhy(b, e.track).level]}
+                  </span>
+                </span>
                 <span className="text-right font-myeongjo text-[14px] font-extrabold">
                   <span className="mr-1 text-[11.5px] text-seal">{rankLabel(e.office)}</span>
                   {e.name}
@@ -457,10 +507,9 @@ export default function ByeoseulGame({ pillars, name }: { pillars: Pillars; name
         </>
       ) : (
         <div className="mt-4 rounded-sm bg-[#fbf5e6] px-5 py-5 shadow-[0_6px_18px_rgb(33_27_23/0.1),inset_0_0_0_4px_#fbf5e6,inset_0_0_0_5px_rgb(179_38_30/0.45)]">
-          <p className="font-myeongjo text-[17px] font-extrabold">그대 사주가 허락한 가장 높은 자리</p>
-          <p className="mt-2 font-myeongjo text-[22px] font-extrabold text-seal">{rankLabel(officeAt(b, road.track, road.index))}</p>
+          <p className="font-myeongjo text-[17px] font-extrabold">어느 길, 어느 문인지는</p>
           <p className="mt-1 text-[13px] leading-relaxed text-ink">
-            그대 사주로는 여기까지 오르는 길이 있사옵니다. 어느 문으로 가야 하는지는 직접 찾아보시옵소서.
+            그대 사주로 {rankLabel(best.office)}까지 오르는 길이 있사옵니다. 어느 길에서 어느 문을 골라야 하는지는 직접 찾아보시옵소서.
           </p>
           <p className="mt-3 rounded-lg bg-white/80 px-3 py-2 text-[12.5px] leading-relaxed text-ink">
             세 번 끝까지 가 보거나 결과를 벗에게 보내면, 사주가 고른 길을 보여 드리옵니다. 지금까지 {Math.min(plays, 3)}번 끝까지 가셨사옵니다.
@@ -480,8 +529,8 @@ export default function ByeoseulGame({ pillars, name }: { pillars: Pillars; name
               office: `${here}${l.fled ? " 출신 거상" : ""}`,
               robe: robe(o),
               fate,
-              shareRank: `${RANK_NAME[o.rank]} 이상까지 오르는 사람은`,
-              share: share < 1 ? "100명 중 1명도 안 되옵니다" : `100명 중 ${Math.round(share)}명`,
+              shareRank: `그대 사주는 ${RANK_NAME[best.office.rank]}까지 닿는 사주,`,
+              share: share > 50 ? "" : shareText,
               path: held.map((s) => lv(s.to)),
             });
             if (!blob) return;

@@ -8,8 +8,8 @@ export type CardInput = {
   office: string; // 홍문관 부교리
   robe: string; // the robe colour of that rank
   fate: string;
-  share: string; // "100명 중 63명"
-  shareRank: string; // "종5품 이상까지 오르는 사람은"
+  share: string; // "100명 중 24명"
+  shareRank: string; // "그대 사주는 종5품까지 닿는 사주,"
   path: number[]; // rank level per step (rank*2 + 당상), first to last
 };
 
@@ -136,23 +136,16 @@ export async function drawCard(c: CardInput): Promise<Blob | null> {
     ctx.stroke();
   });
 
-  // How rare the reach is.
+  // How rare this chart's reach is, on two lines.
   ctx.textAlign = "center";
   ctx.fillStyle = "rgba(255,255,255,0.75)";
-  ctx.fillRect(130, 1080, W - 260, 100);
+  ctx.fillRect(130, 1062, W - 260, 136);
   ctx.fillStyle = INK;
-  ctx.font = `600 36px ${head}`;
-  const a = `${c.shareRank} `;
-  const wa = ctx.measureText(a).width;
-  ctx.font = `800 36px ${head}`;
-  const wb = ctx.measureText(c.share).width;
-  const x0 = W / 2 - (wa + wb) / 2;
-  ctx.textAlign = "left";
-  ctx.font = `600 36px ${head}`;
-  ctx.fillText(a, x0, 1143);
+  ctx.font = `600 34px ${head}`;
+  ctx.fillText(c.shareRank.replace(/,$/, ""), W / 2, c.share ? 1115 : 1142);
   ctx.fillStyle = SEAL;
-  ctx.font = `800 36px ${head}`;
-  ctx.fillText(c.share, x0 + wa, 1143);
+  ctx.font = `800 40px ${head}`;
+  ctx.fillText(c.share, W / 2, 1170);
 
   // The royal seal and the address.
   ctx.save();

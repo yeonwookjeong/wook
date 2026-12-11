@@ -83,13 +83,46 @@ const pctOf = (sorted: number[], v: number) => {
   return lo / sorted.length;
 };
 
-// Where this chart stands among all births on a road (0..1), and so how far up its ladder it can climb: from a
-// little under half the way for the least suited to the very top for the best suited; 신강 carries one step more.
-export function ceilingOf(f: Facts, t: Track): number {
-  const pct = pctOf((POP.track as Record<string, number[]>)[t], trackRaw(f, t));
-  const top = TRACK[t].ladder.length - 1;
-  const strong = f.r.strength === "신강" || f.r.strength === "극신강" ? 1 : 0;
-  return Math.max(1, Math.min(top, Math.round(top * (0.45 + 0.55 * pct)) + strong));
+// 사주에 맞는 끝 (대표님 12/11 "난이도를 조이지 말고 그 사주에 맞게"): how high a chart can climb is where it stands
+// among all births, not a difficulty knob. Each road's fit is ranked among all births (p); the best road's rank is
+// ranked again among everyone's best (g, 0..1), so g is plainly "this chart is above g of all charts". g is then
+// read off a pyramid of the ranks above a floor: everyone climbs to 종6품 (참상관), and above it each 품 holds half as many
+// charts as the one below (대표님 12/11: 9품에 갇히면 게임이 안 된다), 정 and 종 sharing a 품. That is the chart's own rank (그릇). The best-fitting road
+// leads all the way to it; a road that fits less leads that many ranks lower (8 ranks for no fit at all), and a
+// road whose ladder stops lower (기술관 at 정3품 당하) stops there.
+export type Tables = { track: Record<string, number[]>; best?: number[] };
+const PYRAMID = (() => {
+  const w = Array.from({ length: 18 }, (_, r) => (r < 6 ? 0 : 0.5 ** Math.floor((r - 6) / 2)));
+  const sum = w.reduce((a, b) => a + b, 0);
+  let c = 0;
+  return w.map((x) => (c += x / sum)); // cumulative share up to and including rank r
+})();
+// The highest rank a standing g (0..1) reaches on the pyramid.
+export const rankFor = (g: number) => Math.min(17, PYRAMID.findIndex((c) => g < c + 1e-9));
+
+export function standing(f: Facts, tables: Tables = POP as Tables): { p: Record<Track, number>; g: number } {
+  const p = Object.fromEntries(TRACKS.map((t) => [t, pctOf(tables.track[t], trackRaw(f, t))])) as Record<Track, number>;
+  // Many charts top out together on some road (the top hundredth of it), so the other roads' fit breaks the tie.
+  const m = Math.max(...TRACKS.map((t) => p[t])) + (0.1 * TRACKS.reduce((a, t) => a + p[t], 0)) / TRACKS.length;
+  return { p, g: tables.best ? pctOf(tables.best, m) : m };
+}
+
+export function ceilingOf(f: Facts, t: Track, s = standing(f)): number {
+  const m = Math.max(...TRACKS.map((k) => s.p[k])) || 1;
+  const r = rankFor(s.g) - Math.round(8 * (1 - s.p[t] / m));
+  const ladder = TRACK[t].ladder;
+  let i = 0;
+  while (i + 1 < ladder.length && ladder[i + 1].rank <= r) i++;
+  // One step up the road at least, where that step is still a 9품 one (무관 roads jump from 9품 to 6품).
+  return Math.max(ladder[1].rank <= 1 ? 1 : 0, i);
+}
+
+// Why a road ends where it does, read from the chart: the road's main trait and how much of it this chart holds
+// among all births (두터움 top third, 옅음 bottom third).
+export type Why = { word: string; level: "두터워" | "보통이라" | "옅어" };
+export function roadWhy(b: Board, t: Track): Why {
+  const p = b.p[t];
+  return { word: TRAIT_WORD[TRACK_TRAIT[t][0][0]], level: p >= 2 / 3 ? "두터워" : p <= 1 / 3 ? "옅어" : "보통이라" };
 }
 
 // 잘 풀림 / 그럭저럭 / 역풍 for a door: where the chart stands among all births on that door's trait, in thirds.
@@ -283,12 +316,13 @@ export type Life = {
   capped: boolean; // reached this chart's ceiling on the road and went no further
 };
 
-export type Board = { f: Facts; jo: Jo; ceil: Record<Track, number> };
+export type Board = { f: Facts; jo: Jo; ceil: Record<Track, number>; p: Record<Track, number>; g: number };
 
 export function boardOf(p: Pillars): Board | null {
   const f = factsOf(p);
   if (!f) return null;
-  return { f, jo: joOf(f), ceil: Object.fromEntries(TRACKS.map((t) => [t, ceilingOf(f, t)])) as Record<Track, number> };
+  const s = standing(f);
+  return { f, jo: joOf(f), ceil: Object.fromEntries(TRACKS.map((t) => [t, ceilingOf(f, t, s)])) as Record<Track, number>, p: s.p, g: s.g };
 }
 
 export const officeAt = (b: Board, t: Track, i: number) => TRACK[t].ladder[i];
