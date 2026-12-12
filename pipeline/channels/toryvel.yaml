@@ -49,6 +49,10 @@ principles:
     - 사람 (그 장소를 만든 인물, 지키는 사람)
     - 동네 (이름의 유래, 동네가 지금 모습이 된 이유)
   focus: "사람들이 많이 가는 곳의 이야기가 우선. 그곳의 숨은 이야기도 좋다."
+  format: >
+    지식 채널이다(여행 채널 아님). 여행 유튜버가 몸으로 가서 보여주는 곳
+    (예: 일본 최초의 온천, 남아있는 가장 오래된 료칸)을 지식 채널 포맷으로, 이야기로 보여준다.
+    범위는 전 세계 (2026-12-12부터, 도쿄 시즌 종료).
   formats_now: "쇼츠·릴스만 낸다. 카드뉴스는 팔로워가 모일 때까지 보류."
   rules:
     - "모든 편에 반전 1개 + 인과관계 1개 + '가서 볼 것' 1개를 넣는다."
@@ -64,23 +68,12 @@ voice:
 research:
   enabled: true
   query_hints:
-    - "landmark original purpose controversy history"
-    - "도시 건축물 원래 용도 반전"
+    - "world's oldest hotel inn hot spring first history"
+    - "landmark original purpose surprising history"
+    - "travel youtuber popular destination hidden history"
+    - "세계 최초 가장 오래된 여행지 유래"
     - "관광지 숨겨진 역사 배경"
 
-# 당분간 이 범위만 다룬다. 시즌을 바꾸면 이전 시즌 소재는 뱅크에 남되 뒤로 밀린다.
-season:
-  id: tokyo-area
-  name: 도쿄 · 도쿄 근교
-  note: >
-    도쿄 여행 전까지 도쿄와 근교(가마쿠라·요코하마·가와고에·하코네·닛코 등)만 판다.
-    유명세가 아니라 '왜 지금 이 모습이 되었는가' 가 있는 곳을 고른다.
-  query_hints:
-    - "東京 名所 意外な歴史 由来"
-    - "東京 戦後 空襲 復元 再建"
-    - "鎌倉 横浜 川越 箱根 日光 歴史 由来 意外"
-    - "東京 地名 由来 江戸"
-    - "Tokyo landmark hidden history surprising origin"
 # TODO: 미확정 — 레퍼런스/폰트/컬러 정하기 전까지 렌더 금지. 아래는 자리값일 뿐이다.
 theme:
   bg: "#12100E"
