@@ -403,32 +403,51 @@ export function boardOf(p: Pillars): Board | null {
   const f = factsOf(p);
   if (!f) return null;
   const s = standing(f);
-  const best = bestRankOf(s.g);
-  const gwa = gwaOf(f);
-  // 대표님 12/12: the chart's own road always leads to its top. The score picks which road of the 과: one whose top sits
-  // near the score's rank (two ranks under to two 품 over), the best-fitting of those; if none, the nearest tops.
-  const roads = GWA_ROADS[gwa];
-  const topOf = (t: Track) => TRACK[t].ladder.at(-1)!.rank;
-  let pool = roads.filter((t) => topOf(t) >= best - 2 && topOf(t) <= best + 4);
-  if (!pool.length) {
-    const d = Math.min(...roads.map((t) => Math.abs(topOf(t) - best)));
-    pool = roads.filter((t) => Math.abs(topOf(t) - best) === d);
-  }
-  const own = [...pool].sort((a, c) => s.p[c] - s.p[a] || TRACK[c].ladder.length - TRACK[a].ladder.length)[0];
+  // 대표님 12/12: read which post suits the chart, and that road leads all the way to its top. The own road is the one
+  // the chart's traits fit best among all births; its 과 follows from it.
+  const own = [...TRACKS].sort((a, c) => s.p[c] - s.p[a] || TRACK[c].ladder.length - TRACK[a].ladder.length)[0];
+  const gwa = (Object.keys(GWA_ROADS) as Gwa[]).find((g) => GWA_ROADS[g].includes(own))!;
   const ladder = TRACK[own].ladder;
   const top = ladder.length - 1;
   const endLv = lvOf(ladder[top]);
-  // Every other road stops at or below the best ending.
   const below = (t: Track, lv: number) => {
     let i = 0;
     while (i + 1 < TRACK[t].ladder.length && lvOf(TRACK[t].ladder[i + 1]) <= lv) i++;
     return i;
   };
-  const soft = Object.fromEntries(TRACKS.map((t) => [t, Math.min(ceilingOf(f, t, s), below(t, endLv))])) as Record<Track, number>;
-  // On the own road the 그릇 sits one 품 (two ranks) under the best ending, by rank, not by ladder steps (포도청 has three).
-  soft[own] = Math.min(soft[own], below(own, endLv - 4), Math.max(0, top - 1));
+  // Every other road stops below the own road's top: as many ranks lower as it fits worse (8 for no fit at all).
+  const m = s.p[own] || 1;
+  const soft = Object.fromEntries(
+    TRACKS.map((t) => {
+      const r = ladder[top].rank - Math.round(8 * (1 - s.p[t] / m));
+      const l = TRACK[t].ladder;
+      return [t, Math.max(l[1].rank <= 1 ? 1 : 0, Math.min(below(t, r * 2 + 1), below(t, endLv)))];
+    }),
+  ) as Record<Track, number>;
+  // On the own road, above one 품 under the top only doors that go well (or middling, see walk) climb.
+  soft[own] = Math.min(below(own, endLv - 4), Math.max(0, top - 1));
   const ceil = { ...soft, [own]: top };
-  return { f, jo: joOf(f), ceil, soft, own, gwa, best, p: s.p, g: s.g };
+  return { f, jo: joOf(f), ceil, soft, own, gwa, best: ladder[top].rank, p: s.p, g: s.g };
+}
+
+// A door's outcome for this chart in the game, ranked within its scene (대표님 12/12 "각 사주가 다 좋기만 하거나 다
+// 안 좋은 게 어딨냐"): the door that suits this chart best goes well, the one that suits it least meets 역풍, the others
+// are middling. Suiting is the chart's score on the door against all births (its tercile cuts), so every chart has
+// one good and one bad door in every scene. 과거장 and 첫 벼슬 follow the board: the own 과 and own road go well.
+const EXAM_GWA: Record<string, Gwa> = { "ex-mun": "문과", "ex-mu": "무과", "ex-jap": "잡과" };
+const SCENE_OF: Record<string, Scene> = {};
+export function tierAt(b: Board, d: Door): Tier {
+  if (!Object.keys(SCENE_OF).length) for (const sc of [EXAM, ...Object.values(FIRST), ...EVENTS]) for (const x of sc.doors) SCENE_OF[x.id] = sc;
+  const sc = SCENE_OF[d.id];
+  if (!sc) return tierOf(b.f, d);
+  const norm = (x: Door) => {
+    const [lo, hi] = (POP.door as Record<string, number[]>)[x.id] ?? [0.1, 0.2];
+    return (doorScore(b.f, x) - lo) / Math.max(1e-6, hi - lo);
+  };
+  const forced = (x: Door) => (EXAM_GWA[x.id] !== undefined && EXAM_GWA[x.id] === b.gwa) || (sc.id.startsWith("first") && x.to === b.own);
+  const order = [...sc.doors].sort((x, y) => Number(forced(y)) - Number(forced(x)) || norm(y) - norm(x) || sc.doors.indexOf(x) - sc.doors.indexOf(y));
+  const at = order.indexOf(d);
+  return at === 0 ? 0 : at === order.length - 1 ? 2 : 1;
 }
 
 export const officeAt = (b: Board, t: Track, i: number) => TRACK[t].ladder[i];
@@ -441,7 +460,7 @@ export function start(): Life {
 // One door taken: the outcome this chart draws from it, the move up or down (and to another road), never past the
 // chart's ceiling on the road it ends on.
 export function walk(b: Board, l: Life, scene: Scene, door: Door): Life {
-  const tier = tierOf(b.f, door);
+  const tier = tierAt(b, door);
   const out = door.out[tier];
   const fromOffice = officeAt(b, l.track, l.index);
   let track = l.track;
@@ -471,7 +490,7 @@ export function walk(b: Board, l: Life, scene: Scene, door: Door): Life {
   // The last scene on the chart's own road: having climbed to about its 그릇 and taking the door that suits this chart
   // best of the four, a life's work is crowned with the road's top; any other door that does not go badly, one more step.
   if (scene.id === "last" && track === b.own && !l.dead) {
-    if (prev >= b.soft[track] - 1 && tier === Math.min(...scene.doors.map((d) => tierOf(b.f, d)))) index = b.ceil[track];
+    if (prev >= b.soft[track] - 1 && tier === Math.min(...scene.doors.map((d) => tierAt(b, d)))) index = b.ceil[track];
     else if (tier !== 2) index += 1;
   }
   const top = TRACK[track].ladder.length - 1;

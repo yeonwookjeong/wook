@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { Pillars } from "@/lib/saju";
 import { RANK_NAME, TRACK, rankLabel, type Office } from "@/lib/byeoseulRanks";
-import { bestRoad, boardOf, nameAt, nextScene, officeAt, sceneOf, start, tierOf, walk, type Board, type Door, type Life, type Scene, type Step, type Tier } from "@/lib/byeoseulSim";
+import { bestRoad, boardOf, nameAt, nextScene, officeAt, sceneOf, start, tierAt, walk, type Board, type Door, type Life, type Scene, type Step, type Tier } from "@/lib/byeoseulSim";
 import POP from "@/lib/byeoseulPop.json";
 import TrackLink from "./TrackLink";
 import { wordsIn } from "@/lib/byeoseulWords";
@@ -157,7 +157,7 @@ function missesOf(b: Board, l: Life, reached: boolean): Miss[] {
     if (i < 2) return;
     const sc = sceneOf(s.scene);
     if (!sc) return;
-    const tiers = sc.doors.map((d) => tierOf(b.f, d));
+    const tiers = sc.doors.map((d) => tierAt(b, d));
     const bestT = Math.min(...tiers) as Tier;
     if (s.tier <= bestT) return;
     const better = sc.doors[tiers.indexOf(bestT)];
@@ -397,13 +397,13 @@ export default function ByeoseulGame({ pillars, name }: { pillars: Pillars; name
           </button>
           {peek && (
             <div className="animate-rise mt-3 flex flex-col gap-2">
-              {!picked.scene.doors.some((d) => tierOf(b.f, d) === 0) && (
+              {!picked.scene.doors.some((d) => tierAt(b, d) === 0) && (
                 <p className="rounded-xl bg-[#f3ead8] px-3.5 py-2.5 text-[12.5px] leading-snug text-ink-soft">
                   <b className="text-ink">이 갈림길엔 그대 사주와 맞는 문이 없사옵니다.</b> 이런 갈림길은 크게 잃지 않고 버티는 것이 상책이옵니다.
                 </p>
               )}
               {others.map((d) => {
-                const t = tierOf(b.f, d);
+                const t = tierAt(b, d);
                 return (
                   <div key={d.id} className="rounded-xl bg-white/80 px-3.5 py-3 shadow-[inset_0_0_0_1px_rgb(33_27_23/0.1)]">
                     <div className="flex items-center justify-between gap-2">
@@ -418,7 +418,7 @@ export default function ByeoseulGame({ pillars, name }: { pillars: Pillars; name
               })}
             </div>
           )}
-          <Words texts={[picked.door.label, step.out.text, ...(peek ? others.flatMap((d) => [d.label, d.out[tierOf(b.f, d)].text]) : [])]} />
+          <Words texts={[picked.door.label, step.out.text, ...(peek ? others.flatMap((d) => [d.label, d.out[tierAt(b, d)].text]) : [])]} />
           <button type="button" onClick={goOn} className="mt-5 w-full rounded-2xl bg-[#0f2236] py-3.5 font-myeongjo text-[16px] font-extrabold text-hanji">
             {nextScene(l) ? "세월이 흐르고 ▸" : "벼슬길의 끝 ▸"}
           </button>
