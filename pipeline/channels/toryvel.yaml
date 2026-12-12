@@ -55,6 +55,9 @@ principles:
     범위는 전 세계 (2026-12-12부터, 도쿄 시즌 종료).
     영화·드라마·넷플릭스·애니와 연관된 장소(실제 촬영지·배경 모델·작품이 영감을 얻은 곳)도 포함.
     인물이 단골로 다니거나 먹고 머물던 식당·카페·숙소도 포함.
+    그 밖에: 한국과 이어진 해외 장소(사실 확인 엄격), 곧 사라지거나 바뀌는 곳, 다시 지은 곳,
+    이름의 유래, 규칙·금지의 이유, 실패·미완성, 우연히 명소가 된 곳, 이야기 있는 숙소,
+    축제·명물·기념품의 유래, 역·다리·공항, 국경·경계의 이상한 곳.
   formats_now: "쇼츠·릴스만 낸다. 카드뉴스는 팔로워가 모일 때까지 보류."
   rules:
     - "모든 편에 반전 1개 + 인과관계 1개 + '가서 볼 것' 1개를 넣는다."
@@ -102,6 +105,33 @@ research:
     - "famous person favorite restaurant cafe still open history"
     - "작가 감독 역사 인물 단골 식당 카페 실제"
     - "文豪 偉人 行きつけ 老舗 店"
+    # 한국과 이어진 해외 장소 (민감 소재 → 사실 확인 엄격히)
+    - "해외 한국 역사 흔적 장소"
+    - "overseas place connected to Korea history"
+    # 곧 사라지거나 바뀌는 곳
+    - "landmark closing demolition redevelopment soon last chance"
+    - "閉店 取り壊し 再開発 老舗 名所"
+    # 진짜 같지만 다시 지은 곳
+    - "rebuilt reconstructed landmark not original replica"
+    # 이름의 유래
+    - "place name origin street station name meaning"
+    - "地名 駅名 由来 意外"
+    # 규칙과 금지의 이유
+    - "why is it forbidden at this landmark rule reason tourists"
+    # 실패·미완성
+    - "unfinished abandoned failed project landmark story"
+    # 우연·실수로 명소가 된 곳
+    - "became famous by accident mistake tourist attraction"
+    # 숙소 자체가 이야기
+    - "hotel converted from prison school hospital history"
+    # 축제·행사 유래
+    - "festival origin story strange tradition"
+    # 명물·기념품 유래
+    - "famous souvenir local specialty origin story"
+    # 교통 시설 (역·다리·공항)
+    - "train station bridge airport hidden history design"
+    # 국경·경계의 이상한 곳
+    - "strange border enclave building two countries"
 
 # TODO: 미확정 — 레퍼런스/폰트/컬러 정하기 전까지 렌더 금지. 아래는 자리값일 뿐이다.
 theme:
