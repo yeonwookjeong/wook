@@ -379,12 +379,14 @@ export default function ByeoseulGame({ pillars, name }: { pillars: Pillars; name
           </p>
           <span className={`animate-stamp mt-4 inline-block rounded-md px-3 py-1 font-myeongjo text-[14px] font-extrabold [animation-delay:0.1s] ${TIER_LABEL[step.tier].cls}`}>{TIER_LABEL[step.tier].word}</span>
           <p className="mt-2 font-myeongjo text-[20px] leading-relaxed font-extrabold">{step.out.text}</p>
-          <p className="mt-3 flex items-start gap-1.5 text-[12.5px] leading-snug text-ink-soft">
+          {step.tier !== 1 && (
+            <p className="mt-3 flex items-start gap-1.5 text-[12.5px] leading-snug text-ink-soft">
             <span className="mt-px shrink-0 rounded border border-seal/50 px-1 font-myeongjo text-[10px] font-extrabold text-seal">命</span>
             <span>
-              {step.tier === 0 ? "그대 사주와 맞는 문이었사옵니다." : step.tier === 2 ? "그대 사주와 어긋난 문이었사옵니다." : "그대 사주와 그럭저럭 맞는 문이었사옵니다."}
+              {step.tier === 0 ? "그대 사주와 맞는 문이었사옵니다." : "그대 사주와 어긋난 문이었사옵니다."}
             </span>
           </p>
+          )}
           {!l.fled && !l.dead && picked.scene.id !== "exam" && <Move from={step.from} to={step.to} b={b} l={l} />}
           {step.tier === 0 && !l.dead && step.to === step.from && picked.scene.id !== "exam" && !picked.scene.id.startsWith("first") && (
             <p className="mt-2 text-[13px] leading-snug font-bold text-seal">자리는 그대로이나 이름을 떨쳤사옵니다.</p>

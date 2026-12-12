@@ -10,8 +10,6 @@ export const metadata: Metadata = {
   title: "벼슬길, 내 사주로 조선에서 벼슬길에 오른다면 어디까지 올라갈까",
   description: "갈림길 아홉 번, 문은 매번 넷. 같은 선택도 사주에 따라 결과가 달라져요. 종9품 참봉부터 정1품 영의정까지, 진짜 조선 관직으로 보는 내 사주 벼슬 시뮬레이션.",
   alternates: { canonical: "/byeoseul" },
-  // 대표님 시험 기간 (11/17): 메뉴와 사이트맵에 없고 검색에도 안 나오게. 공개할 때 지운다.
-  robots: { index: false, follow: false },
 };
 
 // 벼슬길: the birth date once (remembered in this browser, as for every free page), then the game.
