@@ -22,7 +22,19 @@ export type Track =
   | "podo" // 포도청
   | "gwansang" // 관상감
   | "naeui" // 내의원
-  | "yeok"; // 사역원
+  | "yeok" // 사역원
+  // 대표님 12/12 "벼슬 종류를 늘릴 수 있는 최대": more roads, each a real office ladder.
+  | "seungjeong" // 승정원 (임금의 비서)
+  | "uigeum" // 의금부 (임금 직속 옥사)
+  | "gyujang" // 규장각 (임금의 서고)
+  | "sugun" // 수군 (삼도수군통제영)
+  | "eoyeong" // 어영청 (임금 호위 군영)
+  | "jeonui" // 전의감 (의학 교육과 약재)
+  | "hyemin" // 혜민서 (백성 의료)
+  | "dohwa" // 도화서 (화원)
+  | "jangak" // 장악원 (악사, 잡직)
+  | "yul" // 형조 율학 (율관)
+  | "san"; // 호조 산학 (산원)
 
 // 육조 가운데 어느 조로 가는지는 사주로: 관성 이조, 재성 호조, 인성 예조, 편관 병조, 상관 형조, 식신 공조.
 export type Jo = "이조" | "호조" | "예조" | "병조" | "형조" | "공조";
@@ -129,14 +141,12 @@ export const TRACK: Record<Track, { name: string; line: string; ladder: Office[]
     ],
   },
   byeon: {
-    name: "변방의 병마와 수군",
+    name: "변방의 병마",
     line: "국경과 바다를 지키는 장수의 길",
     ladder: [
       { rank: 0, name: "권관" },
       { rank: 6, name: "병마절제도위" },
-      { rank: 10, name: "수군만호" },
       { rank: 12, name: "병마첨절제사" },
-      { rank: 13, name: "수군절도사", dangsang: true },
       { rank: 14, name: "병마절도사" },
     ],
   },
@@ -191,6 +201,135 @@ export const TRACK: Record<Track, { name: string; line: string; ladder: Office[]
       { rank: 10, name: "사역원 첨정" },
       { rank: 12, name: "사역원 부정" },
       { rank: 13, name: "사역원 정" },
+    ],
+  },
+  // Sources (12/12): 한국민족문화대백과사전 and 조선왕조실록사전 entries for each office; 경국대전 ranks, 의금부 도사 종5품
+  // (경국대전), 규장각 제학 종1~정2품 (written 정2품), 직제학 종2~정3품 당상 (written 정3품 당상), 직각 정3~종6품 (entry 종6품).
+  seungjeong: {
+    name: "승정원",
+    line: "임금의 말을 받아 적고 전하는 비서의 길",
+    ladder: [
+      { rank: 5, name: "승정원 주서" },
+      { rank: 13, name: "승정원 동부승지", dangsang: true },
+      { rank: 13, name: "승정원 우부승지", dangsang: true },
+      { rank: 13, name: "승정원 좌부승지", dangsang: true },
+      { rank: 13, name: "승정원 우승지", dangsang: true },
+      { rank: 13, name: "승정원 좌승지", dangsang: true },
+      { rank: 13, name: "승정원 도승지", dangsang: true },
+    ],
+  },
+  uigeum: {
+    name: "의금부",
+    line: "임금의 명으로 나라의 큰 죄인을 다스리는 길",
+    ladder: [
+      { rank: 8, name: "의금부 도사" },
+      { rank: 10, name: "의금부 경력" },
+      { rank: 14, name: "동지의금부사" },
+      { rank: 15, name: "지의금부사" },
+      { rank: 16, name: "판의금부사" },
+    ],
+  },
+  gyujang: {
+    name: "규장각",
+    line: "임금의 책과 글을 지키는 학자의 길",
+    ladder: [
+      { rank: 1, name: "규장각 대교" },
+      { rank: 6, name: "규장각 직각" },
+      { rank: 13, name: "규장각 직제학", dangsang: true },
+      { rank: 15, name: "규장각 제학" },
+    ],
+  },
+  sugun: {
+    name: "수군",
+    line: "바다를 지키는 수군 장수의 길",
+    ladder: [
+      { rank: 0, name: "권관" },
+      { rank: 10, name: "수군만호" },
+      { rank: 12, name: "수군첨절제사" },
+      { rank: 13, name: "수군절도사", dangsang: true },
+      { rank: 14, name: "삼도수군통제사" },
+    ],
+  },
+  eoyeong: {
+    name: "어영청",
+    line: "임금을 지키는 군영의 길",
+    ladder: [
+      { rank: 0, name: "어영청 초관" },
+      { rank: 10, name: "어영청 파총" },
+      { rank: 13, name: "어영청 천총" },
+      { rank: 14, name: "어영청 중군" },
+      { rank: 14, name: "어영대장" },
+    ],
+  },
+  jeonui: {
+    name: "전의감",
+    line: "의원을 길러 내고 약재를 맡는 의관의 길",
+    ladder: [
+      { rank: 0, name: "전의감 참봉" },
+      { rank: 1, name: "전의감 부봉사" },
+      { rank: 2, name: "전의감 봉사" },
+      { rank: 4, name: "전의감 직장" },
+      { rank: 6, name: "전의감 주부" },
+      { rank: 8, name: "전의감 판관" },
+      { rank: 10, name: "전의감 첨정" },
+      { rank: 12, name: "전의감 부정" },
+      { rank: 13, name: "전의감 정" },
+    ],
+  },
+  hyemin: {
+    name: "혜민서",
+    line: "가난한 백성의 병을 고치는 의원의 길",
+    ladder: [
+      { rank: 0, name: "혜민서 참봉" },
+      { rank: 2, name: "혜민서 봉사" },
+      { rank: 4, name: "혜민서 직장" },
+      { rank: 6, name: "혜민서 주부" },
+    ],
+  },
+  dohwa: {
+    name: "도화서",
+    line: "붓 하나로 임금의 얼굴과 나라의 행사를 그리는 화원의 길",
+    ladder: [
+      { rank: 0, name: "도화서 회사" },
+      { rank: 2, name: "도화서 화사" },
+      { rank: 4, name: "도화서 선회" },
+      { rank: 6, name: "도화서 선화" },
+    ],
+  },
+  jangak: {
+    name: "장악원",
+    line: "궁중 음악을 연주하고 가르치는 악사의 길",
+    ladder: [
+      { rank: 0, name: "장악원 부전성" },
+      { rank: 1, name: "장악원 전성" },
+      { rank: 2, name: "장악원 부전음" },
+      { rank: 3, name: "장악원 전음" },
+      { rank: 4, name: "장악원 부전율" },
+      { rank: 5, name: "장악원 전율" },
+      { rank: 6, name: "장악원 부전악" },
+      { rank: 7, name: "장악원 전악" },
+    ],
+  },
+  yul: {
+    name: "형조 율학",
+    line: "법을 풀어 죄의 무게를 정하는 율관의 길",
+    ladder: [
+      { rank: 0, name: "형조 검률" },
+      { rank: 1, name: "형조 율학훈도" },
+      { rank: 2, name: "형조 심률" },
+      { rank: 4, name: "형조 명률" },
+      { rank: 6, name: "형조 율학교수" },
+    ],
+  },
+  san: {
+    name: "호조 산학",
+    line: "나라 살림을 셈하는 산원의 길",
+    ladder: [
+      { rank: 0, name: "호조 회사" },
+      { rank: 1, name: "호조 산학훈도" },
+      { rank: 2, name: "호조 계사" },
+      { rank: 4, name: "호조 산사" },
+      { rank: 6, name: "호조 산학교수" },
     ],
   },
 };

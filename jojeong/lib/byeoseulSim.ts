@@ -66,9 +66,20 @@ const TRACK_TRAIT: Record<Track, [Trait, number][]> = {
   hun: [["비견", 0.7], ["겁재", 0.5], ["편관", 0.5]],
   byeon: [["편관", 1], ["역마", 0.5], ["양인", 0.5]],
   podo: [["상관", 0.6], ["편관", 0.6], ["양인", 0.5]],
-  gwansang: [["편인", 1], ["화개", 0.6]],
+  gwansang: [["편인", 0.8], ["화개", 0.3], ["문창", 0.3]],
   naeui: [["식신", 1], ["정인", 0.3]],
-  yeok: [["편재", 1], ["역마", 0.6]],
+  yeok: [["편재", 0.8], ["역마", 0.6], ["상관", 0.2]],
+  seungjeong: [["정관", 0.8], ["식신", 0.4], ["귀인", 0.4]],
+  uigeum: [["편관", 1], ["상관", 0.4]],
+  gyujang: [["편인", 0.7], ["정인", 0.5], ["문창", 0.6]],
+  sugun: [["편관", 0.7], ["역마", 0.6], ["겁재", 0.4]],
+  eoyeong: [["비견", 0.6], ["정관", 0.6], ["양인", 0.3]],
+  jeonui: [["식신", 0.7], ["정인", 0.7], ["귀인", 0.2]],
+  hyemin: [["식신", 0.8], ["귀인", 0.4], ["정재", 0.3]],
+  dohwa: [["식신", 0.7], ["상관", 0.5], ["도화", 0.3]],
+  jangak: [["상관", 0.8], ["편인", 0.4], ["도화", 0.3]],
+  yul: [["정관", 0.6], ["편관", 0.4], ["정재", 0.4]],
+  san: [["정재", 1], ["편재", 0.4]],
 };
 export const trackRaw = (f: Facts, t: Track) => TRACK_TRAIT[t].reduce((s, [k, w]) => s + traitOf(f, k) * w, 0);
 
@@ -83,13 +94,119 @@ const pctOf = (sorted: number[], v: number) => {
   return lo / sorted.length;
 };
 
-// Where this chart stands among all births on a road (0..1), and so how far up its ladder it can climb: from a
-// little under half the way for the least suited to the very top for the best suited; 신강 carries one step more.
-export function ceilingOf(f: Facts, t: Track): number {
-  const pct = pctOf((POP.track as Record<string, number[]>)[t], trackRaw(f, t));
-  const top = TRACK[t].ladder.length - 1;
-  const strong = f.r.strength === "신강" || f.r.strength === "극신강" ? 1 : 0;
-  return Math.max(1, Math.min(top, Math.round(top * (0.45 + 0.55 * pct)) + strong));
+// 벼슬 그릇 (대표님 12/11, 재미용): a 명리 score out of 100 for how high a chart can climb. 관성 is the office
+// itself; 관인상생, 재생관, 신강약, 귀인과 문창 add; 관살혼잡 and 상관견관 take away. Ranked among all
+// births (g, 0..1) and read off a pyramid above a floor: everyone climbs to 종6품, and above it each 품 holds 0.6
+// as many charts as the one below (정3품 이상 about one in eight). The best-fitting road leads all the way to it; a
+// road that fits less leads that many ranks lower (8 ranks for no fit at all), and a road whose ladder stops lower
+// (기술관 at 정3품 당하) stops there.
+export type VesselItem = { key: string; score: number; max: number; line: string };
+export function vessel(f: Facts): { total: number; items: VesselItem[] } {
+  const 관 = f.g.관성;
+  const 인 = f.g.인성;
+  const 재 = f.g.재성;
+  const st = f.r.strength;
+  const items: VesselItem[] = [];
+  const gs = 관 === 0 ? 0 : 관 < 0.15 ? Math.round((30 * 관) / 0.15) : 관 <= 0.35 ? 30 : Math.max(5, Math.round(30 - (관 - 0.35) * 60));
+  items.push({
+    key: "관성",
+    score: gs,
+    max: 30,
+    line: 관 === 0 ? "사주에 벼슬의 별 관성이 없어, 벼슬보다 다른 데 힘이 쏠렸사옵니다" : 관 > 0.35 ? "관성이 넘쳐 벼슬이 짐이 되기도 하옵니다" : 관 < 0.15 ? "벼슬의 별 관성이 옅게 있사옵니다" : "벼슬의 별 관성이 알맞게 자리 잡았사옵니다",
+  });
+  const both = 관 >= 0.08 && 인 >= 0.08;
+  items.push({
+    key: "관인상생",
+    score: both ? 20 : 관 >= 0.08 || 인 >= 0.08 ? 8 : 0,
+    max: 20,
+    line: both ? "관성과 인성이 서로 받쳐 주는 관인상생이옵니다" : 인 >= 0.08 ? "인성은 두터우나 받쳐 줄 관성이 없사옵니다" : 관 >= 0.08 ? "관성은 있으나 지켜 줄 인성이 아쉽사옵니다" : "관성도 인성도 옅사옵니다",
+  });
+  const sc = f.r.balanced || st === "신강" ? 20 : st === "극신강" ? 14 : st === "신약" ? 10 : 4;
+  items.push({ key: "신강약", score: sc, max: 20, line: sc >= 14 ? "몸이 튼튼해 벼슬을 감당하옵니다" : "몸이 여려 높은 자리가 버겁사옵니다" });
+  if (재 >= 0.08 && 관 >= 0.08) items.push({ key: "재생관", score: 10, max: 10, line: "재물이 벼슬을 살리는 재생관이옵니다" });
+  if (f.sals.has("천을귀인")) items.push({ key: "천을귀인", score: 5, max: 5, line: "천을귀인이 있어 윗사람이 끌어 주옵니다" });
+  if (f.sals.has("문창귀인")) items.push({ key: "문창귀인", score: 5, max: 5, line: "문창귀인이 있어 글로 이름을 얻사옵니다" });
+  if (f.t.정관 > 0 && f.t.편관 > 0) items.push({ key: "관살혼잡", score: -10, max: 0, line: "정관과 편관이 뒤섞여 줄을 잘못 서기 쉽사옵니다" });
+  if (f.t.상관 > 0 && f.t.정관 > 0 && 인 < 0.08) items.push({ key: "상관견관", score: -10, max: 0, line: "상관이 정관을 쳐 윗사람과 부딪히옵니다" });
+  return { total: items.reduce((a, x) => a + x.score, 0), items };
+}
+
+// 대표님 12/12: the score sets how high (same score, same 품계 for everyone); where the score comes from sets the
+// 과. 관성 weak → 잡과 (기술관), 편관 above 정관 → 무과, otherwise 문과. The old 무관 +10 pushed high scores into
+// 무과, which has no 1품 seat; it is now only the sign for 무과, not points.
+export type Gwa = "문과" | "무과" | "잡과";
+export const GWA_ROADS: Record<Gwa, Track[]> = {
+  문과: ["jo", "eon", "hong", "seong", "suryeong", "seungjeong", "uigeum", "gyujang"],
+  무과: ["hun", "byeon", "podo", "sugun", "eoyeong"],
+  // 도화서 화원과 장악원 악사는 잡과가 아니라 취재로 뽑았으나, 게임에서는 재주로 서는 길로 함께 둔다.
+  잡과: ["gwansang", "naeui", "yeok", "jeonui", "hyemin", "dohwa", "jangak", "yul", "san"],
+};
+export function gwaOf(f: Facts): Gwa {
+  const gs = vessel(f).items.find((x) => x.key === "관성")?.score ?? 0;
+  return gs < 10 ? "잡과" : f.t.편관 > f.t.정관 ? "무과" : "문과";
+}
+// The best ending's rank by standing (share of charts scoring higher): 상위 1% 정1품 … 하위 10% 종6품.
+export const BEST_RANK: [number, number][] = [[0.01, 17], [0.03, 16], [0.06, 15], [0.1, 14], [0.18, 13], [0.3, 12], [0.42, 11], [0.55, 10], [0.68, 9], [0.8, 8], [0.9, 7], [1.01, 6]];
+export const bestRankOf = (g: number) => BEST_RANK.find(([c]) => 1 - g <= c)![1];
+
+export type Tables = { track: Record<string, number[]>; best?: number[] };
+const PYRAMID = (() => {
+  const w = Array.from({ length: 18 }, (_, r) => (r < 6 ? 0 : 0.6 ** Math.floor((r - 6) / 2)));
+  const sum = w.reduce((a, b) => a + b, 0);
+  let c = 0;
+  return w.map((x) => (c += x / sum)); // cumulative share up to and including rank r
+})();
+// The highest rank a standing g (0..1) reaches on the pyramid.
+export const rankFor = (g: number) => Math.min(17, PYRAMID.findIndex((c) => g < c + 1e-9));
+
+export function standing(f: Facts, tables: Tables = POP as Tables): { p: Record<Track, number>; g: number } {
+  const p = Object.fromEntries(TRACKS.map((t) => [t, pctOf(tables.track[t], trackRaw(f, t))])) as Record<Track, number>;
+  // Ties on the score are split evenly, so a score shared by many charts sits in the middle of them.
+  const v = vessel(f).total;
+  if (!tables.best) return { p, g: v };
+  const lo = pctOf(tables.best, v - 0.5);
+  return { p, g: (lo + pctOf(tables.best, v)) / 2 };
+}
+
+export function ceilingOf(f: Facts, t: Track, s = standing(f)): number {
+  const m = Math.max(...TRACKS.map((k) => s.p[k])) || 1;
+  const R = rankFor(s.g);
+  // 정승 그릇 (1품): the 이조 road, the only one that leads to 정승, opens to it with a lighter penalty.
+  const r = R - Math.round((R >= 16 && t === "jo" ? 1 : 8) * (1 - s.p[t] / m));
+  const ladder = TRACK[t].ladder;
+  let i = 0;
+  while (i + 1 < ladder.length && ladder[i + 1].rank <= r) i++;
+  // One step up the road at least, where that step is still a 9품 one (무관 roads jump from 9품 to 6품).
+  return Math.max(ladder[1].rank <= 1 ? 1 : 0, i);
+}
+
+// Why a road ends where it does, read from the chart: the road's main trait and how much of it this chart holds
+// among all births (두터움 top third, 옅음 bottom third).
+// 대표님 12/11 버그: the level used to come from the whole road's standing, so a chart with no 관성 read "정관
+// 두터움". Now `amount` is how much of the road's main trait the chart itself holds, and `fit` is how well the
+// road suits this chart next to its own road (what the road's end follows).
+export type Amount = "두터움" | "보통" | "옅음" | "없음";
+export type Fit = "가장 잘 맞음" | "잘 맞음" | "보통" | "안 맞음";
+// by: when the main trait is thin, the trait of this road that the chart does hold and that carries the road.
+export type Why = { word: string; amount: Amount; fit: Fit; by?: string };
+export const amountOf = (v: number): Amount => (v <= 0 ? "없음" : v < 0.1 ? "옅음" : v < 0.22 ? "보통" : "두터움");
+const lvOf = (o: Office) => o.rank * 2 + (o.dangsang ? 1 : 0);
+export function roadWhy(b: Board, t: Track): Why {
+  const main = TRACK_TRAIT[t][0][0];
+  // The fit is read off where the road ends, so the label and the office never disagree: the chart's own road,
+  // then roads ending at or above what any picks reach on the own road, then within two 품 of it, then the rest.
+  const end = lvOf(officeAt(b, t, b.ceil[t]));
+  const easy = lvOf(officeAt(b, b.own, b.soft[b.own]));
+  const fit: Fit = t === b.own ? "가장 잘 맞음" : end >= easy ? "잘 맞음" : end >= easy - 4 ? "보통" : "안 맞음";
+  const amount = amountOf(traitOf(b.f, main));
+  const carry = [...TRACK_TRAIT[t]].sort((x, y) => traitOf(b.f, y[0]) * y[1] - traitOf(b.f, x[0]) * x[1])[0];
+  const by = (amount === "없음" || amount === "옅음") && carry[0] !== main && traitOf(b.f, carry[0]) > 0 ? TRAIT_WORD[carry[0]] : undefined;
+  return { word: TRAIT_WORD[main], amount, fit, by };
+}
+// Out of 100 charts, how many score higher on the 벼슬 그릇 (for "상위 n%").
+export function vesselTop(total: number, tables: Tables = POP as Tables): number {
+  if (!tables.best) return 50;
+  return Math.max(1, Math.round((1 - pctOf(tables.best, total)) * 100));
 }
 
 // 잘 풀림 / 그럭저럭 / 역풍 for a door: where the chart stands among all births on that door's trait, in thirds.
@@ -98,6 +215,15 @@ export function tierOf(f: Facts, d: Door): Tier {
   const s = doorScore(f, d);
   // A door whose trait a third of births lack entirely: having none of it is the 역풍.
   return s > hi ? 0 : s < lo || (lo === 0 && s === 0) ? 2 : 1;
+}
+
+// The parts of the chart that decided a door, for the 命 line: the strongest of its traits this chart holds and the
+// weakest. Naming only the door's first trait said "정인이 없어 열렸다" when 문창 had carried it (대표님 12/11 검수).
+export function doorKeys(f: Facts, d: Door): { strong: Trait; weak: Trait } {
+  const by = d.trait.map(([k, w]) => ({ k, w, v: traitOf(f, k) }));
+  const strong = [...by].sort((a, c) => c.v - a.v || c.w - a.w)[0].k;
+  const weak = [...by].sort((a, c) => a.v - c.v || c.w - a.w)[0].k;
+  return { strong, weak };
 }
 
 export function joOf(f: Facts): Jo {
@@ -139,6 +265,9 @@ export const FIRST: Record<string, Scene> = {
       { id: "f-hong", to: "hong", label: "홍문관, 임금의 학문을 돕겠다", trait: [["정인", 1], ["문창", 0.5]], out: [o("홍문관에 들어가 첫해부터 임금의 공부 자리에 불려 나갔사옵니다.", 1), o("책 냄새 나는 방에서 조용히 일을 익혔사옵니다.", 0), o("선배들 틈에서 한동안 붓만 갈았사옵니다.", 0)] },
       { id: "f-jo", to: "jo", label: "승문원, 나랏일의 큰길로", trait: [["정관", 1], ["정재", 0.4]], out: [o("외교 문서를 한 글자도 안 틀려 이름이 났사옵니다.", 1), o("문서를 베끼며 나랏일을 배웠사옵니다.", 0), o("실수 한 번에 크게 꾸중을 들었사옵니다.", 0)] },
       { id: "f-eon", to: "eon", label: "예문관, 사관이 되어 바른 기록을", trait: [["상관", 1], ["정관", 0.3]], out: [o("임금 곁에서 한 마디도 빠짐없이 적어 신임을 얻었사옵니다.", 1), o("붓을 들고 어전 구석에 앉았사옵니다.", 0), o("적지 말라는 말을 적었다가 눈총을 받았사옵니다.", 0)] },
+      { id: "f-seungjeong", to: "seungjeong", label: "승정원, 임금의 말을 받아 적겠다", trait: [["정관", 0.8], ["식신", 0.4]], out: [o("임금의 말을 한 글자도 빠짐없이 받아 적어 눈에 들었사옵니다.", 1), o("밤새 일기를 정리하며 일을 배웠사옵니다.", 0), o("받아 적은 말 한 줄이 틀려 승지에게 혼이 났사옵니다.", 0)] },
+      { id: "f-uigeum", to: "uigeum", label: "의금부, 나라의 큰 죄인을 다스리겠다", trait: [["편관", 1], ["상관", 0.4]], out: [o("첫 옥사에서 숨은 공범을 밝혀냈사옵니다.", 1), o("죄인을 압송하며 길을 오갔사옵니다.", 0), o("압송하던 죄인을 놓칠 뻔했사옵니다.", 0)] },
+      { id: "f-gyujang", to: "gyujang", label: "규장각, 임금의 책을 지키겠다", trait: [["정인", 0.7], ["편인", 0.5]], out: [o("임금이 찾던 옛 책을 하루 만에 찾아 올렸사옵니다.", 1), o("책을 베끼고 목록을 만들었사옵니다.", 0), o("귀한 책에 먹물을 떨어뜨렸사옵니다.", 0)] },
       { id: "f-seong", to: "seong", label: "성균관, 인재를 기르겠다", trait: [["정인", 0.6], ["식신", 0.7]], out: [o("유생들이 그대 강의에 줄을 섰사옵니다.", 1), o("유생들과 함께 책을 읽었사옵니다.", 0), o("유생들이 그대를 만만히 보았사옵니다.", 0)] },
     ],
   },
@@ -151,6 +280,8 @@ export const FIRST: Record<string, Scene> = {
       { id: "f-hun", to: "hun", label: "훈련도감, 한양의 군영으로", trait: [["비견", 0.8], ["겁재", 0.5]], out: [o("첫 훈련에서 병사들의 마음을 얻었사옵니다.", 1), o("병사들과 함께 땀을 흘렸사옵니다.", 0), o("고참 병사들이 그대 말을 듣지 않았사옵니다.", 0)] },
       { id: "f-byeon", to: "byeon", label: "국경의 진, 눈보라 속으로", trait: [["편관", 1], ["역마", 0.6]], out: [o("첫 겨울에 오랑캐를 물리쳐 공을 세웠사옵니다.", 1), o("눈보라 속에서 성을 지켰사옵니다.", 0), o("추위에 병을 얻어 한동안 누웠사옵니다.", 0, { life: -1 })] },
       { id: "f-podo", to: "podo", label: "포도청, 한양의 도적을 잡겠다", trait: [["상관", 0.6], ["편관", 0.7]], out: [o("첫 달에 이름난 도적 떼를 일망타진했사옵니다.", 1), o("골목을 돌며 얼굴을 익혔사옵니다.", 0), o("도적을 쫓다 놓쳐 웃음거리가 되었사옵니다.", 0)] },
+      { id: "f-sugun", to: "sugun", label: "수군, 바다를 지키겠다", trait: [["편관", 0.7], ["역마", 0.6]], out: [o("첫 출전에서 왜구의 배를 쫓아냈사옵니다.", 1), o("파도 위에서 노 젓는 법부터 익혔사옵니다.", 0), o("뱃멀미로 한 달을 누워 지냈사옵니다.", 0)] },
+      { id: "f-eoyeong", to: "eoyeong", label: "어영청, 임금을 지키겠다", trait: [["비견", 0.6], ["정관", 0.6]], out: [o("임금의 행차를 빈틈없이 지켜 이름이 났사옵니다.", 1), o("궁궐 문을 지키며 밤을 지새웠사옵니다.", 0), o("행차 길을 잘못 막아 꾸지람을 들었사옵니다.", 0)] },
       { id: "f-su", to: "suryeong", label: "무관 출신 수령, 고을을 맡겠다", trait: [["정재", 0.8], ["비견", 0.4]], out: [o("고을 장부를 단번에 바로잡았사옵니다.", 1), o("작은 고을을 맡아 조용히 다스렸사옵니다.", 0), o("고을 관청의 아전들이 그대를 속였사옵니다.", 0)] },
     ],
   },
@@ -163,6 +294,12 @@ export const FIRST: Record<string, Scene> = {
       { id: "f-gwan", to: "gwansang", label: "관상감, 하늘과 날을 읽겠다", trait: [["편인", 1], ["화개", 0.6]], out: [o("첫해에 일식 날짜를 정확히 맞혔사옵니다.", 1), o("밤마다 별을 보며 기록했사옵니다.", 0), o("비 오는 날을 맑다 했다가 혼이 났사옵니다.", 0)] },
       { id: "f-naeui", to: "naeui", label: "내의원, 임금의 몸을 돌보겠다", trait: [["식신", 1], ["정인", 0.3]], out: [o("왕자의 열병을 사흘 만에 내리게 했사옵니다.", 1), o("약재를 다듬으며 일을 배웠사옵니다.", 0), o("약 한 첩을 잘못 지어 호되게 혼이 났사옵니다.", 0)] },
       { id: "f-yeok", to: "yeok", label: "사역원, 사신을 따라 바다 건너로", trait: [["편재", 1], ["역마", 0.6]], out: [o("사신을 따라간 첫길에 통역으로 큰 거래를 성사시켰사옵니다.", 1), o("사신단 끝자리에서 길을 따랐사옵니다.", 0), o("말 한 마디를 잘못 옮겨 사신이 곤란해졌사옵니다.", 0)] },
+      { id: "f-jeonui", to: "jeonui", label: "전의감, 의원을 길러 내겠다", trait: [["정인", 0.6], ["식신", 0.6]], out: [o("그대가 가르친 의생이 첫해에 과거에 붙었사옵니다.", 1), o("약재 창고를 정리하며 일을 배웠사옵니다.", 0), o("약재 장부가 맞지 않아 곤란해졌사옵니다.", 0)] },
+      { id: "f-hyemin", to: "hyemin", label: "혜민서, 가난한 백성을 고치겠다", trait: [["식신", 0.8], ["귀인", 0.4]], out: [o("돌림병을 잡아 마을 사람들이 그대 이름을 불렀사옵니다.", 1), o("아픈 백성들의 줄이 끝없었사옵니다.", 0), o("약이 모자라 돌려보낸 백성이 많았사옵니다.", 0)] },
+      { id: "f-dohwa", to: "dohwa", label: "도화서, 붓 하나로 서겠다", trait: [["도화", 0.8], ["식신", 0.5]], out: [o("첫 그림을 본 임금이 그대 이름을 물었사옵니다.", 1), o("선배 화원의 밑그림을 칠했사옵니다.", 0), o("물감을 엎어 그림 한 폭을 망쳤사옵니다.", 0)] },
+      { id: "f-jangak", to: "jangak", label: "장악원, 궁중 음악을 맡겠다", trait: [["도화", 0.7], ["상관", 0.6]], out: [o("첫 잔치에서 그대 가락에 임금이 무릎을 쳤사옵니다.", 1), o("악기를 손질하며 연습했사옵니다.", 0), o("잔치에서 박자를 놓쳤사옵니다.", 0)] },
+      { id: "f-yul", to: "yul", label: "형조 율관, 법으로 서겠다", trait: [["정관", 0.6], ["편관", 0.4]], out: [o("어려운 옥사에 꼭 맞는 법조문을 찾아냈사옵니다.", 1), o("법전을 처음부터 끝까지 외웠사옵니다.", 0), o("조문 하나를 잘못 짚어 형량이 뒤집혔사옵니다.", 0)] },
+      { id: "f-san", to: "san", label: "호조 산원, 셈으로 서겠다", trait: [["정재", 1], ["편재", 0.4]], out: [o("세금 장부의 틀린 셈을 단번에 찾아냈사옵니다.", 1), o("주판을 놓으며 장부를 맞췄사옵니다.", 0), o("셈 하나가 틀려 다시 맞추느라 밤을 샜사옵니다.", 0)] },
       { id: "f-re", to: "jo", label: "아니다, 문과에 다시 도전한다", trait: [["정인", 0.8], ["비견", 0.5]], out: [o("문과에도 급제해 승문원으로 옮겼사옵니다.", 1), o("세 번 만에 문과에 붙었사옵니다.", 0), o("문과는 끝내 높았사옵니다. 늦게서야 붙었사옵니다.", 0)] },
     ],
   },
@@ -271,7 +408,8 @@ export const ALL_DOORS: Door[] = [EXAM, ...Object.values(FIRST), ...EVENTS].flat
 
 // ── Walking the road.
 
-export type Step = { scene: string; door: string; tier: Tier; out: Out; from: Office; to: Office; track: Track; capped: boolean };
+// held: above the 그릇, a door that did not go well kept the office where it was.
+export type Step = { scene: string; door: string; tier: Tier; out: Out; from: Office; to: Office; track: Track; capped: boolean; held: boolean };
 export type Life = {
   track: Track;
   index: number;
@@ -283,12 +421,73 @@ export type Life = {
   capped: boolean; // reached this chart's ceiling on the road and went no further
 };
 
-export type Board = { f: Facts; jo: Jo; ceil: Record<Track, number> };
+// soft: how far each road goes with any picks; ceil: how far it can go at all. own: the road of the chart's 과 that
+// fits it best, and ceil[own] is the best ending, as high as the score allows (대표님 12/12: 점수가 높을수록 한도가 높게,
+// 같은 점수여도 어떤 점수인지에 따라 문과·무과·잡과).
+export type Board = { f: Facts; jo: Jo; ceil: Record<Track, number>; soft: Record<Track, number>; own: Track; gwa: Gwa; best: number; p: Record<Track, number>; g: number };
 
 export function boardOf(p: Pillars): Board | null {
   const f = factsOf(p);
   if (!f) return null;
-  return { f, jo: joOf(f), ceil: Object.fromEntries(TRACKS.map((t) => [t, ceilingOf(f, t)])) as Record<Track, number> };
+  const s = standing(f);
+  // 대표님 12/12: read which post suits the chart, and that road leads all the way to its top. The own road is the one
+  // the chart's traits fit best among all births; its 과 follows from it.
+  const own = [...TRACKS].sort((a, c) => s.p[c] - s.p[a] || TRACK[c].ladder.length - TRACK[a].ladder.length)[0];
+  const gwa = (Object.keys(GWA_ROADS) as Gwa[]).find((g) => GWA_ROADS[g].includes(own))!;
+  const ladder = TRACK[own].ladder;
+  const top = ladder.length - 1;
+  const endLv = lvOf(ladder[top]);
+  const below = (t: Track, lv: number) => {
+    let i = 0;
+    while (i + 1 < TRACK[t].ladder.length && lvOf(TRACK[t].ladder[i + 1]) <= lv) i++;
+    return i;
+  };
+  // Every other road stops below the own road's top: as many ranks lower as it fits worse (8 for no fit at all), and
+  // at least one rank lower.
+  const m = s.p[own] || 1;
+  const soft = Object.fromEntries(
+    TRACKS.map((t) => {
+      const r = ladder[top].rank - Math.round(8 * (1 - s.p[t] / m));
+      const l = TRACK[t].ladder;
+      // Strictly under the own top (one rank or more), so only the own road reaches it.
+      return [t, Math.max(l[1].rank <= 1 ? 1 : 0, Math.min(below(t, r * 2 + 1), below(t, endLv - 2)))];
+    }),
+  ) as Record<Track, number>;
+  // On the own road, above one 품 under the top only doors that go well (or middling, see walk) climb.
+  soft[own] = Math.min(below(own, endLv - 4), Math.max(0, top - 1));
+  const ceil = { ...soft, [own]: top };
+  return { f, jo: joOf(f), ceil, soft, own, gwa, best: ladder[top].rank, p: s.p, g: s.g };
+}
+
+// A door's outcome for this chart in the game, ranked within its scene (대표님 12/12 "각 사주가 다 좋기만 하거나 다
+// 안 좋은 게 어딨냐"): the door that suits this chart best goes well, the one that suits it least meets 역풍, the others
+// are middling. Suiting is the chart's score on the door against all births (its tercile cuts), so every chart has
+// one good and one bad door in every scene. 과거장 and 첫 벼슬 follow the board: the own 과 and own road go well.
+const EXAM_GWA: Record<string, Gwa> = { "ex-mun": "문과", "ex-mu": "무과", "ex-jap": "잡과" };
+const SCENE_OF: Record<string, Scene> = {};
+export function tierAt(b: Board, d: Door): Tier {
+  if (!Object.keys(SCENE_OF).length) for (const sc of [EXAM, ...Object.values(FIRST), ...EVENTS]) for (const x of sc.doors) SCENE_OF[x.id] = sc;
+  const sc = SCENE_OF[d.id];
+  if (!sc) return tierOf(b.f, d);
+  const norm = (x: Door) => {
+    const [lo, hi] = (POP.door as Record<string, number[]>)[x.id] ?? [0.1, 0.2];
+    return (doorScore(b.f, x) - lo) / Math.max(1e-6, hi - lo);
+  };
+  const forced = (x: Door) => (EXAM_GWA[x.id] !== undefined && EXAM_GWA[x.id] === b.gwa) || (sc.id.startsWith("first") && x.to === b.own);
+  const shown = doorsAt(b, sc);
+  if (!shown.includes(d)) return tierOf(b.f, d);
+  const order = [...shown].sort((x, y) => Number(forced(y)) - Number(forced(x)) || norm(y) - norm(x) || shown.indexOf(x) - shown.indexOf(y));
+  const at = order.indexOf(d);
+  return at === 0 ? 0 : at === order.length - 1 ? 2 : 1;
+}
+
+// The doors a chart sees in a scene: four at most. A 첫 벼슬 scene holds every road of its 과, so a chart is shown its
+// own road (when the 과 leads there) and the roads that fit it best after it, in the scene's order.
+export function doorsAt(b: Board, sc: Scene): Door[] {
+  if (sc.doors.length <= 4) return sc.doors;
+  const fit = (d: Door) => (d.to === b.own ? 2 : 0) + (d.to ? b.p[d.to] : 0);
+  const keep = new Set([...sc.doors].sort((x, y) => fit(y) - fit(x)).slice(0, 4));
+  return sc.doors.filter((d) => keep.has(d));
 }
 
 export const officeAt = (b: Board, t: Track, i: number) => TRACK[t].ladder[i];
@@ -301,7 +500,7 @@ export function start(): Life {
 // One door taken: the outcome this chart draws from it, the move up or down (and to another road), never past the
 // chart's ceiling on the road it ends on.
 export function walk(b: Board, l: Life, scene: Scene, door: Door): Life {
-  const tier = tierOf(b.f, door);
+  const tier = tierAt(b, door);
   const out = door.out[tier];
   const fromOffice = officeAt(b, l.track, l.index);
   let track = l.track;
@@ -317,14 +516,31 @@ export function walk(b: Board, l: Life, scene: Scene, door: Door): Life {
   }
   // Years pass: a step of seniority every other scene, besides what the door brought.
   // A setback is never softened by seniority, so the words and the move agree.
+  const prev = index;
   index += out.step + (scene.id === "exam" || first || out.step < 0 || l.steps.length % 2 === 1 ? 0 : 1);
+  // On the chart's own road a door that goes well lifts one step more.
+  if (!first && track === b.own && tier === 0 && out.step >= 0) index += 1;
+  // Above the 그릇 only a door that goes well climbs; others hold where they are (a setback still falls). On the
+  // chart's own road a middling door climbs too, so a well-played life always reaches that road's top.
+  let held = false;
+  if (tier !== 0 && !(track === b.own && tier === 1) && index > Math.max(prev, b.soft[track])) {
+    index = Math.max(prev, b.soft[track]);
+    held = true;
+  }
+  // The last scene on the chart's own road: having climbed to about its 그릇 and taking the door that suits this chart
+  // best of the four, a life's work is crowned with the road's top; any other door that does not go badly, one more step.
+  if (scene.id === "last" && track === b.own && !l.dead) {
+    if (prev >= b.soft[track] - 1 && tier === Math.min(...doorsAt(b, scene).map((d) => tierAt(b, d)))) index = b.ceil[track];
+    else if (tier !== 2) index += 1;
+  }
   const top = TRACK[track].ladder.length - 1;
   const ceil = b.ceil[track];
   // Past the ceiling this chart reaches on this road, it goes no further.
   const capped = index >= ceil;
   index = Math.max(0, Math.min(top, ceil, index));
-  const life = l.life + (out.life ?? 0);
-  const step: Step = { scene: scene.id, door: door.id, tier, out, from: fromOffice, to: officeAt(b, track, index), track, capped };
+  // 대표님 12/11: no hearts. A life ends only on the doors that stake it in their name (사약).
+  const life = out.flag === "sayak" ? 0 : l.life;
+  const step: Step = { scene: scene.id, door: door.id, tier, out, from: fromOffice, to: officeAt(b, track, index), track, capped, held };
   return {
     track,
     index,
@@ -348,10 +564,10 @@ export function nextScene(l: Life): Scene | null {
 
 export const sceneOf = (id: string): Scene | undefined => [EXAM, ...Object.values(FIRST), ...EVENTS].find((s) => s.id === id);
 
-// Every road's end for this chart, highest first: where each road would have taken it.
+// Every road's end for this chart, highest first (the own road first among equals): where each road would have taken it.
 export function roadEnds(b: Board): { track: Track; office: Office; name: string }[] {
   return TRACKS.map((t) => ({ track: t, office: officeAt(b, t, b.ceil[t]), name: nameAt(b, t, b.ceil[t]) })).sort(
-    (a, c) => c.office.rank - a.office.rank || (c.office.dangsang ? 1 : 0) - (a.office.dangsang ? 1 : 0),
+    (a, c) => c.office.rank - a.office.rank || (c.office.dangsang ? 1 : 0) - (a.office.dangsang ? 1 : 0) || (c.track === b.own ? 1 : 0) - (a.track === b.own ? 1 : 0),
   );
 }
 
@@ -365,7 +581,8 @@ export function bestRoad(b: Board): Life {
     const s = nextScene(l);
     if (!s) {
       const bad = l.dead || l.fled || l.sayak;
-      return { score: bad ? -1000 : levelOf(officeAt(b, l.track, l.index)) * 100 + l.life, life: l };
+      // The own road's top first (대표님 12/12: the chart's top is its own road's), then the highest office.
+      return { score: bad ? -1000 : (l.track === b.own && l.index >= b.ceil[b.own] ? 1e5 : 0) + levelOf(officeAt(b, l.track, l.index)) * 100 + l.life * 2 + (l.track === b.own ? 1 : 0), life: l };
     }
     // From the second scene on, what comes next depends only on where the walk stands, not how it got there.
     const key = l.steps.length >= 2 ? `${l.steps.length}|${l.track}|${l.index}|${l.life}` : "";
@@ -376,7 +593,7 @@ export function bestRoad(b: Board): Life {
       return { score: hit.score, life: { ...hit.life, steps: [...l.steps, ...tail] } };
     }
     let best: { score: number; life: Life } | null = null;
-    for (const d of s.doors) {
+    for (const d of doorsAt(b, s)) {
       const r = go(walk(b, l, s, d));
       if (!best || r.score > best.score) best = r;
     }
