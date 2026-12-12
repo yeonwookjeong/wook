@@ -47,14 +47,14 @@ const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const got = new Array(18).fill(0);
 let plays = 0;
 writeFileSync(new URL("../lib/byeoseulPop.json", import.meta.url), JSON.stringify({ n, track, best: tables.best, door, atLeast }));
-const { boardOf, nextScene, start, walk } = await import("../lib/byeoseulSim");
+const { boardOf, doorsAt, nextScene, start, walk } = await import("../lib/byeoseulSim");
 for (let i = 0; i < 20000; i++) {
   const t = Date.UTC(1950, 0, 1) + Math.floor(rnd() * 58 * 365) * 86400000;
   const d = new Date(t);
   const b = boardOf(computePillars({ year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate(), calendar: "solar", hourBranch: Math.floor(rnd() * 12) }));
   if (!b) continue;
   let l = start();
-  for (let s = nextScene(l); s; s = nextScene(l)) l = walk(b, l, s, s.doors[Math.floor(rnd() * s.doors.length)]);
+  for (let s = nextScene(l); s; s = nextScene(l)) { const ds = doorsAt(b, s); l = walk(b, l, s, ds[Math.floor(rnd() * ds.length)]); }
   got[TRACK[l.track].ladder[l.index].rank]++;
   plays++;
 }

@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { Pillars } from "@/lib/saju";
 import { RANK_NAME, TRACK, rankLabel, type Office } from "@/lib/byeoseulRanks";
-import { bestRoad, boardOf, nameAt, nextScene, officeAt, sceneOf, start, tierAt, walk, type Board, type Door, type Life, type Scene, type Step, type Tier } from "@/lib/byeoseulSim";
+import { bestRoad, boardOf, doorsAt, nameAt, nextScene, officeAt, sceneOf, start, tierAt, walk, type Board, type Door, type Life, type Scene, type Step, type Tier } from "@/lib/byeoseulSim";
 import POP from "@/lib/byeoseulPop.json";
 import TrackLink from "./TrackLink";
 import { wordsIn } from "@/lib/byeoseulWords";
@@ -141,7 +141,7 @@ function missesOf(b: Board, l: Life, reached: boolean): Miss[] {
   const roadMiss: Miss[] = [];
   const exam = sceneOf(steps[0]?.scene ?? "")?.doors.find((d) => d.id === steps[0].door);
   const first = steps[1] ? sceneOf(steps[1].scene) : undefined;
-  const offered = first?.doors.some((d) => d.to === b.own);
+  const offered = first && doorsAt(b, first).some((d) => d.to === b.own);
   if (exam && first && !offered) {
     roadMiss.push({ at: 0, title: sceneOf(steps[0].scene)!.title, text: `${josa(exam.label.split(",")[0], "을", "를")} 골랐으나, 그대 사주는 ${b.gwa} 쪽이옵니다.${reached ? "" : " 그래서 그대 길에 들어서지 못했사옵니다."}` });
   } else if (first && offered && steps[1].track !== b.own) {
@@ -157,12 +157,13 @@ function missesOf(b: Board, l: Life, reached: boolean): Miss[] {
     if (i < 2) return;
     const sc = sceneOf(s.scene);
     if (!sc) return;
-    const tiers = sc.doors.map((d) => tierAt(b, d));
+    const shown = doorsAt(b, sc);
+    const tiers = shown.map((d) => tierAt(b, d));
     const bestT = Math.min(...tiers) as Tier;
     if (s.tier <= bestT) return;
-    const better = sc.doors[tiers.indexOf(bestT)];
+    const better = shown[tiers.indexOf(bestT)];
     const mine = sc.doors.find((d) => d.id === s.door)!;
-    const mark = (d: Door) => DOOR_MARK[sc.doors.indexOf(d)];
+    const mark = (d: Door) => DOOR_MARK[shown.indexOf(d)];
     doors.push({
       at: i,
       w: (s.tier - bestT) * 10 - i,
@@ -178,7 +179,9 @@ function missesOf(b: Board, l: Life, reached: boolean): Miss[] {
 function Misfits({ b, l }: { b: Board; l: Life }) {
   const top = officeAt(b, b.own, b.ceil[b.own]);
   const here = officeAt(b, l.track, l.index);
-  const reached = !l.fled && !l.dead && lv(here) >= lv(top);
+  // The chart's top is its own road's top: a higher rank on another road is not it (대표님 12/12 성향이 맞는 길).
+  const reached = !l.fled && !l.dead && l.track === b.own && l.index >= b.ceil[b.own];
+  const higherElse = !l.fled && !l.dead && !reached && lv(here) >= lv(top);
   const ms = missesOf(b, l, reached);
   return (
     <div className="mt-4 rounded-sm bg-[#fbf5e6] px-5 py-5 shadow-[0_6px_18px_rgb(33_27_23/0.1),inset_0_0_0_4px_#fbf5e6,inset_0_0_0_5px_rgb(179_38_30/0.45)]">
@@ -198,13 +201,13 @@ function Misfits({ b, l }: { b: Board; l: Life }) {
         <p className="mt-2 text-[13.5px] leading-relaxed">어긋난 선택이 없사옵니다. 그대 사주에 맞는 문만 골랐사옵니다.</p>
       )}
       <div className="mt-4 border-t border-seal/20 pt-3">
-        <p className="text-[12.5px] text-ink-soft">그대 사주로 오를 수 있던 자리</p>
+        <p className="text-[12.5px] text-ink-soft">그대 사주에 맞는 길의 꼭대기</p>
         <p className="mt-0.5 font-myeongjo text-[20px] leading-snug font-extrabold">
           <span className="text-seal">{rankLabel(top)}</span> {nameAt(b, b.own, b.ceil[b.own])}
         </p>
         {dutyOf(top.name) && <p className="mt-0.5 text-[12.5px] text-ink-soft">{dutyOf(top.name)}</p>}
         <p className="mt-2 text-[13.5px] leading-relaxed">
-          {reached ? (l.track === b.own ? "그대 사주로 오를 수 있는 가장 높은 자리에 올랐사옵니다!" : "다른 길로 갔으나 그대 사주로 오를 수 있는 가장 높은 품계에 닿았사옵니다!") : ms.length ? "어긋난 선택을 바꾸면 여기까지 오를 수 있사옵니다." : "다시 걸으면 여기까지 오를 수 있사옵니다."}
+          {reached ? "그대 사주에 맞는 길의 꼭대기에 올랐사옵니다!" : higherElse ? "품계는 높았으나, 그대 사주에 맞는 길은 따로 있었사옵니다." : ms.length ? "어긋난 선택을 바꾸면 여기까지 오를 수 있사옵니다." : "다시 걸으면 여기까지 오를 수 있사옵니다."}
         </p>
       </div>
     </div>
@@ -368,14 +371,14 @@ export default function ByeoseulGame({ pillars, name }: { pillars: Pillars; name
   // ── The outcome of the door just taken.
   if (picked) {
     const step = l.steps[l.steps.length - 1];
-    const others = picked.scene.doors.filter((d) => d.id !== picked.door.id);
+    const others = doorsAt(b, picked.scene).filter((d) => d.id !== picked.door.id);
     return (
       <div className="mt-2">
         <Hud b={b} l={l} at={chapter} />
         <div key={l.steps.length} className="animate-rise mt-3 overflow-hidden rounded-3xl bg-[#fbf7ef] px-5 pt-5 pb-6 shadow-[0_10px_30px_rgb(33_27_23/0.12)]">
           <p className="text-[12.5px] text-ink-soft">그대의 선택</p>
           <p className="font-myeongjo text-[16px] font-extrabold">
-            {DOOR_MARK[picked.scene.doors.indexOf(picked.door)]} {picked.door.label}
+            {DOOR_MARK[doorsAt(b, picked.scene).indexOf(picked.door)]} {picked.door.label}
           </p>
           <span className={`animate-stamp mt-4 inline-block rounded-md px-3 py-1 font-myeongjo text-[14px] font-extrabold [animation-delay:0.1s] ${TIER_LABEL[step.tier].cls}`}>{TIER_LABEL[step.tier].word}</span>
           <p className="mt-2 font-myeongjo text-[20px] leading-relaxed font-extrabold">{step.out.text}</p>
@@ -397,7 +400,7 @@ export default function ByeoseulGame({ pillars, name }: { pillars: Pillars; name
           </button>
           {peek && (
             <div className="animate-rise mt-3 flex flex-col gap-2">
-              {!picked.scene.doors.some((d) => tierAt(b, d) === 0) && (
+              {!doorsAt(b, picked.scene).some((d) => tierAt(b, d) === 0) && (
                 <p className="rounded-xl bg-[#f3ead8] px-3.5 py-2.5 text-[12.5px] leading-snug text-ink-soft">
                   <b className="text-ink">이 갈림길엔 그대 사주와 맞는 문이 없사옵니다.</b> 이런 갈림길은 크게 잃지 않고 버티는 것이 상책이옵니다.
                 </p>
@@ -408,7 +411,7 @@ export default function ByeoseulGame({ pillars, name }: { pillars: Pillars; name
                   <div key={d.id} className="rounded-xl bg-white/80 px-3.5 py-3 shadow-[inset_0_0_0_1px_rgb(33_27_23/0.1)]">
                     <div className="flex items-center justify-between gap-2">
                       <p className="font-myeongjo text-[14px] font-extrabold">
-                        {DOOR_MARK[picked.scene.doors.indexOf(d)]} {d.label}
+                        {DOOR_MARK[doorsAt(b, picked.scene).indexOf(d)]} {d.label}
                       </p>
                       <span className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold ${TIER_LABEL[t].cls}`}>{TIER_LABEL[t].word}</span>
                     </div>
@@ -440,7 +443,7 @@ export default function ByeoseulGame({ pillars, name }: { pillars: Pillars; name
             </p>
             <p className="mt-2 font-myeongjo text-[19px] leading-relaxed font-extrabold">{fill(scene.text, b, l)}</p>
             <div className="mt-4 flex flex-col gap-2.5">
-              {scene.doors.map((d, i) => (
+              {doorsAt(b, scene).map((d, i) => (
                 <button
                   key={d.id}
                   type="button"
@@ -464,7 +467,7 @@ export default function ByeoseulGame({ pillars, name }: { pillars: Pillars; name
                 </button>
               ))}
             </div>
-            <Words texts={[fill(scene.text, b, l), ...scene.doors.map((d) => d.label)]} />
+            <Words texts={[fill(scene.text, b, l), ...doorsAt(b, scene).map((d) => d.label)]} />
           </div>
         </div>
       </div>
@@ -483,8 +486,8 @@ export default function ByeoseulGame({ pillars, name }: { pillars: Pillars; name
       ? "뜻을 다 펴지 못하고 생을 마쳤사옵니다"
       : l.fled
         ? "벼슬을 버리고 국경 너머 거상이 되었사옵니다"
-        : lv(o) >= lv(officeAt(b, b.own, b.ceil[b.own]))
-          ? "그대 사주로 오를 수 있는 가장 높은 자리에 올랐사옵니다"
+        : l.track === b.own && l.index >= b.ceil[b.own]
+          ? "그대 사주에 맞는 길의 꼭대기에 올랐사옵니다"
           : "벼슬길을 끝까지 걸었사옵니다";
   const held = l.steps.slice(1).filter((s, i, a) => i === 0 || s.to !== a[i - 1].to);
   return (
