@@ -151,7 +151,7 @@ function Reading({ b }: { b: Board }) {
       </p>
       {dutyOf(own.name) && <p className="mt-1 text-[12.5px] text-ink-soft">{dutyOf(own.name)}</p>}
       <p className="mt-2 text-[13.5px] leading-relaxed">
-        그대 사주에 가장 맞는 {TRACK[b.own].name} 길의 꼭대기이옵니다. 아무 문이나 고르면 {rankLabel(easy)} 언저리에서 멈추고, 사주에 맞는 문을 고를수록 여기까지 오르옵니다.
+        그대 사주는 <b>{b.gwa}</b>의 그릇이라 {TRACK[b.own].name} 길이 가장 맞고, 그릇 점수만큼 여기까지 오를 수 있사옵니다. 아무 문이나 고르면 {rankLabel(easy)} 언저리에서 멈추고, 사주에 맞는 문을 고를수록 여기까지 오르옵니다.
       </p>
       <div className="mt-4 flex items-baseline justify-between gap-2 border-t border-seal/20 pt-3">
         <p className="font-myeongjo text-[15px] font-extrabold">그대 사주로 본 벼슬 그릇</p>
@@ -161,7 +161,7 @@ function Reading({ b }: { b: Board }) {
         </p>
       </div>
       <p className="mt-1 text-[12.5px] leading-relaxed text-ink-soft">
-        그대 사주는 <b className="text-ink">{vesselTop(v.total) <= 50 ? `상위 ${vesselTop(v.total)}%` : `하위 ${100 - vesselTop(v.total)}%`}</b>이옵니다. 벼슬의 별 관성 30점, 관성과 인성이 받쳐 주는 관인상생 20점, 몸의 힘 신강약 20점, 재물이 벼슬을 살리는 재생관 10점, 귀인과 문창 10점, 무관의 힘 10점으로 매기고, 관살혼잡과 상관견관은 10점씩 깎사옵니다.
+        그대 사주는 <b className="text-ink">{vesselTop(v.total) <= 50 ? `상위 ${vesselTop(v.total)}%` : `하위 ${100 - vesselTop(v.total)}%`}</b>이옵니다. 벼슬의 별 관성 30점, 관성과 인성이 받쳐 주는 관인상생 20점, 몸의 힘 신강약 20점, 재물이 벼슬을 살리는 재생관 10점, 귀인과 문창 10점으로 매기고, 관살혼잡과 상관견관은 10점씩 깎사옵니다. 점수가 높을수록 최고 결말이 높고, 관성이 약하면 잡과, 편관이 정관보다 세면 무과, 그 밖은 문과로 가옵니다.
       </p>
       <ul className="mt-2 flex flex-col gap-2">
         {v.items.map((x) => (
@@ -373,7 +373,7 @@ export default function ByeoseulGame({ pillars, name }: { pillars: Pillars; name
           </p>
           {!l.fled && !l.dead && picked.scene.id !== "exam" && <Move from={step.from} to={step.to} b={b} l={l} />}
           {step.capped && !l.dead && step.track === b.own && (
-            <p className="mt-2 text-[13px] leading-snug font-bold text-seal">그대 사주의 최고 결말, 이 길의 꼭대기에 올랐사옵니다!</p>
+            <p className="mt-2 text-[13px] leading-snug font-bold text-seal">그대 사주의 최고 결말에 올랐사옵니다!</p>
           )}
           {step.held && !l.dead && <p className="mt-2 text-[13px] leading-snug text-seal">그대 사주의 그릇 위로는 잘 풀리는 문을 골라야만 오르옵니다.</p>}
           {step.capped && !l.dead && step.track !== b.own && (() => {

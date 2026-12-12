@@ -5,7 +5,7 @@
 import { writeFileSync } from "node:fs";
 import { factsOf } from "../lib/byeoseul";
 import { TRACKS } from "../lib/byeoseulRanks";
-import { ALL_DOORS, ceilingOf, standing, trackRaw, traitOf, vessel, type Tables } from "../lib/byeoseulSim";
+import { ALL_DOORS, GWA_ROADS, bestRankOf, gwaOf, standing, trackRaw, traitOf, vessel, type Tables } from "../lib/byeoseulSim";
 import { TRACK } from "../lib/byeoseulRanks";
 import type { Facts } from "../lib/byeoseul";
 import { computePillars } from "../lib/saju";
@@ -36,7 +36,8 @@ tables.best = Array.from({ length: 1001 }, (_, i) => r4(q(bests, i / 1000)));
 const reach = new Array(18).fill(0);
 for (const f of all) {
   const s = standing(f, tables);
-  reach[Math.max(...TRACKS.map((t) => TRACK[t].ladder[ceilingOf(f, t, s)].rank))]++;
+  // The best ending: the score's rank, capped by the highest road of the chart's 과.
+  reach[Math.min(bestRankOf(s.g), Math.max(...GWA_ROADS[gwaOf(f)].map((t) => TRACK[t].ladder.at(-1)!.rank)))]++;
 }
 const atLeast = reach.map((_, i) => Math.round((reach.slice(i).reduce((a, b) => a + b, 0) / n) * 1000) / 10);
 // How far people get, picking doors at random over real births: the share ending at each rank or higher, for
