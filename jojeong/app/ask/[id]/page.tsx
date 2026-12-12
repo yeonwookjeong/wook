@@ -91,7 +91,7 @@ export default async function MemberRoomPage({ params }: PageProps<"/ask/[id]">)
                   <p className="font-myeongjo whitespace-pre-wrap">{m.text}</p>
                 </div>
                 {m === last && lastGuest && member.credits > 0 && (
-                  <ChooseForm room={room.id} question={lastGuest.text} topic={lastGuest.topic ?? "기타"} choices={m.choices} />
+                  <ChooseForm room={room.id} question={lastGuest.text} topic={lastGuest.topic ?? "기타"} choices={m.choices} withId={lastGuest.with} />
                 )}
               </div>
             ) : (
