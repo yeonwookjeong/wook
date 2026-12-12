@@ -405,13 +405,18 @@ export function boardOf(p: Pillars): Board | null {
   const s = standing(f);
   const best = bestRankOf(s.g);
   const gwa = gwaOf(f);
-  // Within the 과, the best-fitting road that reaches the best rank; if none does, the 과's highest road.
+  // 대표님 12/12: the chart's own road always leads to its top. The score picks which road of the 과: one whose top sits
+  // near the score's rank (two ranks under to two 품 over), the best-fitting of those; if none, the nearest tops.
   const roads = GWA_ROADS[gwa];
-  const tall = roads.filter((t) => TRACK[t].ladder.at(-1)!.rank >= best);
-  const own = [...(tall.length ? tall : roads)].sort((a, c) => s.p[c] - s.p[a] || TRACK[c].ladder.length - TRACK[a].ladder.length)[0];
-  // The step nearest the best rank (무과 ladders skip ranks: 종6품 → 종4품), ties upward.
+  const topOf = (t: Track) => TRACK[t].ladder.at(-1)!.rank;
+  let pool = roads.filter((t) => topOf(t) >= best - 2 && topOf(t) <= best + 4);
+  if (!pool.length) {
+    const d = Math.min(...roads.map((t) => Math.abs(topOf(t) - best)));
+    pool = roads.filter((t) => Math.abs(topOf(t) - best) === d);
+  }
+  const own = [...pool].sort((a, c) => s.p[c] - s.p[a] || TRACK[c].ladder.length - TRACK[a].ladder.length)[0];
   const ladder = TRACK[own].ladder;
-  const top = ladder.reduce((bi, o, i) => (Math.abs(o.rank - best) <= Math.abs(ladder[bi].rank - best) ? i : bi), 0);
+  const top = ladder.length - 1;
   const endLv = lvOf(ladder[top]);
   // Every other road stops at or below the best ending.
   const below = (t: Track, lv: number) => {
