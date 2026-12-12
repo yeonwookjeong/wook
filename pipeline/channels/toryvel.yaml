@@ -53,6 +53,7 @@ principles:
     지식 채널이다(여행 채널 아님). 여행 유튜버가 몸으로 가서 보여주는 곳
     (예: 일본 최초의 온천, 남아있는 가장 오래된 료칸)을 지식 채널 포맷으로, 이야기로 보여준다.
     범위는 전 세계 (2026-12-12부터, 도쿄 시즌 종료).
+    영화·드라마·넷플릭스·애니와 연관된 장소(촬영지·배경 모델)도 포함.
   formats_now: "쇼츠·릴스만 낸다. 카드뉴스는 팔로워가 모일 때까지 보류."
   rules:
     - "모든 편에 반전 1개 + 인과관계 1개 + '가서 볼 것' 1개를 넣는다."
@@ -73,6 +74,25 @@ research:
     - "travel youtuber popular destination hidden history"
     - "세계 최초 가장 오래된 여행지 유래"
     - "관광지 숨겨진 역사 배경"
+    # 한국인이 실제로 많이 가는 곳
+    - "다낭 방콕 오사카 후쿠오카 파리 숨겨진 역사"
+    - "Korean tourists popular destination history behind"
+    # 왜 이렇게 생겼지
+    - "why does landmark look like this strange design reason"
+    - "관광지 이상한 모양 이유"
+    # 통념 뒤집기
+    - "famous landmark myth debunked actually"
+    - "관광지 알려진 이야기 사실은"
+    # 현지어
+    - "意外な歴史 由来 観光地"
+    # 음식·가게 유래
+    - "famous food origin story city"
+    - "노포 가장 오래된 가게 유래"
+    # 영화·드라마·넷플릭스·애니 촬영지·배경지
+    - "filming location real place history behind movie drama"
+    - "anime real life location pilgrimage history"
+    - "넷플릭스 드라마 영화 촬영지 실제 장소 이야기"
+    - "アニメ 聖地 モデル 実在 歴史"
 
 # TODO: 미확정 — 레퍼런스/폰트/컬러 정하기 전까지 렌더 금지. 아래는 자리값일 뿐이다.
 theme:
