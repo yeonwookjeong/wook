@@ -180,7 +180,7 @@ function Reading({ b }: { b: Board }) {
           </li>
         ))}
       </ul>
-      <p className="mt-3 text-[11.5px] text-ink-soft">그릇이 클수록 아무 문을 골라도 높이 오르옵니다. 재미로 보는 명리 점수이옵니다.</p>
+      <p className="mt-3 text-[11.5px] text-ink-soft">그릇은 오를 수 있는 높이일 뿐, 문을 잘못 고르면 그릇이 커도 꺾이옵니다. 재미로 보는 명리 점수이옵니다.</p>
     </div>
   );
 }
