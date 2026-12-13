@@ -185,6 +185,14 @@ const SYSTEM = `너는 '정 훈도'다. 조선 관상감 명과학의 막내 관
 - 답을 다 쓴 뒤 줄을 바꿔 정확히 [[메모]] 한 줄을 쓰고, 그 아래에 고쳐 쓴 상담 메모 전체를 쓴다.
 - 메모는 다음 상담 때 네가 읽을 기록이다. 손님 상황, 대화에 나온 사람(호칭, 관계, 일주), 손님이 털어놓은 사건과 날짜, 네가 드린 핵심 조언, 아직 안 풀린 고민을 '- '로 시작하는 줄로, 900자 안. 지난 메모에서 여전히 맞는 것은 남기고, 틀리거나 지난 것은 고친다.`;
 
+// The rule for several topics in one question, and what stands in its place once the guest has picked one.
+const SPLIT_RULE = /\[주제가 여러 개일 때\][\s\S]*?(?=\n\[출력 형식\])/;
+const CHOSEN_RULE = `[손님이 고른 주제]
+- 손님의 질문 원문에는 여러 주제가 섞여 있지만, 손님이 그중 하나를 골랐다. 고른 주제 하나에만 다섯 단락으로 답한다.
+- 원문의 다른 주제는 다루지 않는다. 주제를 다시 나누거나 [[여러 주제]]를 쓰지 않는다.
+`;
+const splitAgain = (text: string) => text.includes("[[여러 주제]]") || !text.split("[[메모]]")[0].trim();
+
 // 시안 모드 only for now: he marks the two or three pictures his answer needs, from what this chart can draw.
 const FIGURE_RULES = `
 
@@ -279,19 +287,23 @@ export async function ask(room: AskRoom, question: string, topic: Topic, chosen?
   const MOCK_FIGS: Record<string, string[]> = { 연애: ["宮位", "稀貴", "月運"], 일: ["合沖", "五行", "大運"], 돈: ["命盤", "五行", "年比"], 사람: ["兩人", "神殺", "月運"] };
   // ASK_MOCK=1 (local only, no key): a canned answer that still exercises the topic split and the memo.
   let usage: Usage | undefined;
-  const text =
+  // After a pick, the rule to split several topics is left out: the original question still carries them all.
+  const system = (chosen ? SYSTEM.replace(SPLIT_RULE, CHOSEN_RULE) : SYSTEM) + (kit ? FIGURE_RULES : "");
+  const write = (p: string) =>
+    writeReport({ key: `ask:${room.id}`, system, prompt: p, title: "정 훈도에게 묻기", modern: false }, () => {}, (u) => {
+      usage = u;
+    });
+  const first =
     process.env.ASK_MOCK === "1"
       ? !chosen && /그리고|또/.test(q)
         ? "[[여러 주제]]\n- 연애: 그 사람과의 앞날\n- 일: 이직할 때"
         : `[[直答|서두르지 않는 쪽]] 그대의 물음에 한 줄로 아뢰자면, ==서두르지 않는 쪽이 맞사옵니다.==\n\n[[時勢|시험용 까닭]] (시험용 답변, 질문: ${q})${kit ? ` [[圖|${MOCK_FIGS[kit.base.lens.topic]?.[0] ?? "合沖"}]]` : ""}\n\n[[性情|시험용 사람]] 그대는 한번 정하면 끝까지 가는 분이옵니다.${kit ? ` [[圖|${MOCK_FIGS[kit.base.lens.topic]?.[1] ?? "神殺"}]]` : ""}\n\n[[時運|시험용 때]] 입동 지나 마음이 정해지기 쉬운 때이옵니다.${kit ? ` [[圖|${MOCK_FIGS[kit.base.lens.topic]?.[2] ?? "年比"}]]` : ""}\n\n[[一事]] 오늘은 하나만 정해 보시옵소서.\n\n[[메모]]\n- ${kstDate()} ${topic} 질문: ${q}\n${room.memo}`
-      : await writeReport(
-          { key: `ask:${room.id}`, system: kit ? SYSTEM + FIGURE_RULES : SYSTEM, prompt, title: "정 훈도에게 묻기", modern: false },
-          () => {},
-          (u) => {
-            usage = u;
-          },
-        );
+      : await write(prompt);
+  // A topic picked from the offered ones is answered, never split again: once more if he splits anyway, and if he
+  // still does, nothing is saved, so no question is spent (app/ask/actions.ts charges only for a saved answer).
+  const text = chosen && first && splitAgain(first) && process.env.ASK_MOCK !== "1" ? await write(`${prompt}\n\n[다시] 방금 여러 주제로 나누었다. 손님은 이미 '${chosen}' 하나를 골랐다. 나누지 말고 그것 하나만 다섯 단락으로 답한다.`) : first;
   if (!text) return { ok: false, error: "답을 쓰다 끊겼사옵니다. 잠시 뒤 다시 물으시옵소서." };
+  if (chosen && splitAgain(text)) return { ok: false, error: "답서를 제대로 쓰지 못했사옵니다. 질문권은 쓰이지 않았사오니, 고르신 주제 하나만 적어 다시 물어 주시옵소서." };
 
   const now = Date.now();
   // A pick among offered topics shows as the pick, not the whole question again.
