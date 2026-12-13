@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { Pillars } from "@/lib/saju";
 import { RANK_NAME, TRACK, rankLabel, type Office } from "@/lib/byeoseulRanks";
-import { bestRoad, boardOf, doorsAt, nameAt, nextScene, officeAt, sceneOf, start, tierAt, walk, type Board, type Door, type Life, type Scene, type Step, type Tier } from "@/lib/byeoseulSim";
+import { bestRoad, boardOf, doorsAt, EXAM, FIRST, nameAt, nextScene, officeAt, sceneOf, start, tierAt, walk, type Board, type Door, type Life, type Scene, type Step, type Tier } from "@/lib/byeoseulSim";
 import POP from "@/lib/byeoseulPop.json";
 import TrackLink from "./TrackLink";
 import { wordsIn } from "@/lib/byeoseulWords";
@@ -143,7 +143,9 @@ function missesOf(b: Board, l: Life, reached: boolean): Miss[] {
   const first = steps[1] ? sceneOf(steps[1].scene) : undefined;
   const offered = first && doorsAt(b, first).some((d) => d.to === b.own);
   if (exam && first && !offered) {
-    roadMiss.push({ at: 0, title: sceneOf(steps[0].scene)!.title, text: `${josa(exam.label.split(",")[0], "을", "를")} 골랐으나, 그대 사주는 ${b.gwa} 쪽이옵니다.${reached || l.track === b.own ? "" : " 그래서 그대 길에 들어서지 못했사옵니다."}` });
+    // The gates whose first office has a door to this chart's road (문과 for most of its roads, 음서 for some more).
+    const gates = EXAM.doors.filter((d) => FIRST[d.id]?.doors.some((x) => x.to === b.own)).map((d) => d.label.split(",")[0]);
+    roadMiss.push({ at: 0, title: sceneOf(steps[0].scene)!.title, text: `${josa(exam.label.split(",")[0], "을", "를")} 골랐으나, 그대 사주에 맞는 ${TRACK[b.own].name} 길은 ${gates.join(", ")} 쪽에서 열리옵니다.${reached || l.track === b.own ? "" : " 그래서 그 길에 들어서지 못했사옵니다."}` });
   } else if (first && offered && steps[1].track !== b.own) {
     roadMiss.push({ at: 1, title: first.title, text: `${josa(TRACK[steps[1].track].name, "을", "를")} 골랐으나, 그대 사주엔 ${TRACK[b.own].name} 길이 맞았사옵니다.` });
   } else if (steps.length > 2 && l.track !== b.own && !l.fled) {
