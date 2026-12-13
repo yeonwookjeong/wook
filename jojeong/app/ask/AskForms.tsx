@@ -352,23 +352,35 @@ export function AskForm({
   );
 }
 
-// After several topics came in one question: pick the one to answer first. Nothing is spent until then.
-export function ChooseForm({ room, question, topic, choices }: { room: string; question: string; topic: string; choices: string[] }) {
+// After several topics came in one question: pick the one to answer first. Nothing is spent until then. The same
+// writing screen as the question box while he writes (a minute or so), and the person the question was about
+// (`withId`) goes along with the pick.
+export function ChooseForm({ room, question, topic, choices, withId }: { room: string; question: string; topic: string; choices: string[]; withId?: string }) {
   const [state, action, pending] = useActionState<FormState, FormData>(askSafe, { error: null });
+  const [picked, setPicked] = useState("");
   return (
     <div className="mt-2 flex flex-col gap-1.5">
-      {choices.map((c) => (
-        <form key={c} onSubmit={keepValues(action)}>
-          <input type="hidden" name="room" value={room} />
-          <input type="hidden" name="question" value={question} />
-          <input type="hidden" name="topic" value={topic} />
-          <input type="hidden" name="chosen" value={c} />
-          <button type="submit" disabled={pending} className="w-full rounded-xl border-2 border-seal/40 bg-white/70 px-3 py-2 text-left text-sm font-bold disabled:opacity-50">
-            {c}
-          </button>
-        </form>
-      ))}
-      {pending && <p className="text-xs text-ink-soft">정 훈도가 사주를 보는 중…</p>}
+      {!pending &&
+        choices.map((c) => (
+          <form
+            key={c}
+            action={action}
+            onSubmit={(e) => {
+              setPicked(c);
+              keepValues(action)(e);
+            }}
+          >
+            <input type="hidden" name="room" value={room} />
+            <input type="hidden" name="question" value={question} />
+            <input type="hidden" name="topic" value={topic} />
+            <input type="hidden" name="chosen" value={c} />
+            {withId && <input type="hidden" name="with" value={withId} />}
+            <button type="submit" className="w-full rounded-xl border-2 border-seal/40 bg-white/70 px-3 py-2 text-left text-sm font-bold">
+              {c}
+            </button>
+          </form>
+        ))}
+      {pending && <Writing question={`먼저 묻기: ${picked}`} topic={topic} />}
       <ErrorLine error={state.error} />
     </div>
   );
