@@ -1,6 +1,12 @@
 // 벼슬길 교지 카드 (대표님 12/10 "벼슬길 디자인은 해야지"): the ending drawn as a 4:5 image (1080×1350) the player
 // can save or post. Drawn on a canvas in the browser, nothing leaves the page. Fonts are the page's own: the
 // heading face is read from an element styled with it, so the image matches what is on screen.
+//
+// 대표님 12/14 "레퍼런스 찾아서 디자인 다시해": drawn after a real 고신 교지 (경국대전 문무관 4품 이상 고신식):
+// 敎旨, then one line "아무개 爲 품계 관직 者" in hanja, the date, and the great red seal 施命之寶 over the date.
+// The old sheet lies on a dark ground like a piece under museum light, with the reading below it in Korean.
+
+import { officeHanja, rankHanja } from "@/lib/byeoseulHanja";
 
 export type CardInput = {
   name: string;
@@ -16,7 +22,8 @@ export type CardInput = {
 const W = 1080;
 const H = 1350;
 const SEAL = "#b3261e";
-const SOFT = "#62564c";
+const PAPER = "#ecdcb6";
+const INK = "#1b1510";
 
 function headingFont(): string {
   const el = document.createElement("span");
@@ -50,14 +57,6 @@ function lines(ctx: CanvasRenderingContext2D, text: string, width: number): stri
   return out;
 }
 
-// 이/을 after the name, 로/으로 after the office: read on the last Hangul syllable (ㄹ takes 로).
-const has = (w: string) => {
-  const h = [...w].reverse().find((ch) => ch >= "가" && ch <= "힣");
-  return h ? (h.charCodeAt(0) - 0xac00) % 28 : 0;
-};
-const eul = (w: string) => w + (has(w) ? "을" : "를");
-const ro = (w: string) => w + (has(w) && has(w) !== 8 ? "으로" : "로");
-
 // The year as a 간지 and the month and day in 한자 numerals, as a 교지 dates itself.
 const STEM = "甲乙丙丁戊己庚辛壬癸";
 const BRANCH = "子丑寅卯辰巳午未申酉戌亥";
@@ -69,143 +68,222 @@ function dateLine(d: Date): string {
 }
 
 // One column of vertical writing, top to bottom from y, each character centred on x; a space is half a step.
-function column(ctx: CanvasRenderingContext2D, text: string, x: number, y: number, size: number, gap = 1.12): number {
+function column(ctx: CanvasRenderingContext2D, text: string, x: number, y: number, size: number, gap = 1.08): number {
   let at = y;
   for (const ch of text) {
     if (ch === " ") {
       at += size * 0.5;
       continue;
     }
-    ctx.fillText(ch, x, at + size);
+    ctx.fillText(ch, x, at + size * 0.88);
     at += size * gap;
   }
   return at;
 }
-const colLen = (text: string, size: number, gap = 1.12) => [...text].reduce((a, ch) => a + (ch === " " ? size * 0.5 : size * gap), 0);
+const colLen = (text: string, size: number, gap = 1.08) => [...text].reduce((a, ch) => a + (ch === " " ? size * 0.5 : size * gap), 0);
 
-// 대표님 12/12 "실제 교지 스타일로": hanji, the text in vertical columns read right to left (敎旨, then whom it makes
-// what, then the date), and the great red seal 施命之寶 stamped over the date. No frame, no chart.
 export async function drawCard(c: CardInput): Promise<Blob | null> {
   const head = headingFont();
+  const brush = `"HanjaBrush", ${head}`;
   try {
-    await document.fonts.ready;
+    await Promise.all([document.fonts.load(`100px "HanjaBrush"`, "敎旨爲者寶"), document.fonts.ready]);
   } catch {}
   const cv = document.createElement("canvas");
   cv.width = W;
   cv.height = H;
   const ctx = cv.getContext("2d");
   if (!ctx) return null;
-
-  // Hanji: a warm ground, fibres, darker edges and folds.
-  ctx.fillStyle = "#efe2c4";
-  ctx.fillRect(0, 0, W, H);
   let seed = 12;
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  for (let k = 0; k < 2600; k++) {
-    const x = rnd() * W;
-    const y = rnd() * H;
-    const len = 6 + rnd() * 26;
+
+  // The ground: ink-dark, lit from above.
+  ctx.fillStyle = "#16120f";
+  ctx.fillRect(0, 0, W, H);
+  const lamp = ctx.createRadialGradient(W / 2, 430, 60, W / 2, 430, 820);
+  lamp.addColorStop(0, "rgba(120,92,58,0.35)");
+  lamp.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = lamp;
+  ctx.fillRect(0, 0, W, H);
+
+  // The sheet: a little askew, ragged at the edges, with its shadow.
+  const PW = 940;
+  const PH = 860;
+  ctx.save();
+  ctx.translate(W / 2, 70 + PH / 2);
+  ctx.rotate((-0.7 * Math.PI) / 180);
+  ctx.translate(-PW / 2, -PH / 2);
+  const edge = new Path2D();
+  const j = () => (rnd() - 0.5) * 2.4;
+  edge.moveTo(0, 0);
+  for (let x = 10; x <= PW; x += 10) edge.lineTo(x, j());
+  for (let y = 10; y <= PH; y += 10) edge.lineTo(PW + j(), y);
+  for (let x = PW - 10; x >= 0; x -= 10) edge.lineTo(x, PH + j());
+  for (let y = PH - 10; y > 0; y -= 10) edge.lineTo(j(), y);
+  edge.closePath();
+  ctx.save();
+  ctx.shadowColor = "rgba(0,0,0,0.6)";
+  ctx.shadowBlur = 50;
+  ctx.shadowOffsetY = 18;
+  ctx.fillStyle = PAPER;
+  ctx.fill(edge);
+  ctx.restore();
+  ctx.save();
+  ctx.clip(edge);
+  // Fibres.
+  for (let k = 0; k < 2400; k++) {
+    const x = rnd() * PW;
+    const y = rnd() * PH;
+    const len = 6 + rnd() * 24;
     const a = rnd() * Math.PI;
-    ctx.strokeStyle = rnd() < 0.5 ? "rgba(120,92,52,0.07)" : "rgba(255,250,236,0.35)";
-    ctx.lineWidth = 0.6 + rnd() * 1.2;
+    ctx.strokeStyle = rnd() < 0.5 ? "rgba(120,92,52,0.07)" : "rgba(255,250,236,0.3)";
+    ctx.lineWidth = 0.6 + rnd() * 1.1;
     ctx.beginPath();
     ctx.moveTo(x, y);
     ctx.lineTo(x + Math.cos(a) * len, y + Math.sin(a) * len);
     ctx.stroke();
   }
-  const edge = ctx.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, H * 0.75);
-  edge.addColorStop(0, "rgba(120,86,40,0)");
-  edge.addColorStop(1, "rgba(120,86,40,0.28)");
-  ctx.fillStyle = edge;
-  ctx.fillRect(0, 0, W, H);
-  for (const fx of [W * 0.25, W * 0.5, W * 0.75]) {
-    const g = ctx.createLinearGradient(fx - 14, 0, fx + 14, 0);
-    g.addColorStop(0, "rgba(90,64,30,0)");
-    g.addColorStop(0.5, "rgba(90,64,30,0.10)");
-    g.addColorStop(1, "rgba(255,248,230,0)");
+  // Age: foxing spots and darker edges.
+  for (let k = 0; k < 26; k++) {
+    const x = rnd() * PW;
+    const y = rnd() * PH;
+    const r = 6 + rnd() * 34;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, `rgba(140,96,44,${0.08 + rnd() * 0.1})`);
+    g.addColorStop(1, "rgba(140,96,44,0)");
     ctx.fillStyle = g;
-    ctx.fillRect(fx - 14, 0, 28, H);
+    ctx.fillRect(x - r, y - r, r * 2, r * 2);
   }
-
-  ctx.textAlign = "center";
-  ctx.fillStyle = "#1d1712";
-  const top = 110;
-  const room = 1000;
-
-  // 敎旨, large, on the right.
-  ctx.font = `800 170px ${head}`;
-  column(ctx, "敎旨", 900, top, 170, 1.08);
-
-  // Whom, made what: the name and the rank, then the office.
-  // The rank as a 교지 writes it: 從三品, 正三品 堂上.
-  const rankHan = c.rank.replace(/^정/, "正").replace(/^종/, "從").replace(/(\d)품/, (_, d: string) => `${NUM[Number(d)]}品`).replace(" 당상", " 堂上");
-  const l2 = `${eul(c.name)} ${rankHan}`;
-  const l3 = `${ro(c.office)} 삼는다`;
-  let size = 84;
-  while ((colLen(l2, size) > room || colLen(l3, size) > room) && size > 48) size -= 4;
-  ctx.font = `800 ${size}px ${head}`;
-  column(ctx, l2, 730, top + 30, size);
-  column(ctx, l3, 600, top + 30, size);
-
-  // The date, and the seal over it.
-  ctx.font = `700 62px ${head}`;
-  const dl = dateLine(new Date());
-  const dy = top + 300;
-  column(ctx, dl, 430, dy, 62);
-  const sy = dy + colLen(dl, 62) / 2 - 20;
-  ctx.save();
-  ctx.translate(430, sy);
-  ctx.rotate((-3 * Math.PI) / 180);
-  ctx.globalAlpha = 0.82;
-  ctx.globalCompositeOperation = "multiply";
-  const S = 300;
-  ctx.strokeStyle = SEAL;
-  ctx.lineWidth = 16;
-  ctx.strokeRect(-S / 2, -S / 2, S, S);
-  ctx.lineWidth = 5;
-  ctx.strokeRect(-S / 2 + 20, -S / 2 + 20, S - 40, S - 40);
-  ctx.fillStyle = SEAL;
-  ctx.font = `800 104px ${head}`;
-  ctx.textBaseline = "middle";
-  // 施命之寶 read right column first, top to bottom.
-  ctx.fillText("施", 56, -58);
-  ctx.fillText("命", 56, 58);
-  ctx.fillText("之", -56, -58);
-  ctx.fillText("寶", -56, 58);
-  // Worn edges: specks of paper through the ink.
-  ctx.globalCompositeOperation = "source-over";
-  ctx.globalAlpha = 1;
-  ctx.fillStyle = "#efe2c4";
-  for (let k = 0; k < 160; k++) {
-    ctx.globalAlpha = 0.25 + rnd() * 0.5;
+  const age = ctx.createRadialGradient(PW / 2, PH / 2, PH * 0.35, PW / 2, PH / 2, PW * 0.72);
+  age.addColorStop(0, "rgba(120,80,30,0)");
+  age.addColorStop(1, "rgba(120,80,30,0.32)");
+  ctx.fillStyle = age;
+  ctx.fillRect(0, 0, PW, PH);
+  // Folds: the sheet was kept folded in four across and two down.
+  const fold = (x0: number, y0: number, x1: number, y1: number) => {
+    const dx = x0 === x1 ? 2.5 : 0;
+    const dy = y0 === y1 ? 2.5 : 0;
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "rgba(90,62,28,0.16)";
     ctx.beginPath();
-    ctx.arc((rnd() - 0.5) * S, (rnd() - 0.5) * S, 1 + rnd() * 3, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  ctx.restore();
-  ctx.textBaseline = "alphabetic";
+    ctx.moveTo(x0, y0);
+    ctx.lineTo(x1, y1);
+    ctx.stroke();
+    ctx.strokeStyle = "rgba(255,248,228,0.35)";
+    ctx.beginPath();
+    ctx.moveTo(x0 + dx, y0 + dy);
+    ctx.lineTo(x1 + dx, y1 + dy);
+    ctx.stroke();
+  };
+  for (const fx of [PW / 4, PW / 2, (PW * 3) / 4]) fold(fx, 0, fx, PH);
+  fold(0, PH / 2, PW, PH / 2);
 
-  // The game's own lines, small, along the bottom left.
+  // The writing, right to left: 敎旨, the line of the appointment, the date.
+  ctx.textAlign = "center";
+  ctx.fillStyle = INK;
+  const top = 78;
+  ctx.font = `150px ${brush}`;
+  column(ctx, "敎旨", PW - 120, top, 150, 1.02);
+
+  const base = c.office.replace(/ 출신 거상$/, "");
+  const officeH = officeHanja(base) ?? base;
+  const l1 = `${c.name}爲${rankHanja(c.rank)}`;
+  const l2 = `${officeH}者`;
+  const room = PH - top - 70;
+  let size = 96;
+  while ((colLen(l1, size) > room || colLen(l2, size) > room) && size > 50) size -= 4;
+  ctx.font = `${size}px ${brush}`;
+  column(ctx, l1, PW - 330, top + 6, size);
+  column(ctx, l2, PW - 330 - size * 1.35, top + 6, size);
+
+  const dl = dateLine(new Date());
+  const ds = 66;
+  const dx = 210;
+  ctx.font = `${ds}px ${brush}`;
+  column(ctx, dl, dx, top + 30, ds);
+
+  // 施命之寶, square and heavy, pressed over the year and the month; ink shows through it.
+  const sy = top + 30 + ds * 2.2;
+  const S = 300;
+  const seal = document.createElement("canvas");
+  seal.width = S + 20;
+  seal.height = S + 20;
+  const sc = seal.getContext("2d");
+  if (sc) {
+    sc.translate(10 + S / 2, 10 + S / 2);
+    sc.fillStyle = SEAL;
+    sc.strokeStyle = SEAL;
+    sc.lineWidth = 22;
+    sc.strokeRect(-S / 2 + 11, -S / 2 + 11, S - 22, S - 22);
+    sc.font = `800 112px ${head}`;
+    sc.textAlign = "center";
+    sc.textBaseline = "middle";
+    // Read right column first, top to bottom.
+    for (const [ch, x, y] of [["施", 62, -64], ["命", 62, 62], ["之", -62, -64], ["寶", -62, 62]] as const) {
+      sc.fillText(ch, x, y);
+    }
+    // Worn ink: the paper shows through in specks and a few dry patches.
+    sc.globalCompositeOperation = "destination-out";
+    for (let k = 0; k < 420; k++) {
+      sc.globalAlpha = 0.15 + rnd() * 0.5;
+      sc.beginPath();
+      sc.arc((rnd() - 0.5) * S, (rnd() - 0.5) * S, 0.6 + rnd() * 1.8, 0, Math.PI * 2);
+      sc.fill();
+    }
+    sc.globalAlpha = 1;
+    for (let k = 0; k < 4; k++) {
+      const x = (rnd() - 0.5) * S;
+      const y = (rnd() - 0.5) * S;
+      const r = 18 + rnd() * 40;
+      const g = sc.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, "rgba(0,0,0,0.3)");
+      g.addColorStop(1, "rgba(0,0,0,0)");
+      sc.fillStyle = g;
+      sc.fillRect(x - r, y - r, r * 2, r * 2);
+    }
+  }
+  ctx.save();
+  ctx.translate(dx, sy);
+  ctx.rotate((-2.5 * Math.PI) / 180);
+  ctx.globalCompositeOperation = "multiply";
+  ctx.globalAlpha = 0.9;
+  ctx.drawImage(seal, -S / 2 - 10, -S / 2 - 10);
+  ctx.restore();
+  ctx.restore(); // clip
+  ctx.restore(); // sheet
+
+  // The reading, below the sheet, in Korean.
+  const x0 = 90;
+  const maxW = W - x0 * 2;
   ctx.textAlign = "left";
-  ctx.fillStyle = SOFT;
-  ctx.font = `600 34px ${head}`;
-  const x0 = 80;
-  let y = 1135;
-  for (const t of lines(ctx, c.fate, 330).slice(0, 2)) {
+  ctx.fillStyle = "#c2a36b";
+  ctx.font = `700 32px ${head}`;
+  ctx.fillText(`${c.name}의 마지막 벼슬`, x0, 1020);
+  ctx.fillStyle = "#f4ead6";
+  let big = 70;
+  const title = `${c.rank} ${c.office}`;
+  ctx.font = `800 ${big}px ${head}`;
+  while (ctx.measureText(title).width > maxW && big > 44) ctx.font = `800 ${(big -= 4)}px ${head}`;
+  ctx.fillText(title, x0, 1038 + big);
+  let y = 1038 + big + 58;
+  ctx.fillStyle = "#c9bca6";
+  ctx.font = `600 32px ${head}`;
+  for (const t of lines(ctx, c.fate, maxW).slice(0, 1)) {
     ctx.fillText(t, x0, y);
-    y += 46;
+    y += 50;
   }
   if (c.share) {
-    ctx.font = `600 30px ${head}`;
-    ctx.fillText(c.shareRank.replace(/,$/, ""), x0, y + 6);
-    ctx.fillStyle = SEAL;
-    ctx.font = `800 34px ${head}`;
-    ctx.fillText(c.share, x0, y + 50);
+    const lead = `${c.shareRank.replace(/,$/, "")} `;
+    ctx.fillText(lead, x0, y);
+    const w = ctx.measureText(lead).width;
+    ctx.fillStyle = "#ec6a52";
+    ctx.font = `800 36px ${head}`;
+    ctx.fillText(c.share, x0 + w, y);
   }
+  ctx.fillStyle = "#8a7d6c";
+  ctx.font = `600 26px ${head}`;
+  ctx.fillText("훈도사주", x0, H - 56);
   ctx.textAlign = "right";
-  ctx.fillStyle = SOFT;
-  ctx.font = `600 28px ${head}`;
-  ctx.fillText("벼슬길  hundosaju.com/byeoseul", W - 70, H - 60);
+  ctx.fillText("벼슬길  hundosaju.com/byeoseul", W - x0, H - 56);
 
   return new Promise((res) => cv.toBlob((b) => res(b), "image/png"));
 }
