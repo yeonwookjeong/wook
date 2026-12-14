@@ -129,33 +129,50 @@ export async function drawCard(c: CardInput): Promise<Blob | null> {
   ctx.restore();
   ctx.save();
   ctx.clip(edge);
-  // Fibres.
-  for (let k = 0; k < 2400; k++) {
-    const x = rnd() * PW;
-    const y = rnd() * PH;
-    const len = 6 + rnd() * 24;
-    const a = rnd() * Math.PI;
-    ctx.strokeStyle = rnd() < 0.5 ? "rgba(120,92,52,0.07)" : "rgba(255,250,236,0.3)";
-    ctx.lineWidth = 0.6 + rnd() * 1.1;
-    ctx.beginPath();
-    ctx.moveTo(x, y);
-    ctx.lineTo(x + Math.cos(a) * len, y + Math.sin(a) * len);
-    ctx.stroke();
+  // The paper: fine even grain, a few long faint fibres, soft mottling. Kept quiet so the writing leads.
+  const pc = document.createElement("canvas");
+  pc.width = PW;
+  pc.height = PH;
+  const pg = pc.getContext("2d");
+  if (pg) {
+    pg.fillStyle = PAPER;
+    pg.fillRect(0, 0, PW, PH);
+    const grain = pg.getImageData(0, 0, PW, PH);
+    const px = grain.data;
+    for (let i = 0; i < px.length; i += 4) {
+      const n = (rnd() - 0.5) * 14;
+      px[i] += n;
+      px[i + 1] += n;
+      px[i + 2] += n * 0.8;
+    }
+    pg.putImageData(grain, 0, 0);
+    ctx.drawImage(pc, 0, 0);
   }
-  // Age: foxing spots and darker edges.
-  for (let k = 0; k < 26; k++) {
+  for (let k = 0; k < 10; k++) {
     const x = rnd() * PW;
     const y = rnd() * PH;
-    const r = 6 + rnd() * 34;
+    const r = 120 + rnd() * 220;
     const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-    g.addColorStop(0, `rgba(140,96,44,${0.08 + rnd() * 0.1})`);
-    g.addColorStop(1, "rgba(140,96,44,0)");
+    g.addColorStop(0, `rgba(150,110,60,${0.03 + rnd() * 0.04})`);
+    g.addColorStop(1, "rgba(150,110,60,0)");
     ctx.fillStyle = g;
     ctx.fillRect(x - r, y - r, r * 2, r * 2);
   }
-  const age = ctx.createRadialGradient(PW / 2, PH / 2, PH * 0.35, PW / 2, PH / 2, PW * 0.72);
+  for (let k = 0; k < 420; k++) {
+    const x = rnd() * PW;
+    const y = rnd() * PH;
+    const len = 14 + rnd() * 40;
+    const a = rnd() * Math.PI;
+    ctx.strokeStyle = rnd() < 0.5 ? "rgba(120,92,52,0.05)" : "rgba(255,250,236,0.22)";
+    ctx.lineWidth = 0.5 + rnd() * 0.6;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.quadraticCurveTo(x + Math.cos(a + 0.4) * len * 0.5, y + Math.sin(a + 0.4) * len * 0.5, x + Math.cos(a) * len, y + Math.sin(a) * len);
+    ctx.stroke();
+  }
+  const age = ctx.createRadialGradient(PW / 2, PH / 2, PH * 0.4, PW / 2, PH / 2, PW * 0.75);
   age.addColorStop(0, "rgba(120,80,30,0)");
-  age.addColorStop(1, "rgba(120,80,30,0.32)");
+  age.addColorStop(1, "rgba(120,80,30,0.26)");
   ctx.fillStyle = age;
   ctx.fillRect(0, 0, PW, PH);
   // Folds: the sheet was kept folded in four across and two down.
@@ -197,13 +214,13 @@ export async function drawCard(c: CardInput): Promise<Blob | null> {
 
   const dl = dateLine(new Date());
   const ds = 66;
-  const dx = 210;
+  const dx = 340;
   ctx.font = `${ds}px ${brush}`;
   column(ctx, dl, dx, top + 30, ds);
 
-  // 施命之寶, square and heavy, pressed over the year and the month; ink shows through it.
-  const sy = top + 30 + ds * 2.2;
-  const S = 300;
+  // 施命之寶, square and heavy, beside the date (대표님 12/14: no writing under it).
+  const S = 236;
+  const sy = top + 30 + ds * 2.4;
   const seal = document.createElement("canvas");
   seal.width = S + 20;
   seal.height = S + 20;
@@ -212,18 +229,18 @@ export async function drawCard(c: CardInput): Promise<Blob | null> {
     sc.translate(10 + S / 2, 10 + S / 2);
     sc.fillStyle = SEAL;
     sc.strokeStyle = SEAL;
-    sc.lineWidth = 22;
-    sc.strokeRect(-S / 2 + 11, -S / 2 + 11, S - 22, S - 22);
-    sc.font = `800 112px ${head}`;
+    sc.lineWidth = 18;
+    sc.strokeRect(-S / 2 + 9, -S / 2 + 9, S - 18, S - 18);
+    sc.font = `800 88px ${head}`;
     sc.textAlign = "center";
     sc.textBaseline = "middle";
     // Read right column first, top to bottom.
-    for (const [ch, x, y] of [["施", 62, -64], ["命", 62, 62], ["之", -62, -64], ["寶", -62, 62]] as const) {
+    for (const [ch, x, y] of [["施", 49, -50], ["命", 49, 48], ["之", -49, -50], ["寶", -49, 48]] as const) {
       sc.fillText(ch, x, y);
     }
     // Worn ink: the paper shows through in specks and a few dry patches.
     sc.globalCompositeOperation = "destination-out";
-    for (let k = 0; k < 420; k++) {
+    for (let k = 0; k < 300; k++) {
       sc.globalAlpha = 0.15 + rnd() * 0.5;
       sc.beginPath();
       sc.arc((rnd() - 0.5) * S, (rnd() - 0.5) * S, 0.6 + rnd() * 1.8, 0, Math.PI * 2);
@@ -242,7 +259,7 @@ export async function drawCard(c: CardInput): Promise<Blob | null> {
     }
   }
   ctx.save();
-  ctx.translate(dx, sy);
+  ctx.translate(dx - ds / 2 - 36 - S / 2, sy);
   ctx.rotate((-2.5 * Math.PI) / 180);
   ctx.globalCompositeOperation = "multiply";
   ctx.globalAlpha = 0.9;
