@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   title: { default: "Hundo · Korean names and saju", template: "%s · Hundo" },
   description: "A Korean name chosen from the eight characters of your birth, by Hundo, a scholar of fate from Joseon's royal observatory.",
   alternates: { languages: { ko: "/", en: "/en", ja: "/ja" } },
+  // Out of search for now (2026-12-14, AdSense 'low value' review): short translated pages pulled the site down.
+  // The pages stay open by link; back in once each has the depth of the Korean ones.
+  robots: { index: false, follow: true },
 };
 
 export default function EnLayout({ children }: LayoutProps<"/en">) {

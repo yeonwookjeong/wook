@@ -4,6 +4,8 @@ import { STEPS } from "@/lib/nextStep";
 import AdSlot from "@/components/AdSlot";
 import { readMe } from "@/lib/me";
 import { samjaeOf, TTI } from "@/lib/samjae";
+import PageGuide from "@/components/PageGuide";
+import { SAMJAE_GUIDE } from "@/lib/pageGuides";
 
 const YEAR = 2026;
 
@@ -87,6 +89,7 @@ export default async function SamjaePage() {
       </section>
       <NextStep from="samjae" steps={STEPS.samjae(YEAR)} />
       <AdSlot />
+      <PageGuide guide={SAMJAE_GUIDE} />
     </>
   );
 }

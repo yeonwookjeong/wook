@@ -6,6 +6,8 @@ import { STEPS } from "@/lib/nextStep";
 import { thisYear } from "@/lib/yeonun";
 import { monthPillarNow, rankMonth, type IljuMonth } from "@/lib/iljuRank";
 import { readMe } from "@/lib/me";
+import PageGuide from "@/components/PageGuide";
+import { RANKING_GUIDE } from "@/lib/pageGuides";
 
 export const metadata: Metadata = {
   title: "이달의 일주 랭킹",
@@ -134,6 +136,7 @@ export default async function RankingPage() {
       </section>
 
       <AdSlot />
+      <PageGuide guide={RANKING_GUIDE} />
     </>
   );
 }

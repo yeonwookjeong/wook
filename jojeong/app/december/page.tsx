@@ -7,6 +7,8 @@ import { josa } from "@/lib/josa";
 import { readMe } from "@/lib/me";
 import { monthRead, type MonthDay } from "@/lib/monthDays";
 import { STEPS } from "@/lib/nextStep";
+import PageGuide from "@/components/PageGuide";
+import { DECEMBER_GUIDE } from "@/lib/pageGuides";
 
 export const dynamic = "force-dynamic";
 
@@ -128,6 +130,7 @@ export default async function DecemberPage({ searchParams }: { searchParams: Pro
       )}
       <NextStep from="december" steps={STEPS.december()} />
       <AdSlot />
+      <PageGuide guide={DECEMBER_GUIDE} />
     </>
   );
 }

@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: { default: "訓導サジュ · 韓国の四柱推命", template: "%s · 訓導サジュ" },
   description: "韓国の四柱推命「サジュ」を、朝鮮王朝の観象監の学者・訓導がやさしい日本語で読み解きます。",
   alternates: { languages: { ko: "/", en: "/en", ja: "/ja" } },
+  // Out of search for now (2026-12-14, AdSense 'low value' review): short translated pages pulled the site down.
+  // The pages stay open by link; back in once each has the depth of the Korean ones.
+  robots: { index: false, follow: true },
 };
 
 export default function JaLayout({ children }: LayoutProps<"/ja">) {

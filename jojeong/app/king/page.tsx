@@ -10,6 +10,8 @@ import Hero from "@/components/Hero";
 import Hundo from "@/components/Hundo";
 import CourtBoard, { type BoardSeat } from "@/components/CourtBoard";
 import { ownedCourts } from "@/lib/load";
+import PageGuide from "@/components/PageGuide";
+import { KING_GUIDE } from "@/lib/pageGuides";
 
 // A made-up court for the landing: most seats taken, two still open, one 간신 caught.
 const EXAMPLE: BoardSeat[] = [
@@ -125,6 +127,7 @@ export default async function KingHome() {
       </section>
 
       <AdSlot />
+      <PageGuide guide={KING_GUIDE} />
     </>
   );
 }

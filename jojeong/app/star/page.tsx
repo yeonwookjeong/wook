@@ -9,6 +9,8 @@ import { readMe } from "@/lib/me";
 import { pricingNow } from "@/lib/pricing";
 import { basePrice, priceFor } from "@/lib/products";
 import { BRANCHES, STEMS, STEMS_KO, BRANCHES_KO } from "@/lib/saju";
+import PageGuide from "@/components/PageGuide";
+import { STAR_GUIDE } from "@/lib/pageGuides";
 
 export const dynamic = "force-dynamic";
 
@@ -76,6 +78,7 @@ export default async function StarPage() {
           <MeForm next="/star" noGender submit="유명인 찾아보기" />
         </section>
       )}
+      <PageGuide guide={STAR_GUIDE} />
       <p className="mt-10 text-center text-[11.5px] leading-relaxed text-ink-soft/80">
         유명인의 생일은 위키데이터와 위키백과의 공개 자료이옵니다. 역사 인물은 실록과 위키백과에 남은 생일로, 음력 생일은 음력 그대로 셈하였사옵니다. 태어난 시가 알려지지 않아 여섯 글자로만 보았고, 재미로 보는 궁합이옵니다.
         <br />

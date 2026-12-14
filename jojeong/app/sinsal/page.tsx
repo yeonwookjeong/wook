@@ -17,6 +17,8 @@ import { samePerson } from "@/lib/pairToken";
 import { STEPS } from "@/lib/nextStep";
 import { openPerson, sealPerson } from "@/lib/shareToken";
 import { placesOf, rareText, sinsalOf } from "@/lib/sinsal";
+import PageGuide from "@/components/PageGuide";
+import { SINSAL_GUIDE } from "@/lib/pageGuides";
 
 export const metadata: Metadata = {
   title: "신살 유형 테스트, 나는 어떤 살의 사람일까",
@@ -92,6 +94,7 @@ export default async function SinsalPage({ searchParams }: PageProps<"/sinsal">)
 
       <NextStep from="sinsal" steps={STEPS.sinsal()} />
       <AdSlot />
+      <PageGuide guide={SINSAL_GUIDE} />
     </>
   );
 }
