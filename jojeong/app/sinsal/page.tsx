@@ -41,6 +41,8 @@ export default async function SinsalPage({ searchParams }: PageProps<"/sinsal">)
       <SinsalNight>
         <TrackOnce e="sinsal_open" />
         <SinsalStart next={fromFriend ? `/sinsal?f=${f}` : "/sinsal"} />
+        {/* First visitors and search engines land here, before any birth date. */}
+        <PageGuide guide={SINSAL_GUIDE} />
       </SinsalNight>
     );
 
