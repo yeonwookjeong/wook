@@ -11,6 +11,18 @@ export const metadata: Metadata = {
 // `tag`: what kind of news, beside the date. `go`: where to try it, under the items (대표님 12/03: 가독성).
 const NEWS: { date: string; title: string; items: string[]; ask?: boolean; tag: string; go: { href: string; label: string } }[] = [
   {
+    date: "2026년 12월 12일",
+    tag: "새 무료",
+    go: { href: "/byeoseul", label: "벼슬길 걸어 보기" },
+    title: "새 무료 놀이, 내 사주 벼슬길",
+    items: [
+      "조선에 태어났다면 벼슬길에서 어디까지 올랐을까요. 과거장부터 마지막 물음까지 갈림길 아홉 번, 문은 매번 넷이에요.",
+      "같은 문을 골라도 사주에 따라 잘 풀리기도, 역풍을 맞기도 해요. 종9품 참봉부터 정1품 영의정까지 진짜 조선 관직으로 올라가요.",
+      "끝까지 가면 그대 사주와 어긋난 선택이 무엇이었는지, 그대 사주로 오를 수 있던 자리가 어디인지 알려 드려요.",
+      "결과는 교지 이미지로 저장하거나 친구에게 보낼 수 있어요.",
+    ],
+  },
+  {
     date: "2026년 12월 2일",
     tag: "새 무료",
     go: { href: "/star", label: "나와 같은 일주 유명인 찾기" },
