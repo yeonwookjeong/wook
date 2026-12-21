@@ -7,10 +7,14 @@ export default function OrderLink({
   id,
   others = [],
   gift = false,
+  setTitle,
+  setSize,
 }: {
   id: string;
   gift?: boolean;
   others?: { href: string; title: string }[];
+  setTitle?: string;
+  setSize?: number;
 }) {
   const [copied, setCopied] = useState(false);
   const path = `/r/${id}`;
@@ -35,6 +39,22 @@ export default function OrderLink({
   }
   return (
     <div className="mt-4 rounded-2xl border border-gold/40 bg-gold/10 px-4 py-4 text-[13px]">
+      {/* A set opens every report in it, but the buyer lands on one: the rest go first, as buttons, or they look locked. */}
+      {others.length > 0 && (
+        <div className="mb-3 border-b border-gold/30 pb-3">
+          <b className="block text-[14px] text-seal">
+            {setTitle ?? "세트"} 보고서 {setSize ?? others.length + 1}종이 모두 열려 있어요
+          </b>
+          <span className="block text-[12px] text-ink-soft">지금 보시는 것 말고도 아래 보고서를 바로 열어 보세요.</span>
+          <div className="mt-2 grid grid-cols-2 gap-2">
+            {others.map((o) => (
+              <a key={o.href} href={o.href} className="rounded-xl border border-seal/40 bg-white/70 px-3 py-2.5 text-center text-[13px] font-bold text-seal">
+                {o.title} →
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
       <p className="leading-snug">
         <b className="block text-gold">{gift ? "선물 받은 보고서예요" : "결제한 보고서예요"}</b>
         <span className="text-ink-soft">
@@ -53,20 +73,6 @@ export default function OrderLink({
       {!gift && (
         <p className="mt-2 text-[11.5px] leading-relaxed text-ink-soft">
           이 브라우저에서는 맨 위 <b className="text-ink">내 보고서</b>에서도 열려요. 인스타, 스레드 안에서 결제하셨다면 꼭 보내 두세요.
-        </p>
-      )}
-      {others.length > 0 && (
-        <p className="mt-2 border-t border-gold/30 pt-2 text-[12px]">
-          <span className="text-ink-soft">세트의 다른 보고서 </span>
-          {others.map((o) => (
-            <a
-              key={o.href}
-              href={o.href}
-              className="mr-2 font-bold text-seal underline"
-            >
-              {o.title}
-            </a>
-          ))}
         </p>
       )}
     </div>
