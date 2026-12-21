@@ -80,7 +80,7 @@ export default async function MyReportsPage({ searchParams }: { searchParams: Pr
                 {o.bundle && o.bundle.length > 1 && (
                   <div className="mt-1.5 grid grid-cols-2 gap-1.5">
                     {o.bundle.map((id) => (
-                      <Link key={id} href={`/reports/${id}?order=${o.id}`} className="doc-paper px-3 py-2.5 text-center text-[13px] font-bold text-seal">
+                      <Link key={id} href={`/reports/${id}?order=${o.id}`} className="rounded-xl border border-seal/40 bg-white/70 px-3 py-2.5 text-center text-[13px] font-bold text-seal">
                         {productById(id)?.title ?? id} →
                       </Link>
                     ))}
