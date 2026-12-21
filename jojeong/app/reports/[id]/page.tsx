@@ -47,7 +47,7 @@ import { newYearOf, newYearProduct, sajuYear, thisYear, yearDetail, yearOf, year
 import { josa } from "@/lib/josa";
 import { hanjaKo } from "@/lib/saju";
 import { ownedCourts } from "@/lib/load";
-import { ADULT_ONLY, basePrice, FIXED_RELATION, FREE_LOCK, priceFor, isAdult, isOpen, isPair, PRICE, productById, saleLabel, saleNow, YEONUN_PAST_TOC, type Product, type ProductId } from "@/lib/products";
+import { ADULT_ONLY, basePrice, FIXED_RELATION, FREE_LOCK, priceFor, isAdult, isOpen, isPair, PRICE, productById, saleLabel, saleNow, SETS, YEONUN_PAST_TOC, type Product, type ProductId } from "@/lib/products";
 import { chaptersFor, chaptersForRel, isV8, REPORT_SPECS, yearChaptersFor } from "@/lib/reportPrompts";
 import { pricingNow } from "@/lib/pricing";
 import { homeReviews } from "@/lib/feedback";
@@ -84,6 +84,18 @@ import { bestDays, KINDS, OFFERED, parseSearch, pickDays, searchDay, startMonths
 import { yearReading } from "@/lib/yearly";
 
 
+
+// A set's other reports, each opened by the same order, for the box above the report (components/OrderLink.tsx).
+function setLinks(o: Pick<Order, "id" | "set" | "bundle"> | null | undefined, self: string) {
+  if (!o?.id || !o.bundle) return {};
+  const others = o.bundle
+    .filter((id) => id !== self)
+    .flatMap((id) => {
+      const p = productById(id);
+      return p ? [{ href: `/reports/${id}?order=${o.id}`, title: p.title }] : [];
+    });
+  return { others, setTitle: o.set ? SETS[o.set]?.title : undefined, setSize: o.bundle.length };
+}
 
 export async function generateMetadata({ params }: PageProps<"/reports/[id]">): Promise<Metadata> {
   const product = productById((await params).id);
@@ -264,7 +276,7 @@ async function OpenReport({
     return (
       <>
         <Header product={product} subjectName={b ? `${a.name}님과 ${b.name}님` : `${a.name}님`} />
-        {unlock?.id && <OrderLink id={unlock.id} />}
+        {unlock?.id && <OrderLink id={unlock.id} {...setLinks(unlock, product.id)} />}
         {r2(unlock) && (
           <>
             <Jump gift={unlock!.gift} title={`택일, ${KINDS[found.kind].title}`} chapters={chaptersFor(product.id, true).length} />
@@ -374,7 +386,7 @@ async function OpenReport({
           />
         ) : (
           <>
-            {unlock?.id && <OrderLink id={unlock.id} />}
+            {unlock?.id && <OrderLink id={unlock.id} {...setLinks(unlock, product.id)} />}
             {r2(unlock) && <Jump gift={unlock!.gift} title={product.title} chapters={chaptersFor(product.id, true).length} />}
             {unlock ? (
               <div id="report-start" className="scroll-mt-4">
@@ -833,7 +845,7 @@ async function OpenReport({
     return (
       <>
         <Header product={y === newYear ? newYearProduct(product, y) : product} subjectName={`${name}님`} />
-        {unlock?.id && <OrderLink id={unlock.id} />}
+        {unlock?.id && <OrderLink id={unlock.id} {...setLinks(unlock, product.id)} />}
         {r2(unlock) && (
           <>
             <Jump gift={unlock!.gift} title={y === newYear ? `${y} 신년운세` : `${y}년 운세`} chapters={yearChapters.length} />
@@ -1014,9 +1026,7 @@ async function OpenReport({
           <OrderLink
             id={unlock.id}
             gift={!!unlock.gift}
-            others={(unlock.bundle ?? [])
-              .filter((id) => id !== product.id)
-              .map((id) => ({ href: `/reports/${id}?order=${unlock.id}`, title: productById(id)!.title }))}
+            {...setLinks(unlock, product.id)}
           />
           {analysis(true)}
           {!intro && chartFold}
@@ -1041,9 +1051,7 @@ async function OpenReport({
           <OrderLink
             id={unlock.id}
             gift={!!unlock.gift}
-            others={(unlock.bundle ?? [])
-              .filter((id) => id !== product.id)
-              .map((id) => ({ href: `/reports/${id}?order=${unlock.id}`, title: productById(id)!.title }))}
+            {...setLinks(unlock, product.id)}
           />
         )}
         <Jump gift={unlock.gift} title={product.title} chapters={chapters} />

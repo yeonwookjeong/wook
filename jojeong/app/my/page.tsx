@@ -70,13 +70,22 @@ export default async function MyReportsPage({ searchParams }: { searchParams: Pr
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block font-myeongjo text-lg font-extrabold">{o.set ? SETS[o.set].title : p?.title}</span>
-                    {o.bundle && <span className="block text-[12px] text-seal">{o.bundle.map((id) => productById(id)?.title).join(", ")}</span>}
                     <span className="block text-[13px] text-ink-soft">
                       {o.who}, {new Date(o.paidAt ?? o.createdAt).toLocaleDateString("ko-KR", { timeZone: "Asia/Seoul" })}
                     </span>
                   </span>
                   <span className="text-seal">→</span>
                 </Link>
+                {/* A set: every report in it gets its own button, since the card's link opens only the first. */}
+                {o.bundle && o.bundle.length > 1 && (
+                  <div className="mt-1.5 grid grid-cols-2 gap-1.5">
+                    {o.bundle.map((id) => (
+                      <Link key={id} href={`/reports/${id}?order=${o.id}`} className="rounded-xl border border-seal/40 bg-white/70 px-3 py-2.5 text-center text-[13px] font-bold text-seal">
+                        {productById(id)?.title ?? id} →
+                      </Link>
+                    ))}
+                  </div>
+                )}
               </li>
             );
           })}
