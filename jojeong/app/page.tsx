@@ -45,6 +45,7 @@ const FREE: FreeTile[] = [
   { href: "/king", hanja: "王", title: "왕이 될 사주", line: "친구를 불러 내 조정을 꾸리는 놀이", tag: "친구와" },
   { href: "/reports/sinbun", hanja: "身分", title: "조선 신분 감정", line: "조선에 태어났다면 어떤 신분이었을까", tag: "혼자" },
   { href: "/sinsal", hanja: "神煞", title: "신살 유형 테스트", line: "나는 20가지 살 유형 중 무엇일까", tag: "친구와" },
+  { href: "/byeoseul", hanja: "官路", title: "내 사주 벼슬길", line: "갈림길 아홉 번, 조선에서 어디까지 오를까", tag: "혼자" },
   { href: "/star", hanja: "同柱", title: "같은 일주 유명인", line: "나와 같은 날 기둥으로 태어난 유명인과 역사 인물", tag: "혼자" },
 ];
 
