@@ -230,7 +230,11 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
                     {o.test ? "테스트" : "테스트?"}
                   </button>
                 </form>
-                <Link href={`/r/${o.id}`} className="shrink-0 text-seal">
+                {/* 질문권 has no report to open: its arrow goes to the buyer's 질문권 내역. */}
+                <Link
+                  href={o.credits && o.member ? `/admin?t=people&mq=${encodeURIComponent(o.member)}#members` : `/r/${o.id}`}
+                  className="shrink-0 text-seal"
+                >
                   →
                 </Link>
               </li>
