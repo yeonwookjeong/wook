@@ -1,0 +1,203 @@
+<!doctype html><meta charset=utf-8><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type=module>
+// 리벳 장면 실사풍 시험 (5초). at(t): 연필 선 공사장 → 리벳이 박히는 자리부터 실사 3D로 번진다.
+import * as T from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
+import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {Sky} from 'three/addons/objects/Sky.js';
+
+const Q=new URLSearchParams(location.search),W=+(Q.get('w')||1080),H=Math.round(W*16/9);
+let sd=11;const R=()=>{sd=(sd*1664525+1013904223)>>>0;return sd/4294967296},rr=(a,b)=>a+(b-a)*R(),V=(x,y,z)=>new T.Vector3(x,y,z);
+const cl=x=>Math.min(1,Math.max(0,x)),ss=(a,b,x)=>{const u=cl((x-a)/(b-a));return u*u*(3-2*u)},lp=(a,b,u)=>a+(b-a)*u;
+
+const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+r.setSize(W,H,false);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;
+r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.0;document.body.append(r.domElement);
+const S=new T.Scene(),cam=new T.PerspectiveCamera(38,W/H,.05,9000);
+
+/* ---------- 하늘과 빛: 낮은 해, 옅은 안개 ---------- */
+const sunDir=new T.Vector3().setFromSphericalCoords(1,T.MathUtils.degToRad(90-11),T.MathUtils.degToRad(-128));
+const sky=new Sky();sky.scale.setScalar(8000);const su=sky.material.uniforms;
+su.turbidity.value=7;su.rayleigh.value=1.6;su.mieCoefficient.value=.006;su.mieDirectionalG.value=.82;su.sunPosition.value.copy(sunDir);S.add(sky);
+{const pm=new T.PMREMGenerator(r),sc=new T.Scene(),s2=new Sky();s2.scale.setScalar(8000);Object.assign(s2.material.uniforms.sunPosition.value,sunDir);
+ for(const k of['turbidity','rayleigh','mieCoefficient','mieDirectionalG'])s2.material.uniforms[k].value=su[k].value;sc.add(s2);S.environment=pm.fromScene(sc).texture;S.environmentIntensity=.4}
+S.fog=new T.Fog('#b9b4ad',120,2600);
+const sun=new T.DirectionalLight('#ffc98f',4.2);sun.position.copy(sunDir).multiplyScalar(300);sun.castShadow=true;
+sun.shadow.mapSize.set(4096,4096);Object.assign(sun.shadow.camera,{left:-70,right:70,top:70,bottom:-70,near:10,far:900});sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;sun.shadow.radius=6;
+S.add(sun,sun.target);S.add(new T.HemisphereLight('#a9b8cc','#5d5348',.35));
+
+/* ---------- 표면 질감: 얼룩·거친 철 (캔버스 노이즈) ---------- */
+function noiseTex(n,f,base,amp,seed=1){const c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d'),im=g.createImageData(n,n);
+ const h=(x,y)=>{let s=Math.sin(x*127.1+y*311.7+seed*74.7)*43758.5453;return s-Math.floor(s)};
+ const vn=(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);const w=k=>((k%n)+n)%n;return lp(lp(h(w(xi),w(yi)),h(w(xi+1),w(yi)),u),lp(h(w(xi),w(yi+1)),h(w(xi+1),w(yi+1)),u),v)};
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){let v=0,a=1,fr=f/n,t=0;for(let o=0;o<5;o++){v+=vn(x*fr*n/ n*(f)*(1<<o)/f,y*(f)*(1<<o)/n)*a;t+=a;a*=.5}v/=t;const i=(y*n+x)*4;for(let k=0;k<3;k++)im.data[i+k]=cl((base[k]+(v-.5)*amp[k])/255)*255;im.data[i+3]=255}
+ g.putImageData(im,0,0);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;return t}
+const steelC=noiseTex(512,24,[92,88,84],[70,60,55],2);steelC.colorSpace=T.SRGBColorSpace;
+const steelR=noiseTex(512,30,[190,190,190],[110,110,110],5);
+const steel=new T.MeshStandardMaterial({map:steelC,roughnessMap:steelR,roughness:1,metalness:.55,color:'#c9c4bd'});
+const rust=noiseTex(256,16,[112,78,58],[60,40,30],9);rust.colorSpace=T.SRGBColorSpace;
+const steelOld=new T.MeshStandardMaterial({map:rust,roughness:.9,metalness:.3});
+const wood=new T.MeshStandardMaterial({map:(()=>{const t=noiseTex(256,10,[128,104,78],[60,48,36],3);t.colorSpace=T.SRGBColorSpace;t.repeat.set(4,.4);return t})(),roughness:.95});
+const pipe=new T.MeshStandardMaterial({color:'#6f6a64',roughness:.6,metalness:.6});
+const cloth=['#5d6466','#6b6150','#4d5560','#776b58'].map(c=>new T.MeshStandardMaterial({color:c,roughness:1}));
+const skin=new T.MeshStandardMaterial({color:'#a77b5e',roughness:.75});
+const ground=new T.MeshStandardMaterial({map:(()=>{const t=noiseTex(512,20,[118,110,98],[50,45,40],7);t.colorSpace=T.SRGBColorSpace;t.repeat.set(30,30);return t})(),roughness:1});
+
+/* ---------- 탑 다리: ㄱ자 형강 + 이음판 + 리벳 ---------- */
+const Lg=(a,t)=>{const s=new T.Shape();s.moveTo(0,0);s.lineTo(a,0);s.lineTo(a,t);s.lineTo(t,t);s.lineTo(t,a);s.lineTo(0,a);s.closePath();return s};
+const geoCache={};const Lgeo=(a,t)=>geoCache[a+'_'+t]||(geoCache[a+'_'+t]=new T.ExtrudeGeometry(Lg(a,t),{depth:1,bevelEnabled:false}));
+const tmpO=new T.Object3D();
+function angle(a,b,size,th,roll,mat=steel,par=S){const g=Lgeo(size,th),m=new T.Mesh(g,mat);m.position.copy(a);m.lookAt(b);m.rotateZ(roll);m.translateX(-size/2);m.translateY(-size/2);m.scale.z=a.distanceTo(b);m.castShadow=m.receiveShadow=true;par.add(m);return m}
+const rivetGeo=new T.SphereGeometry(.028,12,8,0,Math.PI*2,0,Math.PI/2);const rivets=[];
+function plate(c,n,w,h,par=S){const m=new T.Mesh(new T.BoxGeometry(w,h,.018),steel);m.position.copy(c);m.lookAt(c.clone().add(n));m.castShadow=m.receiveShadow=true;par.add(m);
+ const q=m.quaternion;for(let i=0;i<4;i++)for(let j=0;j<4;j++){const p=V((i-1.5)*w/5,(j-1.5)*h/5,.009).applyQuaternion(q).add(c);rivets.push([p,q.clone()])}return m}
+// 주인공 다리: 기둥 4개(각 형강 2개 맞댐) + 수평재 + X 가새, 노드마다 이음판
+const LEG=new T.Group();S.add(LEG);
+const legBase=V(0,0,0),lean=V(.22,1,.22).normalize();
+function legSection(y0,y1,w,detail){
+ const P=(y,sx,sz)=>legBase.clone().addScaledVector(lean,y).add(V(sx*w(y)/2,0,sz*w(y)/2));
+ const C=[[1,1],[-1,1],[-1,-1],[1,-1]];
+ for(const[sx,sz]of C){angle(P(y0,sx,sz),P(y1,sx,sz),.42,.035,0,steel,LEG);angle(P(y0,sx,sz),P(y1,sx,sz),.42,.035,Math.PI,steel,LEG)}
+ for(let y=y0;y<=y1+.01;y+=detail){for(let k=0;k<4;k++){const[a,b]=[C[k],C[(k+1)%4]];const p0=P(y,...a),p1=P(y,...b);angle(p0,p1,.22,.022,0,steel,LEG);
+  if(y+detail<=y1+.01){const q0=P(y+detail,...a),q1=P(y+detail,...b);angle(p0,q1,.18,.02,0,steel,LEG);angle(p1,q0,.18,.02,Math.PI/2,steel,LEG)}
+  const mid=p0.clone(),nrm=V(a[0]+b[0],0,a[1]+b[1]).normalize();plate(mid.addScaledVector(nrm,.25),nrm,1.1,1.1,LEG)}}
+ return P}
+const P=legSection(0,62,y=>lp(9,6.2,y/62),5.2);
+
+/* 나머지 세 다리와 위쪽(공사 중): 멀리 있으니 단순 격자 */
+function farLeg(base,dir,h,w0,w1,step){const g=new T.Group();S.add(g);const Pf=(y,sx,sz)=>base.clone().addScaledVector(dir,y).add(V(sx*lp(w0,w1,y/h)/2,0,sz*lp(w0,w1,y/h)/2));const C=[[1,1],[-1,1],[-1,-1],[1,-1]];
+ for(const c of C)angle(Pf(0,...c),Pf(h,...c),.5,.05,0,steel,g);for(let y=0;y<h;y+=step)for(let k=0;k<4;k++){const a=C[k],b=C[(k+1)%4];angle(Pf(y,...a),Pf(y,...b),.3,.03,0,steel,g);angle(Pf(y,...a),Pf(Math.min(h,y+step),...b),.25,.03,0,steel,g)}return g}
+const SP=96;// 다리 사이 간격
+const ctr=V(SP/2,0,SP/2);
+for(const[dx,dz]of[[SP,0],[0,SP],[SP,SP]]){const b=V(dx,0,dz),d=ctr.clone().sub(b).setY(0).normalize().multiplyScalar(.22);d.y=1;farLeg(b,d.normalize(),58,9,6.4,6)}
+// 네 다리를 잇는 첫 단 트러스(높이 ~55m)와 비계·데릭
+{const y=54,pts=[V(0,0,0),V(SP,0,0),V(SP,0,SP),V(0,0,SP)].map(b=>b.clone().add(ctr.clone().sub(b).setY(0).normalize().multiplyScalar(y*.22)).setY(y));
+ for(let k=0;k<4;k++){const a=pts[k],b=pts[(k+1)%4];angle(a,b,.5,.05,0,steel);angle(a.clone().setY(y-6),b.clone().setY(y-6),.4,.04,0);for(let i=0;i<=8;i++){const u=i/8,p=a.clone().lerp(b,u),q=a.clone().lerp(b,Math.min(1,u+1/8));angle(p.clone().setY(y-6),q,.25,.03,0);angle(p,p.clone().setY(y-6),.25,.03,0)}}
+ const m=ctr.clone().setY(y);for(let i=0;i<4;i++){const a=m.clone().add(V(Math.cos(i*1.57)*3,0,Math.sin(i*1.57)*3));angle(a,m.clone().setY(y+34),.3,.03,0)}
+ angle(m.clone().setY(y+30),m.clone().add(V(-18,26,-6)),.25,.03,0,steelOld)}
+
+/* ---------- 비계와 발판 (주인공 다리 둘레) ---------- */
+const scaffold=new T.Group();S.add(scaffold);
+const tube=(a,b,rad=.024)=>{const m=new T.Mesh(new T.CylinderGeometry(rad,rad,1,8),pipe);m.position.copy(a).lerp(b,.5);m.lookAt(b);m.rotateX(Math.PI/2);m.scale.y=a.distanceTo(b);m.castShadow=m.receiveShadow=true;scaffold.add(m)};
+const DECK=[];
+for(const y of[26.2,31.4,36.6,41.8]){const c=P(y,0,0),w=lp(9,6.2,y/62)/2+1.4;
+ const cs=[V(-w,0,-w),V(w,0,-w),V(w,0,w),V(-w,0,w)].map(o=>c.clone().add(o));
+ for(let k=0;k<4;k++){tube(cs[k],cs[(k+1)%4]);tube(cs[k].clone().add(V(0,1.05,0)),cs[(k+1)%4].clone().add(V(0,1.05,0)),.02);tube(cs[k],cs[k].clone().add(V(0,5.2,0)))}
+ for(let k=0;k<4;k++){const a=cs[k],b=cs[(k+1)%4],n=V(b.z-a.z,0,a.x-b.x).normalize();for(let i=0;i<3;i++){const o=n.clone().multiplyScalar(-.25-i*.32);const p=new T.Mesh(new T.BoxGeometry(a.distanceTo(b),.05,.29),wood);p.position.copy(a).lerp(b,.5).add(o).add(V(0,.04,0));p.lookAt(b.clone().add(o).add(V(0,.04,0)));p.rotateY(Math.PI/2);p.rotation.y+=rr(-.01,.01);p.castShadow=p.receiveShadow=true;scaffold.add(p)}}
+ DECK.push(c)}
+
+/* ---------- 리벳 (정적 머리들) ---------- */
+{const im=new T.InstancedMesh(rivetGeo,steel,rivets.length);rivets.forEach(([p,q],i)=>{tmpO.position.copy(p);tmpO.quaternion.copy(q);tmpO.rotateX(Math.PI/2);tmpO.scale.setScalar(rr(.9,1.1));tmpO.updateMatrix();im.setMatrixAt(i,tmpO.matrix)});im.castShadow=true;S.add(im)}
+
+/* ---------- 주인공 이음판과 달군 리벳 ---------- */
+// 31.4m 노드의 앞면(카메라 쪽) 이음판
+const HY=31.4,HC=P(HY,1,-1);
+const fn=V(0,0,-1);// 앞면 바깥쪽
+const hero=new T.Mesh(new T.BoxGeometry(1.25,1.15,.022),steel);hero.position.copy(HC).add(V(-.5,-.08,-.26));hero.lookAt(hero.position.clone().add(fn));hero.castShadow=hero.receiveShadow=true;S.add(hero);
+const hp=hero.position.clone(),hq=hero.quaternion.clone();
+const hRiv=[];for(let i=0;i<9;i++)for(let j=0;j<8;j++){if((i>2&&i<6&&j>2&&j<6))continue;hRiv.push(V((i-4)*.12,(j-3.5)*.12,.011))}
+const hole=V(.12,-.18,.011);
+{const im=new T.InstancedMesh(new T.SphereGeometry(.017,14,8,0,Math.PI*2,0,Math.PI/2),steel,hRiv.length);hRiv.forEach((v,i)=>{tmpO.position.copy(v.clone().applyQuaternion(hq).add(hp));tmpO.quaternion.copy(hq);tmpO.rotateX(Math.PI/2);tmpO.scale.setScalar(rr(.92,1.06));tmpO.updateMatrix();im.setMatrixAt(i,tmpO.matrix)});im.castShadow=true;S.add(im)}
+// 이음판에 붙는 형강 두 개(빗재·수평재)의 끝
+angle(hp.clone().add(V(-.1,.05,-.03)),hp.clone().add(V(-3.2,2.4,-.03)),.2,.02,0);angle(hp.clone().add(V(-.2,-.25,-.03)),hp.clone().add(V(-4.5,-.25,-.03)),.22,.022,0);
+const hot=new T.MeshStandardMaterial({color:'#2a1a12',emissive:'#ff7a26',emissiveIntensity:6,roughness:.5});
+const hotR=new T.Group();S.add(hotR);
+{const sh=new T.Mesh(new T.CylinderGeometry(.012,.012,.12,12),hot);sh.rotation.x=Math.PI/2;sh.position.z=.08;const hd=new T.Mesh(new T.SphereGeometry(.019,14,8,0,Math.PI*2,0,Math.PI/2),hot);hd.rotation.x=-Math.PI/2;hotR.add(sh,hd)}
+const glow=new T.PointLight('#ff8a3a',0,6,2);S.add(glow);
+const target=hole.clone().applyQuaternion(hq).add(hp);// 비어 있는 리벳 구멍
+// 불꽃
+const sparkN=140,sparkG=new T.BufferGeometry(),sparkP=new Float32Array(sparkN*3);sparkG.setAttribute('position',new T.BufferAttribute(sparkP,3));
+const sparks=new T.Points(sparkG,new T.PointsMaterial({color:'#ffb35a',size:.035,transparent:true,blending:T.AdditiveBlending,depthWrite:false}));S.add(sparks);
+const sparkV=[...Array(sparkN)].map(()=>[rr(-1,1),rr(-.2,1.4),rr(-1.2,-.1),rr(0,1)]);
+
+/* ---------- 작업자: 단순한 몸, 실루엣과 크기 비교용 ---------- */
+function worker(pos,face,pose,ci){const g=new T.Group();g.position.copy(pos);g.rotation.y=face;S.add(g);const m=cloth[ci%4];
+ const add=(geo,mat,x,y,z,rx=0,rz=0)=>{const o=new T.Mesh(geo,mat);o.position.set(x,y,z);o.rotation.set(rx,0,rz);o.castShadow=o.receiveShadow=true;g.add(o);return o};
+ const lgG=new T.CapsuleGeometry(.075,.62,4,8),arG=new T.CapsuleGeometry(.055,.5,4,8);
+ add(lgG,m,-.11,.42,0,pose.kn||0);add(lgG,m,.11,.42,0,-(pose.kn||0)*.5);
+ add(new T.CapsuleGeometry(.17,.42,4,10),m,0,1.08,0,pose.bend||0);
+ add(new T.SphereGeometry(.105,14,10),skin,0,1.55,(pose.bend||0)*.25);
+ add(new T.CylinderGeometry(.115,.12,.07,14),cloth[(ci+2)%4],0,1.63,(pose.bend||0)*.25);// 천 모자 (1958년 초기엔 안전모 없음)
+ add(arG,m,-.24,1.12,.18,pose.ar||-1.1,.15);add(arG,m,.24,1.12,.18,pose.al||-1.1,-.15);
+ return g}
+const W1=worker(target.clone().add(V(.75,-1.45,-.55)),Math.PI*.82,{ar:-1.45,al:-1.3,bend:.2},0);// 리벳 해머 잡은 사람
+const gun=new T.Mesh(new T.CylinderGeometry(.06,.07,.55,12),pipe);gun.castShadow=true;S.add(gun);
+const W2=worker(DECK[1].clone().add(V(-5.6,.05,-3.2)),.7,{ar:-.4,al:-.2},1);
+const W3=worker(DECK[2].clone().add(V(4.2,.05,-5.9)),-.4,{ar:-1.2,al:-.3,bend:.35},2);
+const W4=worker(DECK[0].clone().add(V(-5.9,.05,2.1)),2.2,{ar:-.6,al:-.9},3);
+// 화로(리벳 달구는 곳)
+const forge=new T.Mesh(new T.CylinderGeometry(.3,.25,.4,14),steelOld);forge.position.copy(DECK[1].clone().add(V(-5,.25,-2.4)));forge.castShadow=true;S.add(forge);
+const coal=new T.Mesh(new T.CircleGeometry(.27,14),new T.MeshStandardMaterial({color:'#200',emissive:'#ff5a1a',emissiveIntensity:3}));coal.rotation.x=-Math.PI/2;coal.position.copy(forge.position).add(V(0,.21,0));S.add(coal);
+const fl=new T.PointLight('#ff7030',4,5,2);fl.position.copy(coal.position).add(V(0,.3,0));S.add(fl);
+
+/* ---------- 땅과 1958년 도시 (낮은 건물, 안개 속) ---------- */
+{const g=new T.Mesh(new T.PlaneGeometry(9000,9000),ground);g.rotation.x=-Math.PI/2;g.receiveShadow=true;S.add(g);
+ const N=5200,box=new T.BoxGeometry(1,1,1),m=new T.InstancedMesh(box,new T.MeshStandardMaterial({roughness:.95}),N),c=new T.Color();let k=0;
+ for(let i=0;i<N*3&&k<N;i++){const a=rr(0,6.283),d=Math.pow(R(),.7)*2400+140;const x=ctr.x+Math.cos(a)*d,z=ctr.z+Math.sin(a)*d;const h=R()<.04?rr(14,30):rr(4,10);
+  tmpO.position.set(x,h/2,z);tmpO.rotation.set(0,rr(0,.3)+(i%2)*1.57,0);tmpO.scale.set(rr(6,16),h,rr(6,14));tmpO.updateMatrix();m.setMatrixAt(k,tmpO.matrix);m.setColorAt(k++,c.set(['#5b5450','#6d6258','#4e4c4f','#7b7163','#57514b'][i%5]))}
+ m.count=k;m.castShadow=m.receiveShadow=true;S.add(m);
+ // 공사장 바닥 자재
+ for(let i=0;i<30;i++){const p=V(rr(-25,SP+25),0,rr(-30,-8));angle(p,p.clone().add(V(rr(6,12),.0,rr(-.5,.5))),.4,.04,rr(0,3),steelOld)}}
+
+/* ---------- 후처리: 연필 선 ↔ 실사 ---------- */
+const rtN=new T.WebGLRenderTarget(W,H,{type:T.HalfFloatType});rtN.depthTexture=new T.DepthTexture(W,H);
+const nMat=new T.MeshNormalMaterial();
+const comp=new EffectComposer(r);comp.setSize(W,H);
+comp.addPass(new RenderPass(S,cam));
+const ao=new GTAOPass(S,cam,W,H);ao.updateGtaoMaterial({radius:1.2,distanceExponent:1.4,thickness:2,scale:1.1});ao.blendIntensity=.9;comp.addPass(ao);
+comp.addPass(new OutputPass());
+const MIX=new ShaderPass({uniforms:{tDiffuse:{value:null},tN:{value:rtN.texture},tD:{value:rtN.depthTexture},res:{value:new T.Vector2(W,H)},c0:{value:new T.Vector2(.5,.5)},rad:{value:0},near:{value:cam.near},far:{value:cam.far},tm:{value:0}},
+ vertexShader:`varying vec2 vU;void main(){vU=uv;gl_Position=vec4(position.xy,0.,1.);}`,
+ fragmentShader:`uniform sampler2D tDiffuse,tN,tD;uniform vec2 res,c0;uniform float rad,near,far,tm;varying vec2 vU;
+ float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+ float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+ float ld(vec2 u){float z=texture2D(tD,u).x*2.-1.;return 2.*near*far/(far+near-z*(far-near));}
+ void main(){vec3 col=texture2D(tDiffuse,vU).rgb;
+  // 실사 색 보정: 채도 낮춤, 그늘은 살짝 차게, 필름 그레인, 비네트
+  float g=dot(col,vec3(.3,.59,.11));vec3 real=mix(vec3(g),col,.85);real=mix(real,real*vec3(.93,.97,1.05),clamp(.55-g,0.,1.));
+  real+=(h(vU*res+tm*91.)-.5)*.035;real*=1.-.35*pow(length((vU-.5)*vec2(.9,1.2)),2.2);
+  // 연필: 법선·깊이 경계선 + 밝기에 따른 빗금
+  vec2 px=1./res;float e=0.;vec3 n0=texture2D(tN,vU).rgb;float d0=ld(vU);
+  for(int i=0;i<4;i++){vec2 o=px*1.4*(res.x/540.)*vec2(i==0?1.:i==1?-1.:0.,i==2?1.:i==3?-1.:0.);e+=length(texture2D(tN,vU+o).rgb-n0)*1.6+abs(ld(vU+o)-d0)/max(d0,1.)*14.;}
+  e=smoothstep(.35,1.1,e)*(1.-smoothstep(150.,900.,d0)*.7);
+  float l=dot(col,vec3(.3,.59,.11));vec2 gp=vU*res;float hs=sin((gp.x+gp.y)*.55*540./res.x+vn(gp*.02)*4.);float ha=smoothstep(0.,.6,hs)*clamp((.42-l)*2.4,0.,1.);
+  float gr=vn(gp*.6)*.6+vn(gp*.13)*.4;vec3 paper=vec3(.953,.927,.871)*(1.+.04*(gr-.5));
+  float a=clamp(max(e*.9,ha*.35),0.,.92)*(.85+.3*gr);if(d0>far*.9)a=0.;vec3 pen=mix(paper,vec3(.17,.2,.27),a);
+  // 실사로 번지는 범위: 리벳 자리(c0)에서 동그랗게, 가장자리는 종이 찢긴 듯 불규칙
+  vec2 q=(vU-c0)*vec2(res.x/res.y,1.);float m=smoothstep(rad,rad-.06,length(q)+(vn(vU*9.)-.5)*.09+(vn(vU*31.)-.5)*.03);
+  gl_FragColor=vec4(mix(pen,real,m),1.);}`});
+MIX.uniforms.tN.value=rtN.texture;MIX.uniforms.tD.value=rtN.depthTexture;comp.addPass(MIX);
+
+/* ---------- 시간표 at(t), 0~5초 ---------- */
+// 0.0 연필 공사장, 카메라 천천히 이음판으로 / 0.6 달군 리벳이 날아와 / 1.1 구멍에 꽂힘 / 1.3~2.6 해머 진동, 머리 눌림, 불꽃
+// 1.2~3.8 리벳 자리부터 실사로 번짐 / 3.0~5.0 뒤로 빠지며 비계·작업자·도시까지 실사
+const nW=V(0,0,1).applyQuaternion(hq),sideW=V(1,0,0).applyQuaternion(hq);
+const camA=target.clone().addScaledVector(nW,.75).addScaledVector(sideW,.3).add(V(0,.16,0)),camB=target.clone().addScaledVector(nW,2.4).addScaledVector(sideW,-.9).add(V(0,.5,0)),camC=target.clone().addScaledVector(nW,15).addScaledVector(sideW,-9).add(V(0,4.5,0));
+window.at=t=>{
+ const u1=ss(0,2.6,t),u2=ss(2.8,5,t);
+ const cp=camA.clone().lerp(camB,u1*.25).lerp(camC,u2);cp.x+=Math.sin(t*.7)*.04;
+ const look=target.clone().lerp(target.clone().add(V(0,2.2,0)).addScaledVector(sideW,3),u2);cam.position.copy(cp);cam.lookAt(look);cam.fov=lp(40,46,u2);cam.updateProjectionMatrix();
+ // 달군 리벳: 화로 쪽에서 포물선으로 날아와 구멍에 꽂힘
+ const fu=cl((t-.6)/.5),from=target.clone().add(V(-2.2,1.6,-1.8));
+ const rp=t<1.1?from.clone().lerp(target,fu).add(V(0,Math.sin(fu*Math.PI)*.8,0)):target.clone().add(V(0,0,-.0));
+ hotR.visible=t>.55;hotR.position.copy(rp);hotR.quaternion.copy(hq);if(t<1.1)hotR.rotateX(fu*9);
+ const hm=t>1.3&&t<2.6;const sq=t<1.3?1:lp(1,.55,ss(1.3,2.6,t));hotR.children[1].scale.set(1+(1-sq)*.9,1+(1-sq)*.9,sq);
+ const cool=ss(2.2,4.6,t);hot.emissiveIntensity=lp(6,.15,cool);hot.emissive.set(cool>.5?'#a0301a':'#ff7a26');glow.intensity=lp(9,0,cool);glow.position.copy(target).add(V(0,0,-.2));
+ // 해머: 리벳 머리에 대고 떨림
+ const ga=target.clone().add(V(0,0,-.32).applyQuaternion(hq));gun.position.copy(ga);gun.quaternion.copy(hq);gun.rotateX(Math.PI/2);
+ if(hm)gun.position.add(V(0,0,-.012-Math.abs(Math.sin(t*140))*.02).applyQuaternion(hq));gun.visible=t>1.15;
+ // 불꽃
+ const sk=cl((t-1.3)/1.6);sparks.visible=hm||(t>1.3&&t<3);for(let i=0;i<sparkN;i++){const[vx,vy,vz,ph]=sparkV[i];const lt=((t-1.3)*1.4+ph)%1;const p=target.clone().add(V(vx*lt*.9,vy*lt*.9-lt*lt*1.4,vz*lt*.6));sparkP.set([p.x,p.y,p.z],i*3)}sparkG.attributes.position.needsUpdate=true;sparks.material.opacity=hm?1:1-sk;
+ // 실사 번짐 범위와 중심(리벳의 화면 위치)
+ const sp=target.clone().project(cam);MIX.uniforms.c0.value.set(sp.x*.5+.5,sp.y*.5+.5);
+ MIX.uniforms.rad.value=lp(0,1.7,Math.pow(ss(1.2,4.4,t),1.25));MIX.uniforms.tm.value=t;
+ // 그리기: 법선 → 실사 → 합성
+ S.overrideMaterial=nMat;sky.visible=false;sparks.visible&&(sparks.userData.v=1);const sv=sparks.visible;sparks.visible=false;r.setRenderTarget(rtN);r.render(S,cam);r.setRenderTarget(null);S.overrideMaterial=null;sky.visible=true;sparks.visible=sv;
+ comp.render();
+};
+window.at(0);window.ok=true;
+</script>
