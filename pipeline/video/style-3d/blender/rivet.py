@@ -67,11 +67,11 @@ wood = pbr('wood', 'weathered_planks', .9, bump=.3)
 bark = pbr('bark', 'bark_brown_02', 2.0, tint=(.85, .8, .75), bump=.6)
 ground = pbr('ground', 'gravel_ground_01', .45, tint=(.9, .86, .8), bump=.8)
 dirt = pbr('dirt', 'dry_ground_rocks', .3, tint=(.85, .8, .72), bump=.8)
-roofM = [pbr(f'roof{i}', 'grey_roof_tiles', .5, tint=t) for i, t in enumerate([(.55, .55, .58), (.42, .4, .4), (.6, .56, .52)])]
-wallM = [pbr('wall0', 'weathered_plank_siding', .5, tint=(.75, .66, .55)), pbr('wall1', 'painted_plaster_wall', .4, tint=(.85, .8, .72)), pbr('wall2', 'weathered_plank_siding', .5, tint=(.5, .44, .38))]
-concM = pbr('conc', 'painted_plaster_wall', .2, tint=(.78, .76, .72))
+roofM = [pbr(f'roof{i}', 'grey_roof_tiles', .5, tint=t, sat=.3) for i, t in enumerate([(.3, .31, .34), (.22, .22, .24), (.4, .38, .36), (.34, .36, .42), (.48, .4, .34)])]
+wallM = [pbr('wall0', 'weathered_plank_siding', .5, tint=(.55, .45, .35)), pbr('wall1', 'painted_plaster_wall', .4, tint=(.62, .58, .5), sat=.4), pbr('wall2', 'weathered_plank_siding', .5, tint=(.35, .29, .24)), pbr('wall3', 'weathered_plank_siding', .5, tint=(.25, .22, .2)), pbr('wall4', 'painted_plaster_wall', .4, tint=(.5, .48, .44), sat=.3)]
+concM = pbr('conc', 'painted_plaster_wall', .2, tint=(.55, .54, .52), sat=.3)
 CLOTH = [(.32, .34, .36), (.42, .38, .3), (.22, .25, .3), (.5, .44, .34), (.8, .77, .7), (.52, .45, .33), (.16, .17, .19), (.6, .57, .5), (.35, .4, .32), (.68, .63, .54)]
-clothM = [pbr(f'cloth{i}', 'denim_fabric', 3, tint=c) for i, c in enumerate(CLOTH)]
+clothM = [pbr(f'cloth{i}', 'denim_fabric', 3, tint=tuple(min(1, x * 1.7) for x in c), sat=0, val=.9) for i, c in enumerate(CLOTH)]
 skin = flat('skin', (.52, .34, .24), .55)
 pipeM = flat('pipe', (.35, .34, .32), .35, .9)
 hose = flat('hose', (.03, .03, .03), .6)
@@ -95,7 +95,13 @@ def add_verts(mat, verts, faces, M):
     for f in faces:
         try: bm.faces.new([vs[i] for i in f])
         except ValueError: pass
+SIGHT = []
+def seg_dist(p1, q1, p2, q2):
+    d1 = q1 - p1; d2 = q2 - p2; r = p1 - p2; a = d1.dot(d1); e = d2.dot(d2); f = d2.dot(r); c = d1.dot(r); b = d1.dot(d2); den = a * e - b * b
+    s_ = cl((b * f - c * e) / den) if den > 1e-9 else 0; t_ = cl((b * s_ + f) / e)
+    s_ = cl((b * t_ - c) / a); return ((p1 + d1 * s_) - (p2 + d2 * t_)).length
 def angle(a, b, size, th, roll=0.0, mat=None):
+    if any(seg_dist(a, b, p, q) < .3 + size for p, q in SIGHT): return
     mat = mat or steel; L = (b - a).length; M = tr(a) @ look(a, b, roll)
     pr = [(0, 0), (size, 0), (size, th), (th, th), (th, size), (0, size)]
     pr = [(x - size / 2, y - size / 2) for x, y in pr]
@@ -132,6 +138,11 @@ def rivet(c, normal, r=.017, mat=None):
 lean = V(.22, 1, .22).normalized(); C4 = [(1, 1), (-1, 1), (-1, -1), (1, -1)]
 wAt = lambda y: lp(9, 6.2, y / 62)
 def P(y, sx, sz): return lean * y + V(sx * wAt(y) / 2, 0, sz * wAt(y) / 2)
+# 가까이 장면 시선(카메라→리벳)을 가리는 부재는 빼기 위해 미리 계산
+_hp = P(31.4, 1, -1) + V(-.5, -.08, -.26); _R = look(_hp, _hp + V(0, 0, -1)); _l = lambda v: (_R @ v.to_4d()).to_3d()
+_t = _l(V(-.417, .36, .011)) + _hp; _n = _l(V(0, 0, 1)); _sd = _l(V(1, 0, 0))
+for _c in (_t + _n * .95 + _sd * 1.05 + V(0, .3, 0), _t + _n * 2.4 - _sd * .9 + V(0, .5, 0)):
+    SIGHT.append((_c, _t + _n * .05))
 for sx, sz in C4:
     angle(P(0, sx, sz), P(62, sx, sz), .42, .035, 0); angle(P(0, sx, sz), P(62, sx, sz), .42, .035, math.pi)
 y = 0.0
@@ -274,11 +285,11 @@ for i in range(9000):
     if -60 < gx < SP + 60 and -70 < gz < SP + 60: continue
     big = rnd.random() < .035; w = rr(14, 30) if big else rr(5, 10); dd = rr(12, 22) if big else rr(5, 9); h = rr(12, 28) if big else rr(3.2, 6.5)
     R = Matrix.Rotation((0 if rnd.random() < .5 else math.pi / 2) + rr(-.06, .06), 4, 'Y')
-    box(V(gx, h / 2, gz), w, h, dd, concM if big else wallM[i % 3], R)
+    box(V(gx, h / 2, gz), w, h, dd, concM if big else wallM[rnd.randrange(5)], R)
     if not big:
         rh = dd * .42
         verts = [(-w * .56, 0, -dd * .55), (w * .56, 0, -dd * .55), (w * .56, 0, dd * .55), (-w * .56, 0, dd * .55), (-w * .56, rh, 0), (w * .56, rh, 0)]
-        add_verts(roofM[i % 3], verts, [[0, 1, 5, 4], [2, 3, 4, 5], [0, 4, 3], [1, 2, 5], [0, 3, 2, 1]], tr(V(gx, h, gz)) @ R)
+        add_verts(roofM[rnd.randrange(5)], verts, [[0, 1, 5, 4], [2, 3, 4, 5], [0, 4, 3], [1, 2, 5], [0, 3, 2, 1]], tr(V(gx, h, gz)) @ R)
 
 # ---------------- 메시 만들기 ----------------
 for name, (bm, mat) in BM.items():
