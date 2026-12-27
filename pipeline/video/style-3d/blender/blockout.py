@@ -4,6 +4,7 @@
 import bpy, bmesh, math, random, sys, os, json
 from mathutils import Vector, Matrix
 
+FINAL = globals().get('FINAL', False)  # final.py가 이 파일을 불러 그림을 입힐 때 True
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 def arg(k, d): return type(d)(argv[argv.index(k) + 1]) if k in argv else d
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -336,11 +337,12 @@ def update(t):
         u = sm(p14[2] + dl, p14[2] + dl + 1.0, t); o.scale = (1, 1, 1 + (g - 1) * u)
     # 회색: 가까운 것은 밝게, 먼 것은 어둡게 (보는 곳까지 거리에 대한 비율)
     fd = max((tg - cp).length, 1)
-    for o in GREY:
+    for o in ([] if FINAL else GREY):
         if o.hide_render: continue
         mw = o.matrix_world; c = mw.translation; rad = max(o.dimensions) * .5 if o.type == 'MESH' else 0
         d = max(.05, (cp - c).length - rad)
         u = cl((math.log2(d / fd) + 1.2) / 5.2); g = tsrgb(lp(.9, .22, u)); o.color = (g, g, g, 1)
+    if FINAL: return cp, tg, lens
     # 12·13번: 탑 색
     silver = ss(p12[0] + .6, p12[0] + 1.2, t)
     for i, o in enumerate(SEG + [deck1, deck2]):
