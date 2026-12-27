@@ -27,16 +27,19 @@ def img(path, non_color=False):
     im = bpy.data.images.load(path, check_existing=True)
     if non_color: im.colorspace_settings.name = 'Non-Color'
     return im
-def pbr(name, folder, scale=1.0, tint=None, metal=0.0, rough_mul=1.0, bump=0.0):
+def pbr(name, folder, scale=1.0, tint=None, metal=0.0, rough_mul=1.0, bump=0.0, sat=1.0, val=1.0, uv=False):
     m = bpy.data.materials.new(name); m.use_nodes = True
     nt = m.node_tree; N = nt.nodes; L = nt.links; N.clear()
     out = N.new('ShaderNodeOutputMaterial'); bs = N.new('ShaderNodeBsdfPrincipled')
     tc = N.new('ShaderNodeTexCoord'); mp = N.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (scale, scale, scale)
-    L.new(tc.outputs['Object'], mp.inputs['Vector'])
+    L.new(tc.outputs['UV' if uv else 'Object'], mp.inputs['Vector'])
     def tex(f, nc):
-        t = N.new('ShaderNodeTexImage'); t.image = img(f'{PH}/{folder}/{f}', nc); t.projection = 'BOX'; t.projection_blend = .5
+        t = N.new('ShaderNodeTexImage'); t.image = img(f'{PH}/{folder}/{f}', nc); t.projection = 'FLAT' if uv else 'BOX'; t.projection_blend = .5
         L.new(mp.outputs['Vector'], t.inputs['Vector']); return t
     d = tex('diff.jpg', False); c = d.outputs['Color']
+    if sat != 1.0 or val != 1.0:
+        hsv = N.new('ShaderNodeHueSaturation'); hsv.inputs['Saturation'].default_value = sat; hsv.inputs['Value'].default_value = val
+        L.new(c, hsv.inputs['Color']); c = hsv.outputs['Color']
     if tint:
         mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs['Factor'].default_value = 1
         mx.inputs[7].default_value = (*tint, 1); L.new(c, mx.inputs[6]); c = mx.outputs[2]
@@ -58,8 +61,8 @@ def flat(name, col, rough=.6, metal=0, emit=None, es=0):
     if emit: bs.inputs['Emission Color'].default_value = (*emit, 1); bs.inputs['Emission Strength'].default_value = es
     return m
 
-steel = pbr('steel', 'rusty_painted_metal', 1.6, metal=.15, bump=.4)
-plateM = pbr('plate', 'rust_coarse_01', 2.2, tint=(.95, .8, .75), metal=.15, bump=.5)
+steel = pbr('steel', 'rusty_painted_metal', .7, tint=(.78, .8, .84), metal=.35, bump=.4, sat=.12, val=.95, uv=True)
+plateM = pbr('plate', 'rust_coarse_01', 2.2, tint=(.8, .81, .84), metal=.3, bump=.5, sat=.18, val=.9)
 wood = pbr('wood', 'weathered_planks', .9, bump=.3)
 bark = pbr('bark', 'bark_brown_02', 2.0, tint=(.85, .8, .75), bump=.6)
 ground = pbr('ground', 'gravel_ground_01', .45, tint=(.9, .86, .8), bump=.8)
@@ -93,12 +96,24 @@ def add_verts(mat, verts, faces, M):
         try: bm.faces.new([vs[i] for i in f])
         except ValueError: pass
 def angle(a, b, size, th, roll=0.0, mat=None):
-    mat = mat or steel; L = (b - a).length
+    mat = mat or steel; L = (b - a).length; M = tr(a) @ look(a, b, roll)
     pr = [(0, 0), (size, 0), (size, th), (th, th), (th, size), (0, size)]
     pr = [(x - size / 2, y - size / 2) for x, y in pr]
-    verts = [(x, y, 0) for x, y in pr] + [(x, y, L) for x, y in pr]
-    n = len(pr); faces = [list(range(n))[::-1], list(range(n, 2 * n))] + [[i, (i + 1) % n, n + (i + 1) % n, n + i] for i in range(n)]
-    add_verts(mat, verts, faces, tr(a) @ look(a, b, roll))
+    bm = bm_for(mat); uvl = bm.loops.layers.uv.verify(); n = len(pr)
+    v0 = [bm.verts.new(M @ Vector((x, y, 0))) for x, y in pr]; v1 = [bm.verts.new(M @ Vector((x, y, L))) for x, y in pr]
+    off = rnd.random() * 10; per = 0.0
+    for i in range(n):
+        j = (i + 1) % n; seg = math.dist(pr[i], pr[j])
+        try: f = bm.faces.new([v0[i], v0[j], v1[j], v1[i]])
+        except ValueError: per += seg; continue
+        uvs = [(per, off), (per + seg, off), (per + seg, off + L), (per, off + L)]
+        for lo, uv in zip(f.loops, uvs): lo[uvl].uv = uv
+        per += seg
+    for ring in (v0[::-1], v1):
+        try:
+            f = bm.faces.new(ring)
+            for lo in f.loops: lo[uvl].uv = (lo.vert.co.x * .3, lo.vert.co.y * .3)
+        except ValueError: pass
 def box(c, sx, sy, sz, mat, R=None):
     bm = bm_for(mat); M = tr(c) @ (R or Matrix.Identity(4)) @ Matrix.Diagonal((sx, sy, sz, 1))
     bmesh.ops.create_cube(bm, size=1, matrix=M)

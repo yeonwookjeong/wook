@@ -4,6 +4,7 @@
 #   zsh render.sh 32 100     → 빠른 확인용 (샘플 32, 원래 크기)
 SAMPLES=${1:-128}; PCT=${2:-200}; TOTAL=72
 DIR=~/Desktop/토리블/03_작업/blender; mkdir -p $DIR
+find $DIR -name "f_*.png" -size -10k -delete  # 끊겼을 때 남은 빈 자리표시 파일 지우기
 cd "${0:A:h}"
 blender -b -P rivet.py -- --samples $SAMPLES --pct $PCT --out $DIR/f_ > $DIR/log.txt 2>&1 &
 BP=$!; START=$(date +%s); FIRST=0
