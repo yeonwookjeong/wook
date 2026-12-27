@@ -80,7 +80,7 @@ def volume(name, col, dens, noise=False):
 steel = pbr('steel', 'rusty_painted_metal', .5, tint=(.78, .8, .84), metal=.35, sat=.12, val=.95, objmix=True)
 plateM = pbr('plate', 'rust_coarse_01', .45, tint=(.8, .81, .84), metal=.3, sat=.18, val=.9)
 hotM = pbr('hot', 'rust_coarse_01', 2, tint=(.8, .81, .84), metal=.3, sat=.18, val=.9, emit=2.5)
-groundM = pbr('ground', 'dry_ground_rocks', .05, tint=(.42, .41, .38), sat=.4, macro=.004)
+groundM = pbr('ground', 'gravel_ground_01', .08, tint=(.52, .5, .46), sat=1.0, macro=.004)
 dirtM = pbr('dirt', 'dry_ground_rocks', .08, tint=(.85, .8, .72))
 woodM = pbr('wood', 'weathered_planks', .5)
 darkwood = pbr('darkwood', 'weathered_planks', .8, tint=(.35, .28, .22))
@@ -173,20 +173,86 @@ for c in tvh.children:
     setmat(c, wallM[0] if c.name != 'tv_roof' else roofM[1])
 setmat(tvbody, darkwood); setmat(tvscreen, scrM); setmat(bpy.data.objects['tvstand'], woodM)
 rn = random.Random(3)
-# 1958년 도쿄처럼 빽빽하게: 집을 더 채운다 (회색 상자 때의 위치·움직임은 그대로 두고 추가만)
-_old = {(round(o.location.x), round(o.location.y)) for o, _, _ in HOUSES}
-for i in range(9000):
-    a = rn.uniform(0, 6.283); d = 62 + (rn.random() ** 1.25) * 3400; x, y = math.cos(a) * d, math.sin(a) * d
-    if abs(x - TY.x) < 60 and abs(y - TY.y) < 50: continue
-    if abs(x - HP.x) < 25 and abs(y - HP.y) < 25: continue
-    if abs(x - PILE.x) < 25 and abs(y - PILE.y) < 25: continue
-    hb = box(f'hx{i}', rn.uniform(6, 12), rn.uniform(6, 10), rn.uniform(3.5, 7.5), (x, y, 0), cityRoot, base=True, grey=False)
-    hb.rotation_euler.z = rn.uniform(-.08, .08) + (0 if rn.random() < .5 else math.pi / 2); HOUSES.append((hb, rn.uniform(1.3, 3.0), rn.uniform(0, .8)))
-for hb, _, _ in HOUSES:
-    setmat(hb, rn.choice(wallM)); w, dd, h = hb.dimensions; rh = dd * .42
-    verts = [(-w * .56, -dd * .55, 0), (w * .56, -dd * .55, 0), (w * .56, dd * .55, 0), (-w * .56, dd * .55, 0), (-w * .56, 0, rh), (w * .56, 0, rh)]
-    me = bpy.data.meshes.new('roof'); me.from_pydata(verts, [], [[0, 1, 5, 4], [2, 3, 4, 5], [0, 4, 3], [1, 2, 5], [0, 3, 2, 1]])
-    ro = bpy.data.objects.new('roof', me); col.objects.link(ro); ro.parent = hb; ro.location = (0, 0, h); me.materials.append(rn.choice(roofM))
+# ---------- 1958년 도쿄 동네: 골목으로 나뉜 블록에 집이 빽빽하고, 나무·공원·콘크리트 건물이 섞임 ----------
+for o, _, _ in HOUSES: show(o, False); o.hide_viewport = True   # 회색 상자 때 흩뿌린 집은 숨기고 새 동네로 바꾼다
+treeM = pbr('tree', 'bark_brown_02', .4, tint=(.14, .36, .08), sat=1.8, val=1.0)
+concM = [pbr('conc0', 'painted_plaster_wall', .15, tint=(.86, .78, .6), sat=1.1), pbr('conc1', 'painted_plaster_wall', .15, tint=(.62, .7, .74), sat=1.1)]
+roofM = [pbr(f'roofc{i}', 'grey_roof_tiles', .3, tint=t, sat=1.3) for i, t in enumerate([
+    (.2, .22, .3), (.28, .3, .38), (.16, .17, .21), (.18, .34, .62), (.72, .2, .1), (.5, .3, .16), (.18, .48, .34)])]
+ROOFW = [5, 4, 4, 2.5, 2.2, 1.5, 1]
+wallM = [pbr('wallc0', 'weathered_plank_siding', .25, tint=(.7, .46, .28), sat=1.3), pbr('wallc1', 'painted_plaster_wall', .2, tint=(.92, .84, .66), sat=1.1),
+         pbr('wallc2', 'weathered_plank_siding', .25, tint=(.5, .32, .2), sat=1.3), pbr('wallc3', 'painted_plaster_wall', .2, tint=(.82, .76, .62), sat=1.0)]
+MATS = wallM + roofM + [treeM] + concM; MW, MR, MT, MC = 0, len(wallM), len(wallM) + len(roofM), len(wallM) + len(roofM) + 1
+# 카메라가 낮게 지나가는 길 근처는 집을 비워 둔다 (가까운 장면에서 집이 카메라를 가리지 않게)
+NOGO = set(); CELL = 10
+for k in range(int(T_END * 10)):
+    cp, tg, _ = cam_pose(k / 10)
+    if cp.z > 45: continue
+    dv = (tg - cp); L = min(dv.length, 80); dv = dv.normalized() if dv.length else V(0, 0, 0)
+    for j in range(0, int(L) + 1, 4):
+        q = cp + dv * j
+        if q.z > 30: break
+        for ix in (-1, 0, 1):
+            for iy in (-1, 0, 1): NOGO.add((int(q.x // CELL) + ix, int(q.y // CELL) + iy))
+def free(x, y):
+    if x * x + y * y < 135 ** 2: return False                       # 탑 자리 둘레는 시바 공원
+    if abs(x - TY.x) < 62 and abs(y - TY.y) < 52: return False
+    if abs(x - HP.x) < 9 and abs(y - HP.y) < 9: return False
+    if abs(x - PILE.x) < 22 and abs(y - PILE.y) < 22: return False
+    return (int(x // CELL), int(y // CELL)) not in NOGO
+class MB:
+    def __init__(s): s.v, s.f, s.m = [], [], []
+    def quad(s, pts, mi): n = len(s.v); s.v += pts; s.f.append(list(range(n, n + len(pts)))); s.m.append(mi)
+    def house(s, cx, cy, w, d, h, rot, wm, rm, rh=None):
+        c, si = math.cos(rot), math.sin(rot); P = lambda x, y, z: (cx + x * c - y * si, cy + x * si + y * c, z)
+        a = [P(-w / 2, -d / 2, 0), P(w / 2, -d / 2, 0), P(w / 2, d / 2, 0), P(-w / 2, d / 2, 0)]; t = [(x, y, h) for x, y, _ in a]
+        for i in range(4): s.quad([a[i], a[(i + 1) % 4], t[(i + 1) % 4], t[i]], wm)
+        if rh is None: s.quad(t, rm); return
+        e = [P(-w * .56, -d * .56, h), P(w * .56, -d * .56, h), P(w * .56, d * .56, h), P(-w * .56, d * .56, h)]; r0 = P(-w * .56, 0, h + rh); r1 = P(w * .56, 0, h + rh)
+        s.quad([e[0], e[1], r1, r0], rm); s.quad([e[2], e[3], r0, r1], rm); s.quad([e[0], r0, e[3]], rm); s.quad([e[1], e[2], r1], rm); s.quad([e[0], e[3], e[2], e[1]], rm)
+    def tree(s, cx, cy, r, h):
+        n = len(s.v); s.v += [(cx + r * math.cos(k * math.pi / 3), cy + r * math.sin(k * math.pi / 3), h * .35) for k in range(6)] + [(cx, cy, h), (cx, cy, h * .1)]
+        for k in range(6): s.f.append([n + k, n + (k + 1) % 6, n + 6]); s.m.append(MT); s.f.append([n + (k + 1) % 6, n + k, n + 7]); s.m.append(MT)
+    def build(s, name, loc):
+        me = bpy.data.meshes.new(name); me.from_pydata([(x - loc[0], y - loc[1], z) for x, y, z in s.v], [], s.f)
+        for m in MATS: me.materials.append(m)
+        me.polygons.foreach_set('material_index', s.m); me.update()
+        o = bpy.data.objects.new(name, me); col.objects.link(o); o.parent = cityRoot; o.location = (loc[0], loc[1], 0); return o
+NEW = []; ROT = math.radians(14); cR, sR = math.cos(ROT), math.sin(ROT); BL = 48; ST = 6; RMAX = 2400
+pick_roof = lambda: MR + rn.choices(range(len(roofM)), ROOFW)[0]
+nb = int(RMAX / BL) + 1
+for bi in range(-nb, nb + 1):
+    for bj in range(-nb, nb + 1):
+        bx, by = bi * BL, bj * BL; cx, cy = bx * cR - by * sR, bx * sR + by * cR; dist = math.hypot(cx, cy)
+        if dist > RMAX + rn.uniform(-300, 0): continue
+        if bi % 7 == 0 or bj % 7 == 0: inner = BL - ST - 8          # 큰길은 더 넓게
+        else: inner = BL - ST
+        mb = MB(); park = rn.random() < .05
+        if dist < 135: park = True
+        far = dist > 1300; step = 9.5 if not far else 12
+        n = int(inner // step); off = -inner / 2 + step / 2
+        conc = (dist < 1000 and rn.random() < .035 and not park)
+        for ii in range(n):
+            for jj in range(n):
+                lx, ly = off + ii * step + rn.uniform(-.6, .6), off + jj * step + rn.uniform(-.6, .6)
+                x, y = cx + lx * cR - ly * sR, cy + lx * sR + ly * cR
+                if not free(x, y):
+                    if x * x + y * y < 135 ** 2 and x * x + y * y > 66 ** 2 and abs(x - PILE.x) > 22 and (int(x // CELL), int(y // CELL)) not in NOGO:
+                        for _ in range(2): mb.tree(x + rn.uniform(-3, 3), y + rn.uniform(-3, 3), rn.uniform(3.5, 6), rn.uniform(9, 15))
+                    continue
+                if park or rn.random() < .07:
+                    for _ in range(2): mb.tree(x + rn.uniform(-3, 3), y + rn.uniform(-3, 3), rn.uniform(3, 5), rn.uniform(7, 13))
+                    continue
+                if conc and ii < 2 and jj < 2:
+                    if ii == 0 and jj == 0: mb.house(x + step / 2 * cR - step / 2 * sR, y + step / 2 * sR + step / 2 * cR, step * 1.9, step * 1.9, rn.uniform(12, 22), ROT, MC + rn.randrange(2), MC + rn.randrange(2))
+                    continue
+                if rn.random() < .05: continue                                  # 마당·빈터
+                w, d = step - rn.uniform(.8, 2.2), step - rn.uniform(.8, 2.2); h = rn.uniform(3.2, 6.5) if rn.random() < .8 else rn.uniform(6.5, 8.5)
+                rot = ROT + (0 if rn.random() < .5 else math.pi / 2) + rn.uniform(-.04, .04)
+                mb.house(x, y, w, d, h, rot, MW + rn.randrange(len(wallM)), pick_roof(), rh=d * rn.uniform(.3, .45))
+        if mb.f: NEW.append(mb.build(f'blk{bi}_{bj}', (cx, cy)))
+HOUSES[:] = [(o, rn.uniform(1.3, 2.6), rn.uniform(0, .8)) for o in NEW]   # 14번 '도시가 자람'은 블록 단위로
+print('city blocks', len(NEW), 'faces', sum(len(o.data.polygons) for o in NEW), flush=True)
 for ob, *_ in LAB: show(ob, False)
 
 # ---------- 하늘·해·안개 ----------
@@ -194,9 +260,20 @@ w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; N = w.node_tree.
 env = N.new('ShaderNodeTexEnvironment'); env.image = img(f'{PH}/sky.hdr'); mp = N.new('ShaderNodeMapping'); tc = N.new('ShaderNodeTexCoord')
 mp.inputs['Rotation'].default_value = (0, 0, math.radians(200)); Lk.new(tc.outputs['Generated'], mp.inputs['Vector']); Lk.new(mp.outputs['Vector'], env.inputs['Vector'])
 bg = N.new('ShaderNodeBackground'); o = N.new('ShaderNodeOutputWorld'); Lk.new(env.outputs['Color'], bg.inputs['Color']); Lk.new(bg.outputs['Background'], o.inputs['Surface'])
-sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = 4.2; sun.angle = math.radians(1.2); sun.color = (1, .95, .88)
-so = bpy.data.objects.new('sun', sun); col.objects.link(so); so.rotation_euler = (math.radians(56), 0, math.radians(30))
-hz = box('haze', 7000, 7000, 500, (0, 0, 250), grey=False); setmat(hz, volume('haze', (.8, .86, .95), .00007)); ground.scale = (6, 6, 1)
+sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = 5.0; sun.angle = math.radians(1.2); sun.color = (1, .87, .7)
+so = bpy.data.objects.new('sun', sun); col.objects.link(so); so.rotation_euler = (math.radians(60), 0, math.radians(30))
+def far_city(m):
+    N = m.node_tree.nodes; L = m.node_tree.links; bs = [n for n in N if n.type == 'BSDF_PRINCIPLED'][0]
+    src = bs.inputs['Base Color'].links[0].from_socket
+    geo = N.new('ShaderNodeNewGeometry'); ln = N.new('ShaderNodeVectorMath'); ln.operation = 'LENGTH'; L.new(geo.outputs['Position'], ln.inputs[0])
+    mr = N.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = 2150; mr.inputs['From Max'].default_value = 2500; L.new(ln.outputs['Value'], mr.inputs['Value'])
+    br = N.new('ShaderNodeTexBrick'); br.inputs['Scale'].default_value = .09; br.inputs['Mortar Size'].default_value = .12
+    br.inputs['Color1'].default_value = (.16, .18, .24, 1); br.inputs['Color2'].default_value = (.3, .2, .16, 1); br.inputs['Mortar'].default_value = (.3, .3, .3, 1)
+    L.new(geo.outputs['Position'], br.inputs['Vector'])
+    mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'; L.new(mr.outputs['Result'], mx.inputs['Factor']); L.new(src, mx.inputs[6]); L.new(br.outputs['Color'], mx.inputs[7])
+    L.new(mx.outputs[2], bs.inputs['Base Color'])
+far_city(groundM)
+hz = box('haze', 7000, 7000, 500, (0, 0, 250), grey=False); setmat(hz, volume('haze', (.72, .82, 1.0), .00005)); ground.scale = (2.5, 2.5, 1)
 
 # ---------- 시간에 따라 바뀌는 색 ----------
 def colors(t):
@@ -210,20 +287,40 @@ def colors(t):
     melt = sm(p10[0] + .3, p10[0] + 1.6, t)
     for o, _ in TANK: o.color = (1, .3, .05, melt)
 
+# ---------- 철골이 카메라 바로 앞을 휙 가리는 깜빡임 막기 ----------
+LATT = SEG + [o for o, _ in FOREST] + list(TOW3)
+def near_clip():
+    """카메라에서 8m 안에 철골이 있으면 그만큼만 앞을 잘라 낸다 (리벳 판·용접보다 앞까지만)."""
+    dg = bpy.context.evaluated_depsgraph_get(); c = cam.matrix_world.translation; dmin = 1e9
+    for o in LATT:
+        if o.hide_render: continue
+        mw = o.matrix_world; inv = mw.inverted(); lc = inv @ c
+        bb = [Vector(v) for v in o.bound_box]; lo = Vector((min(v.x for v in bb), min(v.y for v in bb), min(v.z for v in bb))); hi = Vector((max(v.x for v in bb), max(v.y for v in bb), max(v.z for v in bb)))
+        if any(lc[i] < lo[i] - 4 or lc[i] > hi[i] + 4 for i in range(3)): continue
+        ok, loc, _, _ = o.evaluated_get(dg).closest_point_on_mesh(lc)
+        if ok: dmin = min(dmin, ((mw @ loc) - c).length)
+    clip = .05
+    if dmin < 8:
+        pc = cam.matrix_world.inverted() @ plate.matrix_world.translation   # 판이 화면 앞쪽에 있을 때만 판보다 앞까지로 제한
+        lim = (-pc.z - 2.2) if (not plate.hide_render and pc.z < 0) else 99
+        clip = max(.05, min(dmin + 15.0, 30.0, lim))
+    cd.clip_start = clip
+    if os.environ.get('CLIPDBG'): print('CLIP', round(dmin, 2), round(clip, 2), flush=True)
+
 # ---------- 렌더 ----------
 r = sc.render; r.engine = 'BLENDER_EEVEE'; r.resolution_x = 1080; r.resolution_y = 1920; r.resolution_percentage = 100
 ee = sc.eevee
 for k, v in [('taa_render_samples', 24), ('use_raytracing', True), ('use_shadows', True), ('shadow_ray_count', 2), ('shadow_step_count', 8),
-             ('use_fast_gi', True), ('volumetric_tile_size', '8'), ('volumetric_start', .5), ('volumetric_end', 4000), ('use_volumetric_shadows', True)]:
+             ('use_fast_gi', True), ('volumetric_tile_size', '8'), ('volumetric_start', .5), ('volumetric_end', 4000), ('use_volumetric_shadows', True), ('shadow_pool_size', '1024'), ('shadow_resolution_scale', 1.0)]:
     if hasattr(ee, k):
         try: setattr(ee, k, v)
         except Exception as e: print('skip', k, e)
-sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'
+sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'
 r.image_settings.file_format = 'PNG'; os.makedirs(os.path.dirname(OUT), exist_ok=True)
 frames = [(round(t * FPS), OUT + f'{i + 1:02d}.png') for i, t in enumerate(TIMES)] if TIMES else \
          [(f, OUT + f'{f:04d}.png') for f in range(0, int(round(T_END * FPS)) + 1)]
 for f, path in frames:
     if os.path.exists(path) and os.path.getsize(path) > 1000: continue
-    t = f / FPS; update(t); colors(t); bpy.context.view_layer.update(); r.filepath = path
+    t = f / FPS; update(t); colors(t); bpy.context.view_layer.update(); near_clip(); r.filepath = path
     bpy.ops.render.render(write_still=True); print('FRAME', f, flush=True)
 print('DONE')
