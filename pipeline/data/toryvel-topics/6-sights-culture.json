@@ -1,0 +1,739 @@
+[
+ {
+  "id": "명소-01",
+  "cat": "명소·유적",
+  "title": "앙코르와트의 일본인 낙서",
+  "place": "캄보디아 시엠레아프",
+  "hook": "400년 전 앙코르와트 기둥에 낙서한 일본인이 있습니다",
+  "fun": "엉뚱한 나라에 와 놓고 인도 성지에 도착했다고 믿었다",
+  "score": 5,
+  "story": "1632년 일본인 모리모토 우콘다유가 배를 타고 앙코르와트에 온다 → 당시 일본인들은 이곳을 부처가 머문 인도의 기원정사로 여겼다 → 감격해서 기둥에 먹으로 방문 기록을 남긴다 → 나중에 '기원정사 도면'이라는 이름의 앙코르와트 평면도까지 일본에 전해진다 → 지금은 그 낙서가 17세기 교류를 보여 주는 사료다",
+  "see": "사원 안 기둥에 남은 희미한 먹글씨 찾기(만지지 말 것)",
+  "timing": "상시",
+  "fit": "3D",
+  "check": "확인",
+  "note": "일본인 묵서 수는 11개, 14개 등 자료마다 다르다. 도면을 그린 사람과 모리모토는 다른 인물로 다뤄야 한다. 본인이 정말 착각했는지는 당시 일본인들의 일반적 인식에서 나온 설명이다. 기둥 위치는 촬영 전 확인",
+  "src": [
+   "https://en.wikipedia.org/wiki/Ukondayu_Kazufusa",
+   "https://cdn.angkordatabase.asia/libs/docs/publications/the-worlds-oldest-plan-of-angkor/03_Yoshiaki-Ishizawa.pdf",
+   "https://cambodianess.com/index.php/article/why-are-there-burmese-chinese-and-japanese-texts-on-the-walls-of-angkor-wat"
+  ]
+ },
+ {
+  "id": "명소-02",
+  "cat": "명소·유적",
+  "title": "빅벤의 시간을 맞추는 옛날 동전",
+  "place": "영국 런던",
+  "hook": "빅벤은 동전 한 닢으로 시간을 맞춥니다",
+  "fun": "옛 1페니를 하나 올리면 하루에 0.4초 빨라진다",
+  "score": 4,
+  "story": "거대한 기계식 시계는 조금씩 빨라지거나 느려진다 → 추 위에 옛 페니를 올린다 → 무게중심이 올라가 추가 빨리 흔들린다 → 한 닢에 하루 0.4초, 빼면 그만큼 느려진다 → 2015년에는 약 6초까지 어긋나 뉴스가 됐다",
+  "see": "정각에 맞춰 종소리와 휴대전화 시계 비교하기",
+  "timing": "상시",
+  "fit": "3D",
+  "check": "확인",
+  "note": "'빅벤'은 원래 큰 종의 별명이고 시계의 이름은 Great Clock이다. 내부 투어 예약 여부는 별도 확인",
+  "src": [
+   "https://webtest.parliament.uk/business/news/news-by-year/2015/august/great-clock-adjustments",
+   "https://webtest.parliament.uk/about/living-heritage/building/palace/big-ben/facts-figures",
+   "https://www.cbsnews.com/amp/news/british-admit-big-bens-bongs-not-quite-on-time"
+  ]
+ },
+ {
+  "id": "명소-03",
+  "cat": "명소·유적",
+  "title": "금문교가 주황색인 이유",
+  "place": "미국 샌프란시스코",
+  "hook": "금문교의 주황색은 원래 밑칠이었습니다",
+  "fun": "해군 뜻대로였다면 꿀벌 무늬 다리가 될 뻔했다",
+  "score": 4,
+  "story": "공장에서 온 강철에 붉은 주황색 녹막이 밑칠이 발려 있다 → 해군은 안개 속에서 보이게 검정·노랑 줄무늬를 원한다 → 육군 항공대는 빨강·하양 줄무늬를 민다 → 건축가 어빙 모로는 밑칠 색이 언덕과 바다에 더 어울린다고 본다 → 그 색에서 '인터내셔널 오렌지'가 정해진다",
+  "see": "안개 낀 날 붉은 탑만 떠 있는 모습",
+  "timing": "상시(안개는 여름에 많음)",
+  "fit": "3D",
+  "check": "확인",
+  "note": "지금 색은 밑칠 그대로가 아니라 거기서 고른 별도 도료다. 최종 결정은 혼자 한 것이 아니므로 '모로가 주장했다'로 표현",
+  "src": [
+   "https://www.goldengate.org/bridge/history-research/bridge-features/color-art-deco-styling/",
+   "https://www.npr.org/2011/04/26/135150942/the-golden-gate-bridges-accidental-color",
+   "https://www.history.com/articles/6-things-you-may-not-know-about-the-golden-gate-bridge"
+  ]
+ },
+ {
+  "id": "명소-04",
+  "cat": "명소·유적",
+  "title": "110년째 못 올라가는 자유의 여신상 횃불",
+  "place": "미국 뉴욕",
+  "hook": "자유의 여신상 횃불은 1916년부터 출입 금지입니다",
+  "fun": "원인은 바로 옆 부두에서 터진 1차대전 파괴 공작이었다",
+  "score": 4,
+  "story": "예전에는 방문객이 횃불까지 올라갔다 → 1916년 7월 30일 근처 블랙톰 부두의 탄약이 폭발한다 → 파편이 팔과 횃불을 때린다 → 횃불 출입이 막히고 다시 열리지 않는다 → 상한 횃불은 1980년대에 새것으로 바꾼다 → 진짜 첫 횃불은 섬 안 박물관에 있다",
+  "see": "리버티섬 박물관에서 원래 횃불을 눈앞에서 보기",
+  "timing": "상시",
+  "fit": "3D",
+  "check": "확인",
+  "note": "지금까지 닫아 두는 이유 전부가 폭발 때문인지는 분명하지 않다고 NBC가 전한다. 새 횃불 설치는 1985년 11월, 공식 기념은 1986년 7월",
+  "src": [
+   "https://www.nps.gov/stli/faqs.htm",
+   "https://www.nbcnews.com/news/us-news/here-s-why-you-can-t-visit-statue-liberty-s-n895856",
+   "https://www.nps.gov/articles/statue-of-liberty-s-original-torch-completes-move-to-new-home.htm"
+  ]
+ },
+ {
+  "id": "명소-05",
+  "cat": "명소·유적",
+  "title": "트레비 분수에 던진 동전의 행방",
+  "place": "이탈리아 로마",
+  "hook": "트레비 분수에 던진 동전, 누가 가져갈까요",
+  "fun": "소원 빈 동전이 1년에 약 186만 유로어치 모여 이웃을 돕는다",
+  "score": 4,
+  "story": "관광객이 매일 동전을 던진다 → 물속에 그냥 두면 쌓인다 → 정기적으로 건져 자선단체 카리타스에 보낸다 → 2025년에 약 186만 유로가 모인다 → 2026년 2월 2일부터 분수 바로 앞은 2유로를 내야 들어간다 → 그 뒤 동전이 줄었다는 보도가 나온다",
+  "see": "동전 던지기, 위쪽 광장에서 무료로 보기",
+  "timing": "상시(유료 구역은 2027-12-31까지로 안내)",
+  "fit": "실사",
+  "check": "확인",
+  "note": "연도별 금액은 매체마다 다르다. 2026년 1~9월 모금액은 전년보다 약 17만~20만 유로 적다는 보도가 있으나 입장료가 원인이라고 단정하지 않는다. 시작일은 2월 2일이 다수",
+  "src": [
+   "https://turismoroma.it/en/node/168455",
+   "https://www.npr.org/2026/02/03/g-s1-108471/trevi-fountain-fee-takes-effect",
+   "https://uz.kursiv.media/en/2026-11-16/trevi-fountain-rome-income/",
+   "https://www.ilfoglio.it/en/roma-capoccia/2026/11/11/news/solidarity-with-the-coins-in-the-trevi-fountain--413396"
+  ]
+ },
+ {
+  "id": "명소-06",
+  "cat": "명소·유적",
+  "title": "콜로세움에서 자라던 식물 420종",
+  "place": "이탈리아 로마",
+  "hook": "콜로세움은 한때 거대한 정원이었습니다",
+  "fun": "맹수 털에 붙어 온 씨앗이라는 기막힌 추측이 있다",
+  "score": 4,
+  "story": "경기장이 버려지고 돌 틈에 풀이 자란다 → 1855년 영국인 의사 리처드 디킨이 식물을 하나하나 센다 → 무려 420종 → 유럽 다른 곳에 없는 식물도 있었다고 전한다 → 경기에 끌려온 아프리카 동물 털에 씨앗이 붙어 왔다는 추측이 나온다 → 발굴과 청소로 대부분 뽑히고, 약 240종이 남았다는 조사가 나온다",
+  "see": "돌 틈에 아직 자라는 풀 찾아보기, 디킨의 책은 온라인 무료 공개",
+  "timing": "상시",
+  "fit": "3D",
+  "check": "확인",
+  "note": "420종 기록은 확실하지만 동물 털 이야기는 증명되지 않은 추측이다. 반드시 '추측'이라고 말한다. 현재 종 수는 242종과 243종으로 자료가 조금 다르다",
+  "src": [
+   "https://publicdomainreview.org/collection/richard-deakin-flora-of-the-colosseum-of-rome",
+   "https://www.biodiversitylibrary.org/bibliography/137347",
+   "https://openculture.com/2021/12/when-the-colosseum-in-rome-became-the-home-of-hundreds-of-exotic-plant-species.html"
+  ]
+ },
+ {
+  "id": "명소-07",
+  "cat": "명소·유적",
+  "title": "후지산 꼭대기의 땅 주인",
+  "place": "일본 시즈오카·야마나시",
+  "hook": "후지산 꼭대기에는 땅 주인이 있습니다",
+  "fun": "주인은 나라가 아니라 신사인데, 어느 현인지는 아직 안 정했다",
+  "score": 4,
+  "story": "에도 막부가 후지산 8합목 위를 신사 땅으로 인정한다 → 근대에 국유지가 된다 → 신사가 돌려 달라고 소송한다 → 최고재판소가 신사의 손을 들어 준다 → 2004년 약 385만㎡를 넘겨받는다 → 그런데 정상 부근은 두 현의 경계가 정해지지 않았다",
+  "see": "정상의 신사 오쿠미야, 8합목 위부터는 신사 경내를 걷는 셈",
+  "timing": "등산철(여름)",
+  "fit": "3D",
+  "check": "일부",
+  "note": "소유권 판결은 시즈오카현 자료로 확인. 경계 미정 때문에 등기가 끝나지 않았다는 보도와 해결됐다는 글이 엇갈린다. 도로 등 제외된 땅이 있을 수 있어 '정상 전부'라고 단정하지 않는다",
+  "src": [
+   "https://www.pref.shizuoka.jp/kankosports/bunkageijutsu/bunkazai/1002825/1041003/1041889/1004987/1021572.html",
+   "https://tabi-mag.jp/travel-themap03/",
+   "https://gendai.media/articles/-/104240"
+  ]
+ },
+ {
+  "id": "명소-08",
+  "cat": "명소·유적",
+  "title": "그랜드센트럴역의 거꾸로 된 하늘",
+  "place": "미국 뉴욕",
+  "hook": "뉴욕 그랜드센트럴역 천장은 하늘이 뒤집혀 있습니다",
+  "fun": "개통 두 달도 안 돼 승객이 먼저 틀린 걸 알아챘다",
+  "score": 4,
+  "story": "역 천장에 거대한 별자리를 그린다 → 동쪽과 서쪽이 뒤바뀐다 → 1913년 통근하던 승객이 발견한다 → 철거하지 않고 그대로 둔다 → 세월이 지나 천장이 새까매진다 → 1990년대에 닦아 내면서 일부러 때 묻은 네모를 남긴다",
+  "see": "천장 구석의 검은 네모 찾기, 오리온자리 방향 확인하기",
+  "timing": "상시",
+  "fit": "3D",
+  "check": "확인",
+  "note": "'신이 밖에서 본 하늘이라 일부러 그랬다'는 해석도 있다. 때가 담배 연기라는 유명한 설은 복원 업체가 검사 결과로 부인하므로 쓰지 않는다. 오리온만 방향이 맞다는 설명도 있다",
+  "src": [
+   "https://www.mentalfloss.com/culture/architecture/why-grand-central-terminal-ceiling-has-one-black-spot",
+   "https://johncanningco.com/sky-mural-restoration-at-grand-central-terminal/",
+   "https://blogs.library.columbia.edu/rbml/2021/03/02/jacoby-and-grand-central/",
+   "https://www.untappedcities.com/the-hidden-history-of-grand-central-terminals-celestial-ceiling/"
+  ]
+ },
+ {
+  "id": "명소-09",
+  "cat": "명소·유적",
+  "title": "노이슈반슈타인성은 가짜 중세 성",
+  "place": "독일 바이에른",
+  "hook": "이 중세 성에는 수세식 화장실과 전화가 있었습니다",
+  "fun": "아무도 못 보게 지은 성이 왕이 죽고 7주 만에 관광지가 됐다",
+  "score": 4,
+  "story": "루트비히 2세가 혼자 숨어 지낼 중세풍 성을 짓기 시작한다(1869) → 겉은 중세인데 안에는 자동 물내림 화장실과 전화를 넣는다 → 돈이 끝없이 들어 빚이 쌓인다 → 1886년 6월 왕이 죽는다 → 1886년 8월 1일 일반에 문을 연다 → 왕좌의 방에는 끝내 왕좌가 없다",
+  "see": "왕좌 없는 왕좌의 방, 성 안 투어",
+  "timing": "상시",
+  "fit": "3D",
+  "check": "확인",
+  "note": "개방일은 바이에른 궁전관리청 자료로 확인. 전화의 통화 범위는 자료마다 다르다. 디즈니 성 비교 화면은 저작권 주의",
+  "src": [
+   "https://www.schloss.bayern.de/englisch/palace/objects/neuschw.htm",
+   "https://www.schloss.bayern.de/deutsch/service/infomat/screen-pdf/neuschwan_engl.pdf",
+   "https://munich.travel/en/topics/arts-culture/ludwig-the-geek-the-high-tech-king",
+   "https://history.howstuffworks.com/european-history/neuschwanstein-castle.htm"
+  ]
+ },
+ {
+  "id": "자연-01",
+  "cat": "자연",
+  "title": "위성이 눈금을 맞추는 우유니 소금사막",
+  "place": "볼리비아 우유니",
+  "hook": "우주의 위성은 이 소금사막을 자로 씁니다",
+  "fun": "서울보다 훨씬 넓은 땅의 높낮이 차가 1m도 안 된다",
+  "score": 4,
+  "story": "위성은 우주에서 땅과 얼음의 높이를 잰다 → 몇 cm만 틀려도 빙하 변화를 잘못 읽는다 → 높이를 정확히 아는 넓고 평평한 땅이 필요하다 → 연구진이 2002년 GPS를 단 차로 소금사막 54×45km를 달리며 높이를 잰다 → NASA 위성 ICESat이 그 위를 지날 때 값을 비교해 오차를 찾는다",
+  "see": "우기에는 하늘이 비치는 거울, 건기에는 육각형 소금 무늬",
+  "timing": "물거울은 대체로 우기(12~4월 무렵)",
+  "fit": "3D",
+  "check": "확인",
+  "note": "'위성이 전부 여기서 보정한다'가 아니라 보정 장소 가운데 하나다. GPS 조사 구역은 소금사막의 일부다. 1m 미만은 약 9,000㎢ 기준 자료. 완전한 수평이 아니라 지구 중력에 맞춰 아주 완만하게 굽어 있다는 점은 별도 확인",
+  "src": [
+   "https://escholarship.org/uc/item/9n04k1n7",
+   "https://ntrs.nasa.gov/citations/20050071074",
+   "https://www.esa.int/spaceinimages/Images/2017/07/Uyuni_salt_flat_Bolivia",
+   "https://assets.atlasobscura.com/articles/satellite-calibration-salar-de-uyuni"
+  ]
+ },
+ {
+  "id": "자연-02",
+  "cat": "자연",
+  "title": "혼자 움직이는 데스밸리의 돌",
+  "place": "미국 캘리포니아",
+  "hook": "사막 한가운데서 돌이 혼자 움직입니다",
+  "fun": "범인은 강풍도 외계인도 아닌 창문 유리만큼 얇은 얼음이었다",
+  "score": 4,
+  "story": "마른 호수 바닥에 돌이 끌린 자국만 남아 있다 → 움직이는 걸 본 사람이 없다 → 연구팀이 돌에 GPS를 달고 기다린다 → 2013년 12월, 얕게 고인 물이 밤새 얼었다가 깨진다 → 5mm도 안 되는 얼음판이 산들바람에 밀려 돌을 민다 → 물이 마르면 자국만 남는다",
+  "see": "레이스트랙 플라야에서 돌 뒤에 난 긴 자국 보기",
+  "timing": "상시(젖었을 때는 들어가지 말 것)",
+  "fit": "3D",
+  "check": "확인",
+  "note": "바람은 시속 약 16km. 길이 험해 사륜구동과 튼튼한 타이어를 권한다. 돌을 옮기거나 젖은 바닥을 밟으면 자국이 망가진다",
+  "src": [
+   "https://www.nps.gov/deva/planyourvisit/the-racetrack.htm?mobr=1",
+   "https://nps.gov/deva/learn/news/racetrack.htm",
+   "https://today.ucsd.edu/story/mystery_solved_sailing_stones_of_death_valley_seen_in_action_for_the_first",
+   "https://www.npr.org/2014/08/28/343681708/an-icy-solution-to-the-mystery-of-the-slithering-stones"
+  ]
+ },
+ {
+  "id": "자연-03",
+  "cat": "자연",
+  "title": "와이토모 동굴의 별빛은 덫",
+  "place": "뉴질랜드 와이토모",
+  "hook": "이 동굴의 별은 벌레를 잡아먹습니다",
+  "fun": "별처럼 예쁜 빛이 배고픈 애벌레의 낚시질이다",
+  "score": 4,
+  "story": "캄캄한 동굴 천장에 푸른 별이 가득하다 → 별이 아니라 파리 무리에 드는 곤충의 애벌레다 → 천장에 끈끈한 방울이 달린 실을 수십 가닥 늘어뜨린다 → 빛을 켜면 날벌레가 밤하늘인 줄 알고 날아온다 → 실에 걸리면 끌어올려 먹는다 → 먹이가 모자라면 서로 잡아먹기도 한다",
+  "see": "배를 타고 불빛 아래 지나가기",
+  "timing": "상시",
+  "fit": "3D",
+  "check": "확인",
+  "note": "배고플수록 밝다는 이야기는 KQED에 나오지만 출처가 약하다는 표시도 있어 조심. 벌레가 정말 '밤하늘'로 착각하는지는 비유다. 동굴 안 촬영 금지 여부 확인",
+  "src": [
+   "https://www.kqed.org/science/728719/these-carnivorous-worms-catch-bugs-by-mimicking-the-night-sky",
+   "https://teara.govt.nz/mi/glow-worms/print",
+   "https://www.scientificamerican.com/blog/artful-amoeba/the-glowing-spider-worms-of-new-zealand/"
+  ]
+ },
+ {
+  "id": "자연-04",
+  "cat": "자연",
+  "title": "요세미티의 불타는 폭포",
+  "place": "미국 캘리포니아",
+  "hook": "2월에 며칠만, 이 폭포는 용암처럼 변합니다",
+  "fun": "옛날에는 사람이 진짜 불덩이를 절벽에서 떨어뜨렸다",
+  "score": 5,
+  "story": "옛 요세미티는 밤마다 모닥불 숯을 절벽 아래로 쏟는 쇼를 했다 → 자연공원에 맞지 않는다며 1968년에 끝낸다 → 5년 뒤 한 사진가가 다른 폭포가 노을에 불타는 모습을 찍는다 → 2월 중하순 해 질 때만 빛이 폭포에 딱 맞는다 → 물이 흐르고 하늘이 맑아야 한다 → 자연이 만든 불폭포에 사람이 몰린다",
+  "see": "호스테일 폭포 해 질 무렵 몇 분",
+  "timing": "2월 중하순",
+  "fit": "3D",
+  "check": "확인",
+  "note": "2026년에는 예약이 필요 없었다. 2027년 규정은 미확인이니 국립공원 공지 확인. 빛나는 시간과 날짜는 날씨에 따라 다르다",
+  "src": [
+   "https://www.nps.gov/yose/planyourvisit/horsetailfall.htm",
+   "https://www.nps.gov/yose/learn/news/yosemite-national-park-prepares-for-2026-horsetail-fall-viewing.htm",
+   "https://www.history.com/articles/firefall-yosemite-national-park",
+   "https://www.earthmagazine.org/article/benchmarks-january-25-1968-last-firefall-yosemite-tradition-flames-out/"
+  ]
+ },
+ {
+  "id": "자연-05",
+  "cat": "자연",
+  "title": "별 모양 모래의 정체",
+  "place": "일본 오키나와 다케토미섬",
+  "hook": "오키나와 별모래는 모래가 아닙니다",
+  "fun": "한 톨 한 톨이 바다에 살던 생물의 껍데기다",
+  "score": 4,
+  "story": "손바닥을 모래에 대면 작은 별이 붙는다 → 현미경으로 보면 뾰족한 팔까지 있다 → 해초에 붙어살던 유공충이라는 단세포 생물의 껍데기다 → 죽으면 껍데기가 파도에 밀려온다 → 멀리 가면 뾰족한 팔이 부러져 별을 찾기 어렵다",
+  "see": "카이지 해변에서 손바닥으로 별모래 찾기, 둥근 '태양의 모래'와 비교",
+  "timing": "상시",
+  "fit": "3D",
+  "check": "확인",
+  "note": "가져가도 되는지는 규칙을 확인 못 했으니 보고 돌려놓는 것으로 안내. 물살이 세서 수영에는 맞지 않는다는 안내가 있다",
+  "src": [
+   "https://www.mlit.go.jp/tagengo-db/en/R1-03055.html",
+   "https://www.nationalgeographic.com/science/article/okinawa-japan-star-sand",
+   "https://tabi-mag.jp/on0364/"
+  ]
+ },
+ {
+  "id": "자연-06",
+  "cat": "자연",
+  "title": "홋카이도 마리모가 동그란 이유",
+  "place": "일본 홋카이도 아칸호",
+  "hook": "호수 바닥에 초록 공이 굴러다닙니다",
+  "fun": "파도가 굴려 주지 않으면 공이 될 수 없다",
+  "score": 4,
+  "story": "초록 공은 동물도 이끼도 아닌 실 같은 물풀 덩어리다 → 가만히 있으면 한쪽만 햇빛을 받는다 → 바람이 만든 물결이 바닥에서 굴려 준다 → 골고루 빛을 받고 표면이 깎여 동그래진다 → 30cm 넘게 크면 속이 비기도 한다 → 폭풍에 밀려 나와도 다시 물로 돌아가 자란다",
+  "see": "아칸호의 마리모 전시 시설",
+  "timing": "겨울에는 호수가 얼어 운영 확인 필요",
+  "fit": "3D",
+  "check": "확인",
+  "note": "일본 특별천연기념물이라 채취 금지. 기념품 마리모는 호수의 천연 공과 다를 수 있으나 이번에 확인 못 했다. 전시 시설 운영 기간 확인",
+  "src": [
+   "https://www.mlit.go.jp/tagengo-db/en/H30-00019.html",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC8581023",
+   "https://nazology.kusuguru.co.jp/archives/91861"
+  ]
+ },
+ {
+  "id": "자연-07",
+  "cat": "자연",
+  "title": "해를 따라 출퇴근하는 해파리 호수",
+  "place": "팔라우 록아일랜드",
+  "hook": "이 호수의 해파리들은 매일 해를 따라 이동합니다",
+  "fun": "몸속에 농사짓는 해파리라 밭에 햇빛을 줘야 한다",
+  "score": 4,
+  "story": "갇힌 바닷물 호수에 황금 해파리가 산다 → 몸속에 광합성하는 조류를 키운다 → 조류가 먹이를 만들려면 햇빛이 필요하다 → 아침부터 해를 따라 떼로 헤엄친다 → 호숫가 그늘에는 해파리를 먹는 말미잘이 있어 피한다 → 2016년 가뭄 때 급히 줄어 문을 닫았다가 2019년쯤 다시 열었다",
+  "see": "허가증을 사고 안내인과 스노클링",
+  "timing": "상시(개체 수와 개방 여부 확인)",
+  "fit": "3D",
+  "check": "확인",
+  "note": "'독이 전혀 없다'고 말하지 않는다. 2026년 3월 여행사 글은 다시 많아졌다고 하지만 홍보 글이다. 허가증 값과 현재 규칙은 공식 확인 필요",
+  "src": [
+   "https://www.nationalgeographic.com/animals/invertebrates/facts/golden-jellyfish",
+   "https://www.nsf.gov/news/jellyfish-far-passive-drifters-currents",
+   "https://amp.cnn.com/cnn/travel/article/palau-jellyfish-lake-reopens"
+  ]
+ },
+ {
+  "id": "자연-08",
+  "cat": "자연",
+  "title": "모리셔스의 바닷속 폭포",
+  "place": "모리셔스 르몬",
+  "hook": "바닷속으로 폭포가 떨어집니다",
+  "fun": "떨어지는 건 물이 아니라 모래다",
+  "score": 4,
+  "story": "하늘에서 보면 바다가 절벽 아래로 쏟아진다 → 바닷속에 폭포가 있을 수 있을까 → 산호초 틈으로 물살이 모래를 끌고 나간다 → 밝은 모래와 짙은 바다색이 겹친다 → 눈이 폭포로 착각한다 → 배를 타고 가면 안 보인다",
+  "see": "헬기에서 보거나 르몬산에 올라 보기",
+  "timing": "맑은 날",
+  "fit": "3D",
+  "check": "확인",
+  "note": "바닥이 갑자기 4,000m로 떨어진다는 설명과 깊이가 비슷하다는 모리셔스항공 설명이 충돌한다. 깊이 숫자는 쓰지 않는다",
+  "src": [
+   "https://www.airmauritius.com/plan/travel-inspirations/does-mauritius-have-a-hidden-underwater-waterfall-",
+   "https://www.snopes.com/fact-check/underwater-waterfall-mauritius/",
+   "https://atlasobscura.com/places/underwater-waterfall-mauritius"
+  ]
+ },
+ {
+  "id": "문화-01",
+  "cat": "문화·규칙",
+  "title": "베네치아 곤돌라가 검은 이유",
+  "place": "이탈리아 베네치아",
+  "hook": "베네치아 곤돌라는 원래 알록달록했습니다",
+  "fun": "부자들 자랑이 너무 심해서 나라가 색을 금지했다",
+  "score": 4,
+  "story": "귀족들이 곤돌라를 금장식과 비단으로 꾸민다 → 서로 더 화려하게 꾸미려고 경쟁한다 → 베네치아 정부가 1562년 사치 금지법으로 검은색만 쓰게 한다 → 벌금을 내고 버티는 부자도 있었다고 전한다 → 법은 사라졌지만 검은색은 전통으로 남는다",
+  "see": "검은 배에 남은 쇠 장식 보기, 한쪽으로 살짝 휜 배 모양 찾기",
+  "timing": "상시",
+  "fit": "3D",
+  "check": "일부",
+  "note": "1562년은 여러 자료가 일치하지만 법령 원문은 못 봤다. 페스트를 애도하는 색이라는 설은 근거가 약하다. 연구자는 16~18세기에 걸쳐 여러 차례 규제가 있었다고 하므로 한 번에 끝난 것처럼 말하지 않는다. 배가 비대칭인 것(왼쪽이 약 24cm 넓음)은 보조 소재",
+  "src": [
+   "https://atlasobscura.com/articles/the-sordid-voyage-of-the-venetian-gondola",
+   "https://www.panorama.it/tempo-libero/cultura/oro-specchi-e-velluti-quando-la-gondola-era-la-supercar-dei-nobili-veneziani-prima-che-una-legge-la-tingesse-di-nero",
+   "https://iris.cnr.it/retrieve/2b87b220-dc6c-4d60-aa2a-9dd91b57170e/nuovi_approfondimenti_sulle_origini_della_gondola_veneziana.pdf",
+   "https://www.traveller.com.au/why-does-the-venetian-gondola-looks-lopsided-h1la7s"
+  ]
+ },
+ {
+  "id": "문화-02",
+  "cat": "문화·규칙",
+  "title": "서버실에 과자를 모시는 대만",
+  "place": "대만 타이베이·신주",
+  "hook": "대만 서버실에는 과자가 놓여 있습니다",
+  "fun": "반드시 초록색이어야 하고 유통기한이 지나면 안 된다",
+  "score": 5,
+  "story": "기계가 자꾸 멈추면 엔지니어도 불안하다 → 과자 이름 '乖乖'가 '말 잘 듣는다'는 뜻이다 → 기계 옆에 놓고 얌전히 돌아가길 빈다 → 정상 신호등처럼 초록 봉지만 쓴다 → 노랑과 빨강은 경고색이라 피한다 → 유통기한이 지나기 전에 갈아 준다 → TSMC는 자기 회사 한정판 봉지까지 만들었다",
+  "see": "편의점에서 초록색 코코넛맛 봉지 사기, 가게 계산대 옆에 놓인 봉지 찾기",
+  "timing": "상시",
+  "fit": "실사",
+  "check": "확인",
+  "note": "효과는 믿음일 뿐이다. TSMC 한정판은 직원 대상 판매로 보도됐다. 상표가 크게 보이므로 광고처럼 만들지 않는다",
+  "src": [
+   "https://www.taipeitimes.com/News/taiwan/archives/2024/01/22/2003812456",
+   "https://www.theregister.com/2024/01/27/tsmc_finds_its_green_chips/",
+   "https://www.bnext.com.tw/article/78174/tsmc-green-kuai-kuai",
+   "https://en.wikipedia.org/wiki/Kuai_Kuai_culture"
+  ]
+ },
+ {
+  "id": "문화-03",
+  "cat": "문화·규칙",
+  "title": "베토벤을 틀고 오는 대만 쓰레기차",
+  "place": "대만 전역",
+  "hook": "대만에서 베토벤이 들리면 뛰어나가야 합니다",
+  "fun": "아이스크림 차인 줄 알았는데 쓰레기차다",
+  "score": 4,
+  "story": "쓰레기를 길에 내놓으면 덥고 습해 냄새와 벌레가 생긴다 → 쓰레기가 땅에 닿지 않게 직접 차에 넣게 한다 → 차가 오는 때를 알려야 한다 → '엘리제를 위하여'나 '소녀의 기도'를 튼다 → 음악이 들리면 온 동네가 봉지를 들고 모인다 → 쓰레기 버리는 시간이 이웃 만나는 시간이 된다",
+  "see": "저녁 골목에서 음악 소리와 모이는 주민 보기",
+  "timing": "저녁(지역마다 요일·시간 다름)",
+  "fit": "실사",
+  "check": "확인",
+  "note": "왜 이 곡인지는 모른다. 장관 딸이 피아노를 쳤다는 이야기와 독일제 차에 들어 있던 곡이라는 이야기 모두 확실한 증거가 없다. 음악 차의 시작은 1960년대라는 연구가 있다",
+  "src": [
+   "https://taiwaninsight.org/2025/12/05/from-musical-garbage-trucks-to-garbage-consciousness-in-taiwan/",
+   "https://www.taipeitimes.com/News/feat/archives/2025/07/29/2003841083",
+   "https://u.osu.edu/mclc/2022/12/27/classical-trash"
+  ]
+ },
+ {
+  "id": "문화-04",
+  "cat": "문화·규칙",
+  "title": "싱가포르가 껌을 금지한 진짜 이유",
+  "place": "싱가포르",
+  "hook": "싱가포르가 껌을 막은 건 지하철 문 때문입니다",
+  "fun": "껌 하나가 새 지하철을 세웠다",
+  "score": 4,
+  "story": "새 지하철이 달리기 시작한다 → 1991년 누군가 문 센서에 껌을 붙인다 → 문이 안 닫혀 열차가 멈춘다 → 범인을 하나하나 잡기 어렵다 → 1992년 1월 3일 껌 판매와 수입, 제조를 막는다 → 2004년에는 치과용 같은 건강 목적 껌만 풀어 준다",
+  "see": "편의점에 껌이 없는 것 확인하기, MRT 타기",
+  "timing": "상시",
+  "fit": "3D",
+  "check": "확인",
+  "note": "'씹기만 해도 잡혀간다'는 식은 틀린 과장이다. 금지 대상은 판매, 수입, 제조다. 여행자가 가져가는 것도 수입이 될 수 있으니 공식 안내 확인. 우편함과 엘리베이터 단추에 붙인 껌도 이유였다",
+  "src": [
+   "https://fass.nus.edu.sg/srn/2019/01/03/chewing-gum-more-than-a-nuisance-a-tool-of-infrastructural-sabotage/",
+   "https://en.wikipedia.org/wiki/Chewing_gum_sales_ban_in_Singapore",
+   "https://nowboarding.changiairport.com/live-local/Unusual-laws-in-Singapore.html"
+  ]
+ },
+ {
+  "id": "문화-05",
+  "cat": "문화·규칙",
+  "title": "기니피그를 한 마리만 키우면 안 되는 나라",
+  "place": "스위스",
+  "hook": "스위스에서는 기니피그를 한 마리만 키울 수 없습니다",
+  "fun": "짝이 죽으면 새 짝을 빌려주는 사람이 있다",
+  "score": 4,
+  "story": "기니피그는 무리 지어 사는 동물이다 → 스위스 법은 사회성 동물을 혼자 두지 못하게 한다 → 그래서 최소 두 마리를 키운다 → 한 마리가 죽으면 법을 어기게 된다 → 새 친구를 들이면 끝없이 이어진다 → 기니피그를 빌려주는 서비스가 생긴다",
+  "see": "스위스의 동물 보호 이야기(직접 보는 명소는 아님)",
+  "timing": "상시",
+  "fit": "실사",
+  "check": "확인",
+  "note": "사회성 동물을 혼자 두면 안 된다는 원칙은 스위스 연방 정부 사이트에 있다. 법 조문 원문은 못 봤다. 대여 서비스 보도는 2013년 무렵 것이라 '있었다'로 말하고 현재 운영 여부 확인",
+  "src": [
+   "https://www.blv.admin.ch/blv/en/home/tiere/tierschutz.html",
+   "https://www.pri.org/stories/2013/08/14/rent-guinea-pig-switzerland",
+   "https://thestar.com.my/news/true-or-not/2022/10/18/quickcheck-is-it-illegal-to-own-just-one-guinea-pig-in-switzerland"
+  ]
+ },
+ {
+  "id": "문화-06",
+  "cat": "문화·규칙",
+  "title": "월급에 따라 달라지는 핀란드 과속 벌금",
+  "place": "핀란드 올란드 제도",
+  "hook": "과속 한 번에 벌금 1억 원이 넘게 나왔습니다",
+  "fun": "32km/h 넘겼는데 벌금이 12만 1천 유로",
+  "score": 4,
+  "story": "벌금이 모두 같으면 부자에게는 별것 아니다 → 핀란드는 큰 위반에 하루 소득을 기준으로 벌금을 매긴다 → 2023년 사업가 안데르스 비클뢰프가 시속 50km 구간을 82km로 달린다 → 벌금이 12만 1천 유로 → 이 사람은 2013년과 2018년에도 수만 유로를 냈다 → 그는 이 돈이 의료에 쓰이면 좋겠다고 말한다",
+  "see": "핀란드에서 렌터카를 몰 때 제한속도 표지판 지키기",
+  "timing": "상시",
+  "fit": "실사",
+  "check": "확인",
+  "note": "작은 위반은 정해진 금액을 내므로 '모든 벌금이 소득순'이라고 하지 않는다(세부 기준은 대본 전 확인). 원화 환산은 환율 날짜를 적는다. 개인을 조롱하지 않는다",
+  "src": [
+   "https://yle.fi/a/74-20035572",
+   "https://news.yahoo.com/finnish-businessman-handed-121-000-125636215.html",
+   "https://www.motor1.com/news/670856/finland-fines-driver-129k-for-speeding-20-mph-over-the-limit/"
+  ]
+ },
+ {
+  "id": "문화-07",
+  "cat": "문화·규칙",
+  "title": "일본 신호등은 초록인데 왜 파랑이라 부를까",
+  "place": "일본 전역",
+  "hook": "일본은 신호등 색을 말에 맞춰 바꿨습니다",
+  "fun": "말을 고치는 대신 불빛을 파랗게 만들었다",
+  "score": 4,
+  "story": "1930년 법에는 '초록 신호'라고 적혔다 → 신문이 '파랑·노랑·빨강'이라고 쓰면서 사람들도 파랑이라 부른다 → 일본어에서는 초록 잎도 '파랗다'고 한다 → 1947년 법까지 '파랑'으로 바뀐다 → 실제 불빛은 초록이라 말과 안 맞는다 → 1970년대 국제 기준의 초록 안에서 가장 파란 쪽으로 불빛을 맞춘다",
+  "see": "일본 신호등과 한국 신호등 색 비교 사진 찍기",
+  "timing": "상시",
+  "fit": "실사",
+  "check": "일부",
+  "note": "흐름은 여러 자동차 매체가 같지만 정부 원문은 못 봤다. 한국에서도 '파란불'이라 부르므로 공감 포인트로 쓰기 좋다",
+  "src": [
+   "https://kuruma-news.jp/post/1110868",
+   "https://kuruma-news.jp/post/516219",
+   "https://bestcarweb.jp/feature/column/740561",
+   "https://motor-fan.jp/article/211179/"
+  ]
+ },
+ {
+  "id": "문화-08",
+  "cat": "문화·규칙",
+  "title": "도쿄는 왼쪽, 오사카는 오른쪽, 나고야는 멈춤",
+  "place": "일본 도쿄·오사카·나고야",
+  "hook": "에스컬레이터에서 서는 쪽이 도시마다 다릅니다",
+  "fun": "나고야는 아예 걷지 말라는 조례를 만들었다",
+  "score": 4,
+  "story": "1967년 무렵 오사카 우메다역이 급한 사람을 위해 왼쪽을 비우라고 안내한다 → 오사카는 오른쪽에 서는 습관이 남는다 → 도쿄는 1989년쯤 저절로 반대쪽에 서기 시작한다 → 두 도시가 정반대가 된다 → 걷다가 넘어지는 사고가 문제다 → 나고야는 2023년 10월 멈춰 서서 타라는 조례를 시행한다 → 2024년 조사에서 93.3%가 서서 탄다",
+  "see": "도쿄와 오사카에서 서는 쪽 비교, 나고야역 안내판",
+  "timing": "상시",
+  "fit": "실사",
+  "check": "확인",
+  "note": "오른쪽에 서는 이유는 오사카 만국박람회설, 오른손잡이설 등 여러 가지다. 나고야 조례에 벌칙이 있는지는 별도 확인",
+  "src": [
+   "https://www.city.nagoya.jp/bousai/anzen/1034530/1015520/1015522.html",
+   "https://www.edogawa-u.ac.jp/img/media/21398.pdf",
+   "https://www.kanaloco.jp/news/social/article-496291.html",
+   "https://www.chunichi.co.jp/article/1005903"
+  ]
+ },
+ {
+  "id": "문화-09",
+  "cat": "문화·규칙",
+  "title": "태국은 왜 오후에 술을 안 팔았을까",
+  "place": "태국 전역",
+  "hook": "태국 편의점은 오후 2시가 되면 술을 막았습니다",
+  "fun": "공무원 낮술을 막으려던 규칙이 53년이나 갔다",
+  "score": 4,
+  "story": "1972년 공무원들이 점심에 술을 마시고 일을 안 한다고 본다 → 오후 2시부터 5시까지 술 판매를 막는다 → 세월이 흘러 관광객이 편의점에서 당황한다 → 2025년 12월 180일 시험으로 풀어 준다 → 2026년 5월 말 오전 11시부터 자정까지 팔 수 있게 바뀐다",
+  "see": "편의점 냉장고 앞 시간 안내문 보기",
+  "timing": "2026-05-29 이후 새 규칙 보도(2026-12-27 기준)",
+  "fit": "실사",
+  "check": "확인",
+  "note": "옛날 여행 정보에는 아직 금지로 나온다. 불교 기념일과 선거일 등 다른 제한은 따로 확인. 왕실 관보 원문은 못 봤다",
+  "src": [
+   "https://www.timeout.com/bangkok/news/alcohol-rules-052926",
+   "https://www.nationthailand.com/news/policy/40063105",
+   "https://www.deccanherald.com/world/thailand-afternoon-alcohol-ban-why-was-it-there-in-the-first-place-3819426",
+   "https://www.thaipbsworld.com/?p=312204"
+  ]
+ },
+ {
+  "id": "문화-10",
+  "cat": "문화·규칙",
+  "title": "횡단보도를 지키는 춤추는 얼룩말",
+  "place": "볼리비아 라파스",
+  "hook": "라파스 횡단보도에는 얼룩말이 춤을 춥니다",
+  "fun": "벌금 대신 얼룩말 옷을 입고 춤춰서 차를 세운다",
+  "score": 5,
+  "story": "차가 너무 많고 횡단보도에서 멈추지 않는다 → 벌금 대신 웃음으로 가르치기로 한다 → 콜롬비아 보고타의 마임 교통 안내에서 힌트를 얻는다 → 2001년 얼룩말 옷을 입은 사람들을 세운다 → 처음에는 두 명이 한 벌을 입어 불편하고 위험했다 → 한 명씩 입고 춤추며 차를 멈춘다 → 어려운 청소년에게는 일자리가 된다",
+  "see": "도심 횡단보도에서 얼룩말과 인사하기",
+  "timing": "상시(최근 운영 시간 확인)",
+  "fit": "3D",
+  "check": "확인",
+  "note": "2001년 24~25명으로 시작해 수백 명으로 늘었다는 보도. 급여와 인원은 옛 자료라 쓰지 않는다. 2026년 운영 상황은 확인 못 함.",
+  "src": [
+   "https://en.wikipedia.org/wiki/La_Paz_traffic_zebras",
+   "https://atlasobscura.com/places/la-paz-cebritas",
+   "https://www.csmonitor.com/The-Home-Forum/2017/1109/Meanwhile-in-La-Paz-Bolivia-zebras-dance-among-the-cars"
+  ]
+ },
+ {
+  "id": "문화-11",
+  "cat": "문화·규칙",
+  "title": "물고기 모양 관에 들어가는 사람들",
+  "place": "가나 아크라 테시",
+  "hook": "가나에는 비행기 모양 관이 있습니다",
+  "fun": "어부는 물고기, 운전사는 자동차를 타고 떠난다",
+  "score": 5,
+  "story": "가나 바닷가 가족들은 떠난 사람의 삶을 관에 담고 싶어 한다 → 1950년대 목수들이 배나 동물 모양 관을 만들기 시작한다 → 직업과 꿈에 맞춰 물고기, 자동차, 비행기를 깎는다 → 장례식에서 마을을 돌고 땅에 묻는다 → 이제는 외국 미술관에서도 전시한다",
+  "see": "테시의 케인 퀘이 목공소에서 만드는 모습 보기",
+  "timing": "상시(방문 전 연락)",
+  "fit": "3D",
+  "check": "확인",
+  "note": "케인 퀘이가 처음 만들었다는 유명한 이야기는 연구자들이 이의를 제기한다. 장례 문화이니 웃음거리로 만들지 않는다. 작품 형태는 저작권 주의",
+  "src": [
+   "https://www.nationalgeographic.com/travel/article/meet-the-fantasy-coffin-designers-accra-ghana",
+   "https://en.wikipedia.org/wiki/Fantasy_coffin",
+   "https://www.kanekwei.com/about"
+  ]
+ },
+ {
+  "id": "문화-12",
+  "cat": "문화·규칙",
+  "title": "하와이로 되돌아오는 저주받은 돌",
+  "place": "미국 하와이",
+  "hook": "하와이 국립공원에는 매주 돌이 우편으로 옵니다",
+  "fun": "전설이 아니라 누군가 지어낸 저주라는데 다들 무서워한다",
+  "score": 4,
+  "story": "관광객이 화산 돌을 기념으로 가져간다 → 화산의 여신 펠레가 화나 불행해진다는 소문을 듣는다 → 사과 편지와 함께 돌을 돌려보낸다 → 그런데 공원은 하와이 전통에 그런 저주가 없다고 한다 → 돌을 못 가져가게 하려던 안내인이나 공원 직원이 만들었다는 설이 있다 → 돌아온 돌은 외래 생물 걱정까지 만든다",
+  "see": "하와이 화산국립공원에서 돌은 눈으로만 보기",
+  "timing": "상시",
+  "fit": "3D",
+  "check": "속설",
+  "note": "돌이 우편으로 돌아오는 것은 사실이고 저주는 속설이다. 누가 만들었는지도 확실하지 않다. 하와이 원주민 가운데 이 이야기를 불쾌하게 여기는 사람이 많다고 하므로 여신을 희화화하지 않는다. 반송 수는 보도 당시 기준",
+  "src": [
+   "https://www.hawaiimagazine.com/?p=132554",
+   "https://news.usps.com/2016/10/28/on-the-rocks/",
+   "https://www.vice.com/en/article/hawaiis-cursed-lava-rocks-are-driving-national-park-staff-insane",
+   "https://civilbeat.org/2016/10/the-mysterious-reason-tourists-keep-mailing-rocks-back-to-hawaii/"
+  ]
+ },
+ {
+  "id": "한국-01",
+  "cat": "한국과 이어진 해외 장소",
+  "title": "도쿄타워 속 한국전쟁 탱크",
+  "place": "일본 도쿄",
+  "hook": "도쿄타워에는 한국전쟁 탱크가 들어 있다고 합니다",
+  "fun": "데이트 명소 꼭대기 철이 전쟁터에서 왔다는 이야기",
+  "score": 4,
+  "story": "1950년대 일본은 높은 탑을 짓고 싶은데 좋은 철이 모자란다 → 미군은 한국전쟁에서 상한 전차를 고철로 판다 → 그 고철을 녹여 탑의 재료로 쓴다 → 위쪽 전망대보다 높은 부분에 들어갔다고 전한다 → 1958년 12월 도쿄타워가 완성된다",
+  "see": "톱데크에서 위쪽 철골 올려다보기",
+  "timing": "상시",
+  "fit": "3D",
+  "check": "일부",
+  "note": "널리 알려졌지만 도쿄타워 공식 자료는 찾지 못했다. 전체 철의 3분의 1이라는 말과 위쪽에만 썼다는 말이 엇갈리고, 전차 90대는 근거가 약해 쓰지 않는다. 대본 전 공식 확인 필수. 간판 소재로 다른 도쿄타워 편과 겹치지 않게 조정",
+  "src": [
+   "https://bestcalendar.jp/articles/5125",
+   "https://www.haradaeigo.com/nihonbunka/w/tokyo-tawa.html",
+   "https://www.historynewsnetwork.org/article/58986",
+   "https://gendai.media/articles/-/96154"
+  ]
+ },
+ {
+  "id": "한국-02",
+  "cat": "한국과 이어진 해외 장소",
+  "title": "도자기로 만든 신사 문과 조선 도공",
+  "place": "일본 사가 아리타",
+  "hook": "이 신사는 문도 개 석상도 도자기입니다",
+  "fun": "조선에서 건너간 도공 이삼평의 기념비가 이 신사에 서 있다",
+  "score": 4,
+  "story": "일본은 하얀 도자기를 만들 줄 몰랐다 → 임진왜란·정유재란 무렵 조선 도공들이 일본으로 끌려간다 → 이삼평이 아리타에서 도자기용 돌을 찾았다고 전한다 → 마을 전체가 도자기로 먹고산다 → 1888년 장인들이 도자기로 3.7m 도리이를 만들어 바친다 → 1917년 신사에 이삼평 기념비를 세운다",
+  "see": "도자기 도리이와 도자기 고마이누, 이삼평 비, 신사 앞을 가로지르는 철길",
+  "timing": "상시(도자기 시장은 봄 연휴)",
+  "fit": "3D",
+  "check": "확인",
+  "note": "돌을 찾았다는 이야기는 일본 관광청 자료도 '전설'이라고 적는다. 시기는 1616년 설과 1600년대 초 설이 있다. 끌려온 역사를 미화하지 않는다. 이삼평이 신사의 신으로 모셔졌는지는 자료마다 설명이 달라 확인",
+  "src": [
+   "https://www.mlit.go.jp/tagengo-db/en/R2-01938.html",
+   "https://tabi-mag.jp/sx0078/",
+   "https://rurubu.jp/andmore/article/17432"
+  ]
+ },
+ {
+  "id": "한국-03",
+  "cat": "한국과 이어진 해외 장소",
+  "title": "고구려 사람을 모시는 도쿄 근처 신사",
+  "place": "일본 사이타마 히다카",
+  "hook": "도쿄에서 멀지 않은 곳에 고구려 신사가 있습니다",
+  "fun": "역 앞에서 한국 장승이 맞아 준다",
+  "score": 4,
+  "story": "고구려가 668년에 무너진다 → 일부가 바다를 건너 일본에 산다 → 716년 여러 곳의 고구려 사람 1,799명을 모아 고마군을 만든다 → 이들을 이끈 약광을 죽은 뒤 신으로 모신다 → 근대에 참배한 정치가가 총리가 되면서 '출세의 신사'로 이름난다 → 지금도 동네 역 이름이 고마역이다",
+  "see": "고마역 앞 천하대장군·지하여장군, 고마신사",
+  "timing": "상시",
+  "fit": "3D",
+  "check": "확인",
+  "note": "1,799명은 '속일본기' 기록이다. 약광의 자세한 삶은 신사 집안 전승이 많다. 참배자 가운데 총리가 6명이라는 것은 신사 소개이고 효험으로 말하지 않는다. 고마역에서는 걸어서 약 40분",
+  "src": [
+   "https://www.pref.saitama.lg.jp/documents/65008/1124207002.pdf",
+   "https://weathernews.jp/hatsumoude/spot/2003004/",
+   "https://tabi-mag.jp/sa0071/",
+   "https://dokkyo.repo.nii.ac.jp/record/591/files/P-095-Ma72-18%281%29-5.pdf"
+  ]
+ },
+ {
+  "id": "한국-04",
+  "cat": "한국과 이어진 해외 장소",
+  "title": "사마르칸트 벽화 속 깃털 모자",
+  "place": "우즈베키스탄 사마르칸트",
+  "hook": "중앙아시아 벽화에 고구려 사람이 서 있습니다",
+  "fun": "머리에 꽂은 깃털 두 개가 신분증이 됐다",
+  "score": 4,
+  "story": "1965년 사마르칸트에서 7세기 궁전 벽화가 나온다 → 여러 나라 사신이 왕 앞에 모여 있다 → 맨 끝 두 사람이 새 깃털 모자를 쓰고 고리 달린 칼을 찼다 → 고구려 벽화의 모자와 닮았다 → 고구려 사신으로 보는 해석이 힘을 얻는다 → 정말 거기까지 갔는지, 그림 본을 보고 그렸는지는 아직 다툰다",
+  "see": "아프라시압 박물관에서 깃털 모자 두 사람 찾기",
+  "timing": "상시(휴관일 확인)",
+  "fit": "3D",
+  "check": "일부",
+  "note": "'고구려 사신이 확실히 왔다'고 하면 틀린다. '고대 한국인으로 추정', '고구려 사신으로 보는 해석이 많다'로 말한다. 벽화 색이 바래 있어 복원도 저작권 확인",
+  "src": [
+   "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156384888",
+   "https://www.accesson.kr/jnah/assets/pdf/57166/journal-17-1-266.pdf",
+   "https://www.ijkaa.org/assets/pdf/77/jkaa-2-90.pdf",
+   "https://www.koreajoongangdaily.com/2009/11/26/artsDesign/Mural-reveals-ancient-connection-to-Uzbekistan/2913113.html"
+  ]
+ },
+ {
+  "id": "한국-05",
+  "cat": "한국과 이어진 해외 장소",
+  "title": "우리 반가사유상과 닮은 교토 불상",
+  "place": "일본 교토 고류지",
+  "hook": "교토에 우리 국보와 꼭 닮은 불상이 있습니다",
+  "fun": "하나는 금동, 하나는 나무인데 자세도 미소도 닮았다",
+  "score": 4,
+  "story": "교토 고류지에 뺨에 손끝을 댄 나무 불상이 있다 → 서울 국립중앙박물관의 금동 반가사유상과 모습이 거의 같다 → 초기 일본 나무 불상과 나무 종류가 다르다 → 이 불상은 한국에 많은 적송이다 → 신라에서 보냈다, 백제에서 바쳤다는 설이 나온다 → 1960년에는 대학생이 만지다 손가락을 부러뜨렸다고 전한다",
+  "see": "고류지와 국립중앙박물관 '사유의 방' 둘 다 보기",
+  "timing": "상시",
+  "fit": "3D",
+  "check": "일부",
+  "note": "만든 곳은 확정되지 않았다. '한국이 만들어 줬다'고 단정 금지. 손가락 사건은 여행 매체 한 곳에서만 확인해 당시 신문 확인 필요. 20세기 초 수리로 얼굴이 원래와 달라졌다는 점도 있다. 불상 촬영은 금지 가능성이 높아 확인. 당시 일본 불상의 나무를 한국민족문화대백과 쪽 요약은 노송나무라 하고 녹나무라는 설명도 있어 나무 이름은 대본 전 확인",
+  "src": [
+   "https://encykorea.aks.ac.kr/Article/E0005098",
+   "https://m.seoul.co.kr/news/2016/05/30/20160530031012",
+   "https://www.veltra.com/jp/yokka/article/kyoto-koryuji-butuzo/"
+  ]
+ },
+ {
+  "id": "한국-06",
+  "cat": "한국과 이어진 해외 장소",
+  "title": "조선 사신이 최고라고 써 준 바다 풍경",
+  "place": "일본 히로시마 도모노우라",
+  "hook": "조선 사신이 일본 최고라고 적어 준 창문이 있습니다",
+  "fun": "지금은 '벼랑 위의 포뇨' 마을로 더 유명하다",
+  "score": 4,
+  "story": "조선 통신사가 배를 타고 에도로 간다 → 항구 마을 도모노우라에서 쉬어 간다 → 후쿠젠지 객전 창으로 바다와 섬이 그림처럼 보인다 → 1711년 종사관 이방언이 '일동제일형승'이라고 크게 써 준다 → 그 방이 지금도 남아 있다 → 약 300년 뒤 미야자키 하야오 감독도 이 마을에 두 달 머문다",
+  "see": "다이초로 다다미방에 앉아 창문 틀로 바다 보기",
+  "timing": "상시",
+  "fit": "3D",
+  "check": "확인",
+  "note": "'일동'은 조선에서 본 해 뜨는 동쪽, 곧 일본이라는 뜻으로 풀이한다. 글을 쓴 사람은 일본 문화청 기준 이방언. 포뇨의 무대라고 감독이 직접 말한 적은 없다고 한다. 지브리 그림 사용 금지",
+  "src": [
+   "https://online.bunka.go.jp/heritages/detail/206953",
+   "https://dive-hiroshima.com/explore/2233",
+   "https://tabi-mag.jp/hm0066/",
+   "https://www.travel.co.jp/guide/article/2318/"
+  ]
+ },
+ {
+  "id": "한국-07",
+  "cat": "한국과 이어진 해외 장소",
+  "title": "루벤스가 그린 한복 입은 남자",
+  "place": "미국 로스앤젤레스 게티",
+  "hook": "400년 전 유럽 화가가 조선 옷 같은 옷을 그렸습니다",
+  "fun": "모델이 누구인지 아직도 아무도 모른다",
+  "score": 4,
+  "story": "1617년 무렵 화가 루벤스가 낯선 옷을 입은 남자를 그린다 → 20세기에 조선 옷으로 보인다는 의견이 나온다 → 이탈리아에 살았다는 '안토니오 코레아'가 모델이라는 이야기가 퍼진다 → 그림을 산 게티 미술관이 전시를 열고 따져 본다 → 두 사람이 만난 기록이 없다 → 모델이 한국인인지조차 확실하지 않다",
+  "see": "게티 미술관 온라인 소장품에서 그림 크게 보기",
+  "timing": "종이 그림이라 늘 전시하지 않을 수 있음(전시 확인)",
+  "fit": "실사",
+  "check": "속설",
+  "note": "그림과 게티 소장은 사실이고 '안토니오 코레아가 모델'은 속설이다. 2013년 전시 도록 서평은 그럴 가능성이 매우 낮다고 정리했다. 중국 상인이라는 주장도 있다. 제목에 '한국인'이라고 단정하지 않는다",
+  "src": [
+   "https://hnanews.org/hnar/reviews/looking-east-rubenss-encounter-asia/",
+   "https://www.getty.edu/art/exhibitions/looking_east/index.html",
+   "https://en.wikipedia.org/wiki/Ant%C3%B3nio_Corea",
+   "https://artsandculture.google.com/asset/man-in-korean-costume-peter-paul-rubens/BgHeND4HYu3XuA"
+  ]
+ }
+]
