@@ -7,7 +7,7 @@ from mathutils import Vector, Matrix, Quaternion
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 def arg(k, d):
     return type(d)(argv[argv.index(k) + 1]) if k in argv else d
-STILL = arg('--still', -1); FS = arg('--from', 0); FE = arg('--to', 71); SAMPLES = arg('--samples', 256); PCT = arg('--pct', 200)
+STILL = arg('--still', -1); ENGINE = arg('--engine', 'cycles'); FS = arg('--from', 0); FE = arg('--to', 71); SAMPLES = arg('--samples', 256); PCT = arg('--pct', 200)
 OUT = arg('--out', os.path.expanduser('~/Desktop/토리블/03_작업/blender/f_'))
 PH = os.path.expanduser('~/Desktop/토리블/01_소재/polyhaven')
 rnd = random.Random(11); rr = lambda a, b: rnd.uniform(a, b)
@@ -337,6 +337,14 @@ vs = hn.new('ShaderNodeVolumePrincipled'); vs.inputs['Density'].default_value = 
 ho = hn.new('ShaderNodeOutputMaterial'); hz.node_tree.links.new(vs.outputs['Volume'], ho.inputs['Volume'])
 hbm = bmesh.new(); bmesh.ops.create_cube(hbm, size=1, matrix=Matrix.Diagonal((7000, 7000, 500, 1))); hme = bpy.data.meshes.new('haze'); hbm.to_mesh(hme)
 hob = bpy.data.objects.new('haze', hme); hob.data.materials.append(hz); sc.collection.objects.link(hob); hob.location = (SP / 2, -SP / 2, 240)
+if ENGINE == 'eevee':  # 빠른 방식: 빛을 근사해서 그림
+    r.engine = 'BLENDER_EEVEE'; ee = sc.eevee
+    for k, v in [('taa_render_samples', 64), ('use_raytracing', True), ('use_shadows', True), ('shadow_ray_count', 2), ('shadow_step_count', 8),
+                 ('use_fast_gi', True), ('fast_gi_resolution', '2'), ('volumetric_tile_size', '4'), ('use_volumetric_shadows', True)]:
+        if hasattr(ee, k):
+            try: setattr(ee, k, v)
+            except Exception as e: print('skip', k, e)
+    if hasattr(ee, 'ray_tracing_options'): ee.ray_tracing_options.resolution_scale = '1'
 r.image_settings.file_format = 'PNG'; r.filepath = OUT
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 if STILL >= 0:
