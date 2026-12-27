@@ -8,3 +8,4 @@ fg/
 t/
 *.png
 *.mp4
+pt/node_modules/

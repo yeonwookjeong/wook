@@ -1,0 +1,173 @@
+<!doctype html><meta charset=utf-8><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/pt/node_modules/three/build/three.module.js","three/addons/":"/pt/node_modules/three/examples/jsm/","three-mesh-bvh":"/pt/node_modules/three-mesh-bvh/src/index.js","three-gpu-pathtracer":"/pt/node_modules/three-gpu-pathtracer/src/index.js","three/examples/jsm/":"/pt/node_modules/three/examples/jsm/","three/examples/jsm/postprocessing/Pass":"/pt/node_modules/three/examples/jsm/postprocessing/Pass.js","xatlas-web":"/pt/xatlas-stub.js"}}</script>
+<script type=module>
+// 리벳 장면 실사 시험 (경로 추적). still(t, 샘플 수) → 그 시각의 사진 같은 한 장.
+import * as T from 'three';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {WebGLPathTracer,PhysicalCamera,ProceduralEquirectTexture} from 'three-gpu-pathtracer';
+
+const Q=new URLSearchParams(location.search),W=+(Q.get('w')||1080),H=Math.round(W*16/9);
+let sd=11;const R=()=>{sd=(sd*1664525+1013904223)>>>0;return sd/4294967296},rr=(a,b)=>a+(b-a)*R(),V=(x,y,z)=>new T.Vector3(x,y,z);
+const cl=x=>Math.min(1,Math.max(0,x)),ss=(a,b,x)=>{const u=cl((x-a)/(b-a));return u*u*(3-2*u)},lp=(a,b,u)=>a+(b-a)*u;
+
+const r=new T.WebGLRenderer({antialias:false,preserveDrawingBuffer:true});r.setSize(W,H,false);r.toneMapping=T.NoToneMapping;document.body.append(r.domElement);
+const S=new T.Scene(),cam=new PhysicalCamera(40,W/H,.03,12000);cam.apertureBlades=6;
+
+/* ---------- 하늘: 낮은 해, 지평선 쪽 뿌연 빛 ---------- */
+const sunDir=new T.Vector3().setFromSphericalCoords(1,T.MathUtils.degToRad(90-14),T.MathUtils.degToRad(-152));
+const env=new ProceduralEquirectTexture(1024,512);
+{const zen=new T.Color('#3f6696'),hor=new T.Color('#cdbca6'),gnd=new T.Color('#6d6459'),sunC=new T.Color('#fff1d6'),tmp=new T.Vector3();
+ env.generationCallback=(polar,uv,coord,color)=>{tmp.setFromSpherical(polar);const y=tmp.y;
+  if(y<0){color.copy(hor).lerp(gnd,Math.min(1,-y*6));return}
+  color.copy(hor).lerp(zen,Math.pow(y,.38));const d=tmp.dot(sunDir);color.lerp(new T.Color('#ffd7a3'),Math.pow(Math.max(0,d),8)*.7);
+  if(d>.9995)color.copy(sunC).multiplyScalar(60);else color.addScalar(Math.pow(Math.max(0,d),400)*6)}}
+env.update();S.environment=env;S.background=env;S.environmentIntensity=.75;S.backgroundIntensity=1;
+const sun=new T.DirectionalLight('#ffd2a0',3.4);sun.position.copy(sunDir).multiplyScalar(500);S.add(sun,sun.target);
+
+/* ---------- 표면 질감 ---------- */
+function noiseTex(n,sc,base,amp,seed,streak=0){const c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d'),im=g.createImageData(n,n);
+ const h=(x,y)=>{const s=Math.sin(x*127.1+y*311.7+seed*74.7)*43758.5453;return s-Math.floor(s)};
+ const vn=(x,y,p)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);const w=k=>((k%p)+p)%p;return lp(lp(h(w(xi),w(yi)),h(w(xi+1),w(yi)),u),lp(h(w(xi),w(yi+1)),h(w(xi+1),w(yi+1)),u),v)};
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){let v=0,a=1,t=0;for(let o=0;o<6;o++){const f=sc*(1<<o);v+=vn(x/n*f,y/n*f*(streak?0.15:1),f)*a;t+=a;a*=.5}v/=t;
+  const sp=h(x*.37,y*.91)>.996?1:0;const i=(y*n+x)*4;for(let k=0;k<3;k++)im.data[i+k]=cl((base[k]+(v-.5)*amp[k]-sp*40)/255)*255;im.data[i+3]=255}
+ g.putImageData(im,0,0);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;return t}
+const srgb=t=>(t.colorSpace=T.SRGBColorSpace,t);
+// 1958년 공사 중 철골: 붉은 녹막이 칠이 바랜 위에 먼지·녹 얼룩
+const steelMap=srgb(noiseTex(512,7,[74,58,52],[80,52,40],2,1));steelMap.repeat.set(1,3);
+const steelRough=noiseTex(256,8,[200,200,200],[90,90,90],5);
+const steel=new T.MeshStandardMaterial({map:steelMap,roughnessMap:steelRough,roughness:.9,metalness:.25});
+const plateM=new T.MeshStandardMaterial({map:srgb(noiseTex(512,6,[70,56,50],[76,50,40],8)),roughnessMap:steelRough,roughness:.85,metalness:.25});
+const rivetM=new T.MeshStandardMaterial({color:'#4a3a33',roughness:.6,metalness:.5});
+const woodT=srgb(noiseTex(256,4,[126,102,76],[50,40,30],3,1));woodT.repeat.set(1,1);
+const wood=new T.MeshStandardMaterial({map:woodT,roughness:.92});
+const pipe=new T.MeshStandardMaterial({color:'#6c6862',roughness:.45,metalness:.8});
+const cloth=['#4f5559','#5e5646','#3f4652','#6a5f4d'].map(c=>new T.MeshStandardMaterial({color:c,roughness:1}));
+const skin=new T.MeshStandardMaterial({color:'#9c7258',roughness:.7});
+const groundM=new T.MeshStandardMaterial({map:(()=>{const t=srgb(noiseTex(512,10,[112,104,92],[40,36,30],7));t.repeat.set(60,60);return t})(),roughness:1});
+
+/* ---------- 부재 만들기 ---------- */
+const parts=new Map();// 재질별로 모았다가 한 덩어리로 합친다 (경로 추적용)
+const put=(geo,mat,m4)=>{const g=geo.clone();g.applyMatrix4(m4);(parts.get(mat)||parts.set(mat,[]).get(mat)).push(g)};
+const O=new T.Object3D();const M=()=>{O.updateMatrix();return O.matrix.clone()};
+const Lsh=(a,t)=>{const s=new T.Shape();s.moveTo(0,0);s.lineTo(a,0);s.lineTo(a,t);s.lineTo(t,t);s.lineTo(t,a);s.lineTo(0,a);s.closePath();return s};
+const gc={};const Lgeo=(a,t)=>gc[a+'_'+t]||(gc[a+'_'+t]=new T.ExtrudeGeometry(Lsh(a,t),{depth:1,bevelEnabled:true,bevelThickness:t*.15,bevelSize:t*.15,bevelSegments:1}));
+function angle(a,b,size,th,roll,mat=steel){O.position.copy(a);O.scale.set(1,1,1);O.rotation.set(0,0,0);O.lookAt(b);O.rotateZ(roll);O.translateX(-size/2);O.translateY(-size/2);O.scale.z=a.distanceTo(b);put(Lgeo(size,th),mat,M())}
+const boxG=new T.BoxGeometry(1,1,1),rbG=new RoundedBoxGeometry(1,1,1,2,.02);
+function box(c,sx,sy,sz,mat,q){O.position.copy(c);O.rotation.set(0,0,0);if(q)O.quaternion.copy(q);O.scale.set(sx,sy,sz);put(boxG,mat,M())}
+const rivG=new T.SphereGeometry(.017,12,6,0,Math.PI*2,0,Math.PI/2);
+function rivetsOn(c,q,w,h,n,m,skip){for(let i=0;i<n;i++)for(let j=0;j<m;j++){if(skip&&skip(i,j))continue;O.position.copy(V((i-(n-1)/2)*w/n,(j-(m-1)/2)*h/m,.011).applyQuaternion(q).add(c));O.quaternion.copy(q);O.rotateX(Math.PI/2);O.scale.setScalar(rr(.92,1.06));put(rivG,rivetM,M())}}
+
+/* ---------- 주인공 다리 ---------- */
+const lean=V(.22,1,.22).normalize(),C4=[[1,1],[-1,1],[-1,-1],[1,-1]];
+const wAt=y=>lp(9,6.2,y/62);const P=(y,sx,sz)=>V(0,0,0).addScaledVector(lean,y).add(V(sx*wAt(y)/2,0,sz*wAt(y)/2));
+for(const[sx,sz]of C4){angle(P(0,sx,sz),P(62,sx,sz),.42,.035,0);angle(P(0,sx,sz),P(62,sx,sz),.42,.035,Math.PI)}
+for(let y=0;y<=62;y+=5.2)for(let k=0;k<4;k++){const a=C4[k],b=C4[(k+1)%4],p0=P(y,...a),p1=P(y,...b);angle(p0,p1,.22,.022,0);
+ if(y+5.2<=62.1){angle(p0,P(y+5.2,...b),.18,.02,0);angle(p1,P(y+5.2,...a),.18,.02,Math.PI/2)}
+ const nrm=V(a[0]+b[0],0,a[1]+b[1]).normalize(),c=p0.clone().addScaledVector(nrm,.25);O.position.copy(c);O.rotation.set(0,0,0);O.lookAt(c.clone().add(nrm));const q=O.quaternion.clone();box(c,1.1,1.1,.018,plateM,q);rivetsOn(c,q,1.1,1.1,5,5)}
+
+/* 나머지 세 다리 + 첫 단 트러스 + 데릭 */
+const SP=96,ctr=V(SP/2,0,SP/2);
+for(const[dx,dz]of[[SP,0],[0,SP],[SP,SP]]){const b=V(dx,0,dz),d=ctr.clone().sub(b).setY(0).normalize().multiplyScalar(.22);d.y=1;d.normalize();
+ const Pf=(y,sx,sz)=>b.clone().addScaledVector(d,y).add(V(sx*lp(9,6.4,y/58)/2,0,sz*lp(9,6.4,y/58)/2));
+ for(const c of C4){angle(Pf(0,...c),Pf(58,...c),.5,.05,0);angle(Pf(0,...c),Pf(58,...c),.5,.05,Math.PI)}
+ for(let y=0;y<58;y+=5.8)for(let k=0;k<4;k++){const a=C4[k],e=C4[(k+1)%4];angle(Pf(y,...a),Pf(y,...e),.3,.03,0);angle(Pf(y,...a),Pf(Math.min(58,y+5.8),...e),.25,.03,0);angle(Pf(y,...e),Pf(Math.min(58,y+5.8),...a),.25,.03,0)}}
+{const y=54,pts=[V(0,0,0),V(SP,0,0),V(SP,0,SP),V(0,0,SP)].map(b=>b.clone().add(ctr.clone().sub(b).setY(0).normalize().multiplyScalar(y*.22)).setY(y));
+ for(let k=0;k<4;k++){const a=pts[k],b=pts[(k+1)%4];angle(a,b,.5,.05,0);angle(a.clone().setY(y-6),b.clone().setY(y-6),.4,.04,0);for(let i=0;i<8;i++){const p=a.clone().lerp(b,i/8),q=a.clone().lerp(b,(i+1)/8);angle(p.clone().setY(y-6),q,.25,.03,0);angle(p.clone().setY(y-6),p,.25,.03,0)}}
+ const m=ctr.clone().setY(y);for(let i=0;i<4;i++)angle(m.clone().add(V(Math.cos(i*1.57)*3,0,Math.sin(i*1.57)*3)),m.clone().setY(y+30),.3,.03,0);angle(m.clone().setY(y+27),m.clone().add(V(-18,24,-6)),.25,.03,0)}
+
+/* ---------- 비계·발판 ---------- */
+const tubeG=new T.CylinderGeometry(.024,.024,1,8);
+const tube=(a,b)=>{O.position.copy(a).lerp(b,.5);O.rotation.set(0,0,0);O.scale.set(1,1,1);O.lookAt(b);O.rotateX(Math.PI/2);O.scale.set(1,a.distanceTo(b),1);put(tubeG,pipe,M())};
+const DECK=[];
+for(const y of[26.2,31.4-1.55,36.6,41.8]){const c=P(y,0,0),w=wAt(y)/2+1.4,cs=[V(-w,0,-w),V(w,0,-w),V(w,0,w),V(-w,0,w)].map(o=>c.clone().add(o));
+ for(let k=0;k<4;k++){const a=cs[k],b=cs[(k+1)%4];tube(a,b);tube(a.clone().add(V(0,1.05,0)),b.clone().add(V(0,1.05,0)));tube(a,a.clone().add(V(0,5.2,0)));
+  const n=V(b.z-a.z,0,a.x-b.x).normalize();for(let i=0;i<3;i++){const o=n.clone().multiplyScalar(-.25-i*.32);const mid=a.clone().lerp(b,.5).add(o).add(V(0,.04+rr(-.005,.005),0));O.position.copy(mid);O.rotation.set(0,0,0);O.lookAt(b.clone().add(o).add(V(0,mid.y-b.y,0)));O.rotateY(Math.PI/2+rr(-.008,.008));O.scale.set(a.distanceTo(b),.05,.29);put(boxG,wood,M())}}
+ DECK.push({c,w})}
+
+/* ---------- 주인공 이음판 (카메라 앞) ---------- */
+const HY=31.4,HC=P(HY,1,-1),fn=V(0,0,-1);
+const hp=HC.clone().add(V(-.5,-.08,-.26));O.position.copy(hp);O.rotation.set(0,0,0);O.lookAt(hp.clone().add(fn));const hq=O.quaternion.clone();
+O.position.copy(hp);O.quaternion.copy(hq);O.scale.set(1,1,1);put(new RoundedBoxGeometry(1.25,1.15,.022,2,.008),plateM,M());
+const hole=V(-.417,.36,.011),target=hole.clone().applyQuaternion(hq).add(hp);
+rivetsOn(hp,hq,1.25,1.15,9,8,(i,j)=>(i>2&&i<6&&j>2&&j<6)||(i==1&&j==6));
+angle(hp.clone().add(V(-.1,.05,-.03)),hp.clone().add(V(-3.2,2.4,-.03)),.2,.02,0);angle(hp.clone().add(V(-.2,-.25,-.03)),hp.clone().add(V(-4.5,-.25,-.03)),.22,.022,0);
+const nW=V(0,0,1).applyQuaternion(hq),sideW=V(1,0,0).applyQuaternion(hq);
+
+/* ---------- 작업자: 관절 있는 몸 ---------- */
+const cap=(r,l)=>new T.CapsuleGeometry(r,l,6,12);
+function limb(a,b,rad,mat){O.position.copy(a).lerp(b,.5);O.rotation.set(0,0,0);O.scale.set(1,1,1);O.lookAt(b);O.rotateX(Math.PI/2);put(cap(rad,Math.max(.01,a.distanceTo(b)-rad*2)),mat,M())}
+function worker(base,face,pose,ci){const q=new T.Quaternion().setFromAxisAngle(V(0,1,0),face),L=v=>v.clone().applyQuaternion(q).add(base);const m=cloth[ci%4],m2=cloth[(ci+1)%4];
+ const hipY=.92,bend=pose.bend||0,chest=L(V(0,1.38,Math.sin(bend)*.35)),hip=L(V(0,hipY,0));
+ for(const s of[-1,1]){const kn=L(V(s*.1,.48,(pose.kn||0)*s*.12+.04)),ft=L(V(s*.11,.06,(pose.kn||0)*s*.18));limb(L(V(s*.1,hipY,0)),kn,.068,m2);limb(kn,ft,.06,m2);O.position.copy(ft).add(V(0,-.02,0));O.rotation.set(0,face,0);O.scale.set(.11,.08,.26);O.position.add(V(0,0,.05).applyQuaternion(q));put(boxG,cloth[2],M())}
+ limb(hip,chest,.16,m);
+ const sh=[-1,1].map(s=>L(V(s*.2,1.42,Math.sin(bend)*.33)));
+ sh.forEach((p,k)=>{const s=k?1:-1,a=pose.arm?pose.arm[k]:[.05,.0,.25],el=p.clone().add(V(s*.05,-.26,0).applyAxisAngle(V(1,0,0),-a[0]*2).applyQuaternion(q)),hd=el.clone().add(V(0,-.24,.0).applyAxisAngle(V(1,0,0),-a[2]*3).applyQuaternion(q));limb(p,el,.055,m);limb(el,hd,.048,m);O.position.copy(hd);O.scale.setScalar(.045);O.rotation.set(0,0,0);put(new T.SphereGeometry(1,10,8),skin,M())});
+ const head=L(V(0,1.66,Math.sin(bend)*.42));O.position.copy(head);O.rotation.set(0,face,0);O.scale.set(.095,.115,.105);put(new T.SphereGeometry(1,18,14),skin,M());
+ O.position.copy(head).add(V(0,.07,0));O.scale.set(.105,.05,.115);put(new T.SphereGeometry(1,18,10,0,Math.PI*2,0,Math.PI/2),cloth[(ci+2)%4],M());// 천 모자
+ O.position.copy(head).add(V(0,.07,0)).add(V(0,0,.09).applyQuaternion(q));O.rotation.set(-.25,face,0);O.scale.set(.09,.008,.06);put(boxG,cloth[(ci+2)%4],M())}
+const deck2=DECK[1];
+worker(V(target.x+.55,deck2.c.y+.06,target.z-.62),Math.PI*.9,{arm:[[.75,0,.4],[.7,0,.35]],bend:.18},0);
+worker(V(deck2.c.x-6.2,deck2.c.y+.06,deck2.c.z-3.4),.7,{arm:[[.2,0,.1],[.5,0,.3]]},1);
+worker(V(DECK[2].c.x+4.4,DECK[2].c.y+.06,DECK[2].c.z-6.1),-.4,{arm:[[.6,0,.5],[.1,0,0]],bend:.4},2);
+worker(V(DECK[0].c.x-6.1,DECK[0].c.y+.06,DECK[0].c.z+2.1),2.2,{arm:[[.3,0,.2],[.4,0,.4]]},3);
+worker(V(DECK[3].c.x-2,DECK[3].c.y+.06,DECK[3].c.z-6.5),.1,{arm:[[.9,0,.2],[.2,0,.1]],bend:.1},1);
+// 리벳 해머(공기 해머)와 호스
+{const ax=nW.clone().multiplyScalar(.75).add(sideW.clone().multiplyScalar(-.6)).add(V(0,.25,0)).normalize();const at=(d)=>target.clone().addScaledVector(ax,d);
+ const cyl=(d0,d1,r0,r1,mat)=>{const a=at(d0),b=at(d1);O.position.copy(a).lerp(b,.5);O.rotation.set(0,0,0);O.scale.set(1,1,1);O.lookAt(b);O.rotateX(Math.PI/2);put(new T.CylinderGeometry(r1,r0,a.distanceTo(b),20),mat,M())};
+ cyl(.16,.21,.022,.026,pipe);cyl(.21,.33,.03,.03,pipe);cyl(.33,.6,.052,.052,pipe);cyl(.6,.64,.056,.05,pipe);// 스냅·배럴·몸통
+ const hb=at(.6),hd=hb.clone().add(V(0,-.16,0));O.position.copy(hb).lerp(hd,.5);O.rotation.set(0,0,0);O.lookAt(hd);O.rotateX(Math.PI/2);O.scale.set(1,1,1);put(new T.CylinderGeometry(.026,.03,.18,12),new T.MeshStandardMaterial({color:'#2b2420',roughness:.6}),M());
+ const pts=[at(.64),at(.9).add(V(0,-.3,0)),V(target.x-.9,deck2.c.y+.1,target.z-1.4),V(target.x-2.5,deck2.c.y+.1,target.z-1.8)];
+ put(new T.TubeGeometry(new T.CatmullRomCurve3(pts),40,.016,8),new T.MeshStandardMaterial({color:'#1d1b1a',roughness:.7}),new T.Matrix4())}
+// 화로와 숯
+const forgeP=V(deck2.c.x-5.3,deck2.c.y+.3,deck2.c.z-2.6);
+O.position.copy(forgeP);O.rotation.set(0,0,0);O.scale.set(1,1,1);put(new T.CylinderGeometry(.3,.25,.45,16),plateM,M());
+O.position.copy(forgeP).add(V(0,.23,0));O.rotation.set(-Math.PI/2,0,0);put(new T.CircleGeometry(.27,16),new T.MeshStandardMaterial({color:'#100',emissive:'#ff5a1a',emissiveIntensity:8}),M());
+
+/* ---------- 달군 리벳 ---------- */
+const hot=new T.MeshStandardMaterial({color:'#2a1a12',emissive:'#ff5e1c',emissiveIntensity:9,roughness:.5});
+O.position.copy(target);O.quaternion.copy(hq);O.scale.set(1.25,1.25,.8);O.rotateX(Math.PI/2);put(rivG,hot,M());
+
+/* ---------- 땅과 1958년 도시: 박공지붕 목조 주택, 드문 콘크리트 건물 ---------- */
+{O.position.set(ctr.x,0,ctr.z);O.rotation.set(-Math.PI/2,0,0);O.scale.set(1,1,1);put(new T.PlaneGeometry(9000,9000),groundM,M());
+ const roofS=new T.Shape();roofS.moveTo(-.5,0);roofS.lineTo(.5,0);roofS.lineTo(0,.42);roofS.closePath();const roofG=new T.ExtrudeGeometry(roofS,{depth:1,bevelEnabled:false});roofG.translate(0,0,-.5);
+ const roofs=['#3b3a3d','#45403c','#4f4a46','#38393f'].map(c=>new T.MeshStandardMaterial({color:c,roughness:.8})),walls=['#7d7062','#8c8072','#6e6458','#9a8d7a'].map(c=>new T.MeshStandardMaterial({color:c,roughness:.95}));
+ const conc=new T.MeshStandardMaterial({color:'#a49d92',roughness:.95});
+ for(let i=0;i<14000;i++){const a=rr(0,6.283),d=Math.pow(R(),1.15)*2600+95;const x=ctr.x+Math.cos(a)*d,z=ctr.z+Math.sin(a)*d;const gx=Math.round(x/14)*14+rr(-2,2),gz=Math.round(z/12)*12+rr(-2,2);
+  const big=R()<.035,w=big?rr(14,30):rr(5,10),dd=big?rr(12,22):rr(5,9),h=big?rr(12,28):rr(3.2,6.5),ry=(R()<.5?0:Math.PI/2)+rr(-.06,.06);
+  O.position.set(gx,h/2,gz);O.rotation.set(0,ry,0);O.scale.set(w,h,dd);put(boxG,big?conc:walls[i%4],M());
+  if(!big){O.position.set(gx,h,gz);O.rotation.set(0,ry,0);O.scale.set(w*1.12,dd*.9,dd*1.1);put(roofG,roofs[(i*7)%4],M())}}
+ // 바닥 자재
+ for(let i=0;i<40;i++){const p=V(rr(-25,SP+25),.1,rr(-34,-8));angle(p,p.clone().add(V(rr(6,12),0,rr(-.5,.5))),.4,.04,rr(0,3))}}
+
+/* ---------- 합치기 → 경로 추적 장면 ---------- */
+for(const[mat,gs]of parts){const g=mergeGeometries(gs.map(x=>{const y=x.index?x.toNonIndexed():x;for(const k of Object.keys(y.attributes))if(!['position','normal','uv'].includes(k))y.deleteAttribute(k);return y}),false);const m=new T.Mesh(g,mat);S.add(m)}
+const pt=new WebGLPathTracer(r);pt.bounces=5;pt.filterGlossyFactor=.5;pt.renderToCanvas=false;pt.minSamples=1;pt.renderDelay=0;pt.fadeDuration=0;pt.tiles.set(4,4);
+// 깊이(안개용) 래스터
+const rtD=new T.WebGLRenderTarget(W,H);rtD.depthTexture=new T.DepthTexture(W,H);rtD.depthTexture.type=T.FloatType;
+
+/* ---------- 마무리: 대기 원근(안개) + ACES + 필름 그레인 + 비네트 ---------- */
+const fin=new T.ShaderMaterial({uniforms:{tC:{value:null},tD:{value:rtD.depthTexture},near:{value:cam.near},far:{value:cam.far},res:{value:new T.Vector2(W,H)},seed:{value:0},haze:{value:new T.Color('#b9ad9c')},expo:{value:1}},
+ vertexShader:`varying vec2 vU;void main(){vU=uv;gl_Position=vec4(position.xy,0.,1.);}`,
+ fragmentShader:`uniform sampler2D tC,tD;uniform float near,far,seed,expo;uniform vec2 res;uniform vec3 haze;varying vec2 vU;
+ float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+ vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
+ void main(){vec3 c=texture2D(tC,vU).rgb*expo;float z=texture2D(tD,vU).x*2.-1.;float d=2.*near*far/(far+near-z*(far-near));
+  float f=1.-exp(-max(d-60.,0.)*.00055);c=mix(c,haze*.95,f*.78);
+  c=aces(c);c=pow(c,vec3(1./2.2));float g=dot(c,vec3(.3,.59,.11));c=mix(vec3(g),c,.86);c=mix(c,c*vec3(.95,.98,1.04),clamp(.5-g,0.,1.));
+  c+=(h(vU*res+seed)-.5)*.045;c*=1.-.32*pow(length((vU-.5)*vec2(.95,1.15)),2.3);gl_FragColor=vec4(c,1.);}`});
+const quad=new T.Mesh(new T.PlaneGeometry(2,2),fin),qs=new T.Scene();qs.add(quad);const qc=new T.OrthographicCamera(-1,1,1,-1,0,1);
+const depthM=new T.MeshBasicMaterial();
+
+/* ---------- 카메라 시간표 (0~5초): 이음판 코앞 → 뒤로 빠지며 공사장 전체 ---------- */
+const camA=target.clone().addScaledVector(nW,.95).addScaledVector(sideW,1.05).add(V(0,.3,0)),camB=target.clone().addScaledVector(nW,2.4).addScaledVector(sideW,-.9).add(V(0,.5,0)),camC=target.clone().addScaledVector(nW,15).addScaledVector(sideW,-9).add(V(0,4.5,0));
+function place(t){const u1=ss(0,2.6,t),u2=ss(2.8,5,t);const cp=camA.clone().lerp(camB,u1*.25).lerp(camC,u2);
+ const look=target.clone().lerp(target.clone().add(V(0,2.2,0)).addScaledVector(sideW,3),u2);cam.position.copy(cp);cam.lookAt(look);cam.fov=lp(40,46,u2);
+ cam.focusDistance=lp(cp.distanceTo(target),cp.distanceTo(look),u2);cam.fStop=lp(2.2,8,u2);cam.updateProjectionMatrix()}
+let ready=false;
+window.still=async(t,spp)=>{place(t);if(!ready){pt.setScene(S,cam);ready=true}else{pt.updateCamera()}pt.reset();
+ while(pt.samples<spp){pt.renderSample();await new Promise(q=>setTimeout(q,0))}
+ S.overrideMaterial=depthM;S.background=null;r.setRenderTarget(rtD);r.render(S,cam);r.setRenderTarget(null);S.overrideMaterial=null;S.background=env;
+ fin.uniforms.tC.value=pt.target.texture;fin.uniforms.seed.value=t*97;r.render(qs,qc);return r.domElement.toDataURL('image/jpeg',.93)};
+window.ok=true;
+</script>
