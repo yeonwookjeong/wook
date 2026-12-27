@@ -1,0 +1,609 @@
+[
+ {
+  "id": "유튜브-01",
+  "cat": "명소",
+  "title": "아무도 못 옮기는 예루살렘의 사다리",
+  "place": "예루살렘 성묘교회",
+  "hook": "이 사다리는 300년 가까이 아무도 못 치우고 있습니다",
+  "fun": "의자 하나 옮겼다가 수도사들끼리 싸움이 나 경찰이 왔다",
+  "score": 5,
+  "story": "교회 하나를 여섯 교파가 나눠 쓴다 → 다툼이 끝없자 1757년 지금 상태를 그대로 두기로 한다 → 무엇이든 옮기려면 모두가 찬성해야 한다 → 마침 창틀에 사다리가 놓여 있었다 → 2002년 수도사가 옥상 의자를 옮기자 싸움이 난다 → 사다리는 아직 그 자리에 있다",
+  "see": "교회 정문 위 창틀의 나무 사다리",
+  "timing": "상시",
+  "fit": "3D",
+  "check": "확인",
+  "note": "1728년 판화에 이미 보인다. 1997년과 2009년에 잠깐 옮겨졌다는 말이 있어 \"한 번도 안 움직였다\"고 하지 말 것. 누가 놓았는지는 모른다. 종교를 놀리지 않기. 지금 방문이 안전한지는 따로 확인.",
+  "src": [
+   "https://www.youtube.com/watch?v=7nAZqPqlz1M",
+   "https://en.wikipedia.org/wiki/Immovable_Ladder",
+   "https://en.wikipedia.org/wiki/Status_quo_(Holy_Land_sites)",
+   "https://www.atlasobscura.com/places/immovable-ladder-church-holy-sepulchre"
+  ],
+  "yt": {
+   "ch": "RealLifeLore",
+   "views": "720만"
+  }
+ },
+ {
+  "id": "유튜브-02",
+  "cat": "신기한 동네",
+  "title": "중국 관광객이 몰려든 평범한 영국 마을",
+  "place": "영국 키들링턴",
+  "hook": "볼 것 하나 없는 마을에 관광버스가 줄줄이 왔습니다",
+  "fun": "비싼 궁전 투어를 안 산 손님을 내려둘 곳이 필요했다",
+  "score": 5,
+  "story": "2016년 평범한 영국 마을에 중국 관광버스가 온다 → 관광객이 남의 집 정원에서 사진을 찍는다 → 주민은 이유를 모르고 해리포터 촬영지라는 소문까지 돈다 → 가까운 블레넘 궁전 투어에 추가 요금이 붙어 있었다 → 안 산 손님들이 몰래 걸어가 표를 싸게 샀다 → 가이드가 걸어가기 힘든 이 마을에 손님을 내려놓았다",
+  "see": "평범한 주택가. 진짜 볼 것은 가까운 블레넘 궁전",
+  "timing": "상시(관광객이 몰린 것은 2016년)",
+  "fit": "3D",
+  "check": "일부",
+  "note": "가이드 한 명이 신문에 한 말이 근거라 \"~라고 한다\"로 쓸 것. 추가 요금은 68달러, 53파운드로 자료마다 다르다. 특정 나라 관광객을 놀리지 않기.",
+  "src": [
+   "https://www.youtube.com/watch?v=DdK94CpYgm8",
+   "https://nzherald.co.nz/travel/riddle-of-tiny-british-village-overrun-with-chinese-tourists-solved-again/WNJY2Z2XC7NJPT3WPLH3RAUBLQ",
+   "https://atlasobscura.com/articles/no-one-knows-why-a-lot-of-tourists-keep-showing-up-to-this-random-british-village"
+  ],
+  "yt": {
+   "ch": "Half as Interesting",
+   "views": "130만"
+  }
+ },
+ {
+  "id": "유튜브-03",
+  "cat": "명소",
+  "title": "유대교 회당인 척하는 유전",
+  "place": "미국 로스앤젤레스",
+  "hook": "로스앤젤레스의 이 건물 안에는 사람 대신 유전이 있습니다",
+  "fun": "바다 쪽 가짜 섬에는 가짜 건물과 폭포까지 있다",
+  "score": 5,
+  "story": "로스앤젤레스 땅 밑에는 석유가 많다 → 동네 한복판에 시추탑을 세우자니 주민이 싫어한다 → 1966년 석유 회사가 유대인 동네에 회당을 닮은 건물을 짓는다 → 그 안에 시추탑을 숨긴다 → 앞바다에는 가짜 건물과 폭포를 단 섬 네 개를 만든다",
+  "see": "피코 대로의 카디프 타워, 롱비치 앞바다의 인공섬 네 개(멀리서 보기)",
+  "timing": "상시",
+  "fit": "3D",
+  "check": "확인",
+  "note": "유정 수는 40개 안팎과 52개로 갈린다. 디즈니 디자이너가 만들었다는 말은 확인 못 함. 길 건너에 진짜 회당이 따로 있고 냄새로 항의한 기사도 있다.",
+  "src": [
+   "https://www.youtube.com/watch?v=5XimGagIVHc",
+   "https://atlasobscura.com/places/cardiff-oil-tower-synagogue",
+   "https://99percentinvisible.org/article/hollywood-worthy-camouflage-uncovering-the-urban-oil-derricks-of-los-angeles/",
+   "https://en.wikipedia.org/wiki/THUMS_Islands"
+  ],
+  "yt": {
+   "ch": "Half as Interesting",
+   "views": "380만"
+  }
+ },
+ {
+  "id": "유튜브-04",
+  "cat": "명소",
+  "title": "쇠사슬 갑옷을 입은 집",
+  "place": "영국 스코틀랜드 헬렌즈버러",
+  "hook": "집이 비에 녹아서 통째로 쇠사슬 갑옷을 입혔습니다",
+  "fun": "고리가 3,240만 개다",
+  "score": 5,
+  "story": "1902년 건축가 매킨토시가 시대를 앞선 집을 짓는다 → 새 재료였던 시멘트를 겉에 바른다 → 그런데 이 동네는 1년에 190일 비가 온다 → 벽이 물을 빨아들여 무너져 간다 → 완전히 덮으면 너무 빨리 말라 또 상한다 → 바람은 통하고 비는 막는 쇠사슬 상자를 씌운다 → 덤으로 지붕 위를 걷는 길이 생긴다",
+  "see": "상자 안 지붕 위 산책길",
+  "timing": "한정(2028년 무렵 상자를 걷을 수 있음)",
+  "fit": "3D",
+  "check": "확인",
+  "note": "관리 단체는 2028년이면 상자가 필요 없을 수 있다고 했다. 상자가 있는 동안만 볼 수 있는 모습이라 때가 있는 소재. 지금 운영 여부는 확인할 것.",
+  "src": [
+   "https://www.youtube.com/watch?v=9XSzwbFCFtc",
+   "https://www.nts.org.uk/stories/opening-the-hill-house-box",
+   "https://www.nts.org.uk/stories/taking-mackintoshs-coat-off"
+  ],
+  "yt": {
+   "ch": "Tom Scott",
+   "views": "470만"
+  }
+ },
+ {
+  "id": "유튜브-05",
+  "cat": "자연경관",
+  "title": "자로 그은 듯 동그란 숲",
+  "place": "뉴질랜드 타라나키산",
+  "hook": "하늘에서 보면 이 산 둘레에 완벽한 원이 있습니다",
+  "fun": "숲이 끝나는 선이 법으로 정한 선이다",
+  "score": 5,
+  "story": "타라나키는 거의 대칭인 화산이다 → 농부들이 둘레의 숲을 베어 목장을 만든다 → 홍수를 막으려고 정상에서 6마일 안은 못 베게 한다 → 농부들은 딱 그 선까지 벤다 → 지도 위의 원이 진짜 땅에 새겨진다 → 2025년 이 산은 법으로 사람과 같은 지위를 얻는다",
+  "see": "오클랜드에서 웰링턴 가는 비행기 창밖, 산기슭의 숲과 목장 경계",
+  "timing": "상시",
+  "fit": "3D",
+  "check": "확인",
+  "note": "공원 이름이 2025년 4월 1일 테 파파쿠라오타라나키로 바뀌었다. 마오리에게서 땅을 빼앗은 역사가 있으니 가볍게 다루지 말 것.",
+  "src": [
+   "https://www.youtube.com/watch?v=VRUmt_4F_58",
+   "https://en.wikipedia.org/wiki/Egmont_National_Park",
+   "https://www.doc.govt.nz/get-involved/apply-for-permits/guidance-for-permission-applications-te-papa-kura-o-taranaki/"
+  ],
+  "yt": {
+   "ch": "Tom Scott",
+   "views": "800만"
+  }
+ },
+ {
+  "id": "유튜브-06",
+  "cat": "먹을것",
+  "title": "태국 식당이 전 세계에 많은 이유",
+  "place": "태국 / 미국",
+  "hook": "동네마다 태국 식당이 있는 건 우연이 아닙니다",
+  "fun": "나라가 식당 모델을 세 가지로 만들어 팔았다고 한다",
+  "score": 5,
+  "story": "미국에 사는 태국인은 많지 않다 → 그런데 태국 식당은 유난히 많다 → 태국 정부가 음식으로 나라를 알리기로 한다 → 2002년 약 5,500곳이던 해외 식당을 늘리는 계획을 세운다 → 식당을 여는 사람에게 돈을 빌려준다 → 2023년에는 17,478곳이 된다",
+  "see": "해외 태국 식당의 타이 셀렉트 인증 표시",
+  "timing": "상시",
+  "fit": "3D",
+  "check": "확인",
+  "note": "식당 모델 세 가지(싼 곳, 중간, 고급)는 영상에서만 봤으니 재확인. 식당이 늘어난 게 전부 정부 덕이라고 하지 말 것. 팟타이(먹을것-08)와 이어서 낼 수 있다.",
+  "src": [
+   "https://www.youtube.com/watch?v=W09QCLmnCUU",
+   "https://asianews.network/?p=129277",
+   "https://www.foodrepublic.com/1318428/how-gastrodiplomacy-brought-thai-food-world-stage",
+   "https://vinepair.com/cocktail-chatter/thai-government-culinary-diplomacy"
+  ],
+  "yt": {
+   "ch": "Half as Interesting",
+   "views": "120만"
+  }
+ },
+ {
+  "id": "유튜브-07",
+  "cat": "먹을것",
+  "title": "크림 없는 진짜 알프레도 파스타",
+  "place": "이탈리아 로마",
+  "hook": "크림 파스타 알프레도, 원조에는 크림이 없습니다",
+  "fun": "원조라는 식당 두 곳이 걸어서 7분 거리에 있다",
+  "score": 5,
+  "story": "로마 식당 주인 알프레도가 버터와 치즈를 듬뿍 넣은 파스타를 판다 → 1920년 할리우드 스타 부부가 신혼여행에서 반한다 → 1927년 금 포크와 숟가락을 선물한다 → 알프레도는 그걸로 파스타를 비비는 쇼를 한다 → 가게를 팔았다가 1950년 근처에 \"진짜 알프레도\"를 다시 연다 → 두 집이 지금도 서로 원조라고 한다",
+  "see": "로마의 알프레도 알라 스크로파와 일 베로 알프레도",
+  "timing": "상시",
+  "fit": "3D",
+  "check": "일부",
+  "note": "금 도구가 도금이었다는 일화는 옛 신문 이야기라 단정하지 말 것. 아내의 몸조리 음식이었다는 유래도 근거가 약하다. 두 가게의 지금 영업은 확인할 것.",
+  "src": [
+   "https://www.youtube.com/watch?v=BivfxrSpy54",
+   "https://www.chowhound.com/1696284/hollywood-fettucine-alfredo-history",
+   "https://giadzy.com/blogs/tips/the-hollywood-history-of-fettucine-alfredo"
+  ],
+  "yt": {
+   "ch": "Tasting History",
+   "views": "260만"
+  }
+ },
+ {
+  "id": "유튜브-08",
+  "cat": "먹을것",
+  "title": "아이들을 울린 스파게티 아이스크림",
+  "place": "독일 만하임",
+  "hook": "이 스파게티를 받은 아이들은 울었습니다",
+  "fun": "딸기 소스가 토마토소스처럼 보인다",
+  "score": 5,
+  "story": "1969년 17살 다리오가 아이스크림으로 이탈리아 국기를 만들려 한다 → 국수 뽑는 틀에 넣었더니 국기가 안 된다 → 대신 스파게티 가닥이 나온다 → 딸기 소스를 얹으니 진짜 파스타 같다 → 아이스크림을 달라던 아이들이 울음을 터뜨린다 → 지금은 독일 어디서나 판다",
+  "see": "만하임의 아이스 폰타넬라",
+  "timing": "상시",
+  "fit": "3D",
+  "check": "확인",
+  "note": "자기가 먼저 만들었다는 사람이 또 있다. 원본 영상은 자막을 못 읽었고 기사로 확인했다.",
+  "src": [
+   "https://www.youtube.com/watch?v=NOm4if6-nXI",
+   "https://www.smithsonianmag.com/travel/how-germanys-spaghetti-ice-cream-came-to-be-180982461/",
+   "https://www.atlasobscura.com/foods/spaghettieis",
+   "https://www.nau.ch/news/europa/das-spaghetti-eis-wird-50-65504768"
+  ],
+  "yt": {
+   "ch": "Great Big Story",
+   "views": "260만"
+  }
+ },
+ {
+  "id": "유튜브-09",
+  "cat": "먹을것",
+  "title": "목에 걸고 싸운 빵",
+  "place": "중국 푸젠",
+  "hook": "이 빵에 구멍이 난 건 목에 걸기 위해서였습니다",
+  "fun": "밥 짓는 연기 때문에 위치를 들켰다고 전한다",
+  "score": 4,
+  "story": "1563년 무렵 명나라 군대가 해적과 싸운다 → 밤마다 해적이 군대 위치를 귀신같이 안다 → 밥 짓는 불과 연기가 문제였다 → 화덕에 미리 구운 빵을 만든다 → 가운데 구멍을 뚫어 끈에 꿴다 → 지금은 푸젠의 아침 빵이 된다",
+  "see": "푸젠의 화덕 빵집, 광빙",
+  "timing": "상시",
+  "fit": "3D",
+  "check": "속설",
+  "note": "척계광 장군 이야기는 민간 전설이고 당나라 때 왔다는 다른 말도 있다. \"~라고 전한다\"로 쓸 것.",
+  "src": [
+   "https://www.youtube.com/watch?v=4WuOZM9shZ0",
+   "https://www.fj.gov.cn/english/cultureandtravel/dining/202501/t20250108_6619864.htm",
+   "https://pages.ucsd.edu/~dkjordan/chin/chtales/story272.html"
+  ],
+  "yt": {
+   "ch": "Great Big Story",
+   "views": "290만"
+  }
+ },
+ {
+  "id": "유튜브-10",
+  "cat": "명소",
+  "title": "인치로 지은 세계에서 가장 작은 마천루",
+  "place": "미국 텍사스 위치토폴스",
+  "hook": "투자자들은 고층 빌딩에 돈을 냈는데 4층짜리가 섰습니다",
+  "fun": "도면의 단위가 피트가 아니라 인치였다고 전한다",
+  "score": 5,
+  "story": "1919년 석유로 돈이 넘치던 도시에 고층 빌딩 계획이 나온다 → 사람들이 앞다퉈 투자한다 → 완성된 건물은 높이 12미터쯤이다 → 도면을 다시 보니 피트가 아니라 480인치였다 → 투자자가 고소하지만 도면대로 지었으니 진다 → 지금은 도시의 명물이다",
+  "see": "뉴비맥마흔 빌딩",
+  "timing": "상시",
+  "fit": "3D",
+  "check": "속설",
+  "note": "톰 스콧이 1919년 신문까지 뒤졌지만 증거를 못 찾았다. 건물은 진짜, 인치 이야기는 전설로 말할 것. \"찾아봤더니 증거가 없더라\"를 마지막 반전으로 쓸 수 있다.",
+  "src": [
+   "https://www.youtube.com/watch?v=xGQgmmrXONk",
+   "https://en.wikipedia.org/wiki/Newby-McMahon_Building",
+   "https://atlasobscura.com/places/newby-mcmahon-building-world-s-smallest-skyscraper"
+  ],
+  "yt": {
+   "ch": "Tom Scott",
+   "views": "540만"
+  }
+ },
+ {
+  "id": "유튜브-11",
+  "cat": "유물·미술",
+  "title": "378년째 이자가 나오는 빚",
+  "place": "네덜란드 / 미국 예일대",
+  "hook": "1648년에 빌린 돈의 이자를 지금도 주고 있습니다",
+  "fun": "채권을 산 대학이 밀린 이자 26년 치를 받으러 갔다",
+  "score": 5,
+  "story": "1648년 네덜란드 물 관리 기관이 둑에 쓸 돈을 빌린다 → 갚는 날 없이 이자를 영원히 주기로 약속한다 → 나라와 돈의 단위까지 바뀐다 → 약속은 그대로 이어진다 → 2003년 예일대가 이 채권을 유물로 산다 → 밀린 이자를 진짜로 받아 온다",
+  "see": "예일대 바이네케 도서관 소장품",
+  "timing": "상시",
+  "fit": "실사",
+  "check": "확인",
+  "note": "이자는 1년에 11유로쯤이라는 자료가 있으나 재확인. 돈을 둑의 어느 공사에 썼는지도 확인. 원본 영상은 자막을 못 읽었고 예일대 자료로 확인했다. 여행지로는 약하니 네덜란드 둑과 묶기.",
+  "src": [
+   "https://www.youtube.com/watch?v=cfSIC8jwbQs",
+   "https://news.yale.edu/2015/09/22/living-artifact-dutch-golden-age-yale-s-367-year-old-water-bond-still-pays-interest",
+   "https://som.yale.edu/story/2026/prof-rouwenhorst-discusses-yales-378-year-old-perpetual-bond-bbc"
+  ],
+  "yt": {
+   "ch": "Tom Scott",
+   "views": "920만"
+  }
+ },
+ {
+  "id": "유튜브-12",
+  "cat": "위험·출입금지",
+  "title": "하이에나에게 밥을 주는 도시",
+  "place": "에티오피아 하라르",
+  "hook": "이 도시는 밤마다 하이에나에게 저녁을 차려 줍니다",
+  "fun": "입에 문 막대로 고기를 먹인다",
+  "score": 5,
+  "story": "하라르 둘레에는 야생 하이에나가 산다 → 큰 가뭄에 굶주린 하이에나가 사람을 덮쳤다고 전한다 → 마을 어른들이 죽을 쑤어 먹이기 시작했다고 한다 → 20세기 중반 한 농부가 가축을 지키려고 고기를 준다 → 하이에나마다 이름이 생긴다 → 지금은 여행자도 막대를 물어 볼 수 있다",
+  "see": "성벽 밖의 저녁 먹이 주기",
+  "timing": "상시",
+  "fit": "3D",
+  "check": "일부",
+  "note": "가뭄 이야기와 성벽 구멍은 전설. 손으로 먹이기 시작한 때는 1950~60년대로 갈린다. 위험하니 따라 하라고 권하지 말 것. 현지 여행 경보 확인.",
+  "src": [
+   "https://www.youtube.com/watch?v=EBv2H0WjtsI",
+   "https://en.wikipedia.org/wiki/Spotted_hyenas_in_Harar",
+   "https://www.discoverwildlife.com/animal-facts/mammals/ethiopian-city-hyenas-feeding"
+  ],
+  "yt": {
+   "ch": "Joe HaTTab",
+   "views": "1,400만"
+  }
+ },
+ {
+  "id": "유튜브-13",
+  "cat": "문화",
+  "title": "이혼하면 잔치를 여는 나라",
+  "place": "모리타니 누악쇼트",
+  "hook": "이 나라에서는 이혼하면 잔치가 열립니다",
+  "fun": "이혼한 여자들이 살림을 파는 시장이 따로 있다",
+  "score": 5,
+  "story": "많은 곳에서 이혼은 숨기고 싶은 일이다 → 모리타니에서는 음식과 춤으로 잔치를 연다 → 다시 결혼할 수 있다고 알리는 뜻도 있다 → 이혼한 여자는 집안 살림을 시장에 내놓는다 → 그 시장에서 장사를 시작하기도 한다",
+  "see": "누악쇼트의 이혼한 여자들의 시장",
+  "timing": "상시",
+  "fit": "실사",
+  "check": "일부",
+  "note": "조혼과 여성의 어려움을 다룬 기사도 있으니 \"여자들의 천국\"처럼 쓰지 말 것. 이혼율 통계는 믿을 만한 게 없다. 특정 나라 문화를 놀리지 않기.",
+  "src": [
+   "https://www.youtube.com/watch?v=l4H95gUtzZk",
+   "https://newlinesmag.com/reportage/secret-marriages-and-serial-divorce-in-mauritania/",
+   "https://www.trtworld.com/article/12735064"
+  ],
+  "yt": {
+   "ch": "Joe HaTTab",
+   "views": "4,000만"
+  }
+ },
+ {
+  "id": "유튜브-14",
+  "cat": "문화",
+  "title": "하늘다람쥐까지 맡는 도쿄 분실물 센터",
+  "place": "일본 도쿄",
+  "hook": "도쿄 경찰은 잃어버린 하늘다람쥐도 맡아 줍니다",
+  "fun": "2025년 한 해 돌아온 현금만 약 32억 엔이다",
+  "score": 5,
+  "story": "도쿄에서는 해마다 물건 400만 개 넘게 경찰에 들어온다 → 지갑, 열쇠, 우산, 가끔 동물도 온다 → 2025년에는 현금이 45억 엔이나 들어온다 → 그중 약 32억 엔이 주인에게 돌아간다 → 그런데 우산은 거의 아무도 안 찾는다 → 2023년 우산 30만 개 중 찾아간 건 3,700개였다",
+  "see": "경시청 유실물 센터(이용할 일이 있을 때)",
+  "timing": "상시",
+  "fit": "3D",
+  "check": "확인",
+  "note": "2025년 전체 물건 수는 480만과 450만으로 갈린다. 현금 45억 엔은 들어온 돈, 32억 엔은 돌려준 돈이니 헷갈리지 말 것. 원본 영상은 자막을 못 읽었고 기사로 확인했다.",
+  "src": [
+   "https://www.youtube.com/watch?v=2xlUDUtftGw",
+   "https://www.nippon.com/en/japan-data/h02746/",
+   "https://thesun.my/news/world-news/asia/tokyo-police-see-record-4-5-billion-yen-in-lost-cash-returned-in-2025/",
+   "https://www.dawn.com/news/1874476/tokyo-police-care-for-lost-umbrellas-keys-flying-squirrels"
+  ],
+  "yt": {
+   "ch": "Great Big Story",
+   "views": "90만"
+  }
+ },
+ {
+  "id": "유튜브-15",
+  "cat": "신기한 동네",
+  "title": "유령도시가 될 뻔한 중국의 파리",
+  "place": "중국 항저우 톈두청",
+  "hook": "중국에는 에펠탑까지 베낀 파리가 있습니다",
+  "fun": "지금은 할머니들이 음악을 틀고 노는 동네다",
+  "score": 4,
+  "story": "2007년 항저우 근처에 파리를 닮은 신도시를 짓는다 → 에펠탑과 베르사유 분수까지 세운다 → 너무 외져서 사람이 안 온다 → 세계 언론이 유령도시라고 부른다 → 값이 내리고 교통이 좋아지며 사람이 모인다 → 2013년 2천 명이 2017년에는 약 3만 명이 된다",
+  "see": "높이 약 108미터의 에펠탑, 파리풍 거리",
+  "timing": "상시",
+  "fit": "3D",
+  "check": "일부",
+  "note": "최근 인구는 못 찾았다. 쌍둥이 할슈타트(신기한 동네-16)와 비슷하니 하나만 먼저 쓰거나 둘을 묶기.",
+  "src": [
+   "https://www.youtube.com/watch?v=7QIEU9KkY5g",
+   "https://en.wikipedia.org/wiki/Tianducheng",
+   "https://qz.com/111262/welcome-to-chinas-beautiful-but-empty-little-paris"
+  ],
+  "yt": {
+   "ch": "Yes Theory",
+   "views": "1,100만"
+  }
+ },
+ {
+  "id": "유튜브-16",
+  "cat": "명소",
+  "title": "지붕에 상어가 박힌 집",
+  "place": "영국 옥스퍼드 헤딩턴",
+  "hook": "어느 아침 이웃집 지붕에 상어가 박혀 있었습니다",
+  "fun": "없애라던 관청이 나중에는 보호하겠다고 했다",
+  "score": 5,
+  "story": "1986년 집을 막 산 남자가 밤에 전투기 소리를 듣는다 → 아침 신문에서 폭격당한 집들을 본다 → 친구인 조각가와 허가 없이 지붕에 상어를 꽂는다 → 관청은 치우라 하고 6년을 다툰다 → 정부가 예술이라며 남기게 한다 → 이제는 지역 유산으로 올리려 하자 집주인 아들이 못마땅해한다",
+  "see": "뉴하이 거리의 상어 집(실제 사람이 묵거나 사는 곳이니 예의 지키기)",
+  "timing": "상시",
+  "fit": "3D",
+  "check": "영상만",
+  "note": "영상 하나만 보고 정리했다. 대본 전에 다른 자료로 확인할 것. 폭격당한 곳은 리비아 트리폴리.",
+  "src": [
+   "https://www.youtube.com/watch?v=zCDIhq9nMBE"
+  ],
+  "yt": {
+   "ch": "Tom Scott",
+   "views": "460만"
+  }
+ },
+ {
+  "id": "유튜브-17",
+  "cat": "문화",
+  "title": "하와이만 콜라 캔이 다르다",
+  "place": "미국 하와이",
+  "hook": "하와이 콜라 캔은 목에 주름이 있습니다",
+  "fun": "섬에 캔 공장이 하나뿐이라 바꿀 이유가 없었다",
+  "score": 4,
+  "story": "옛날 음료 캔은 뚜껑이 지금보다 컸다 → 회사들이 알루미늄을 아끼려고 뚜껑을 줄인다 → 하와이는 물을 실어 오면 비싸서 섬에서 직접 담는다 → 캔도 섬의 공장 하나가 만든다 → 기계를 새로 살 만큼 많이 팔리지 않는다 → 옛날 캔이 하와이에만 남는다",
+  "see": "하와이 편의점의 음료 캔",
+  "timing": "상시",
+  "fit": "3D",
+  "check": "영상만",
+  "note": "영상 하나만 보고 정리했다. 대본 전에 다른 자료로 확인할 것. 지금도 같은 캔인지 확인할 것.",
+  "src": [
+   "https://www.youtube.com/watch?v=7Qi6oIOHbDg"
+  ],
+  "yt": {
+   "ch": "Half as Interesting",
+   "views": "310만"
+  }
+ },
+ {
+  "id": "유튜브-18",
+  "cat": "명소",
+  "title": "조개가 지키는 바르샤바 수돗물",
+  "place": "폴란드 바르샤바",
+  "hook": "바르샤바 수돗물은 조개가 감시합니다",
+  "fun": "믿기 어려워서 유튜버가 직접 가서 확인했다",
+  "score": 5,
+  "story": "조개는 물을 걸러 먹고 산다 → 물이 나쁘면 입을 꽉 닫는다 → 조개에 센서를 붙인다 → 수돗물 일부를 조개에게 흘려보낸다 → 여럿이 한꺼번에 닫히면 경보가 울린다 → 물론 최신 기계도 함께 지킨다",
+  "see": "강 한가운데 취수탑(안은 보안 시설이라 못 들어감)",
+  "timing": "상시",
+  "fit": "3D",
+  "check": "영상만",
+  "note": "영상 하나만 보고 정리했다. 대본 전에 다른 자료로 확인할 것. 조개만으로 지키는 것이 아니라 여러 장치 중 하나라고 꼭 말할 것.",
+  "src": [
+   "https://www.youtube.com/watch?v=i0RkEs3Xwf0"
+  ],
+  "yt": {
+   "ch": "Tom Scott",
+   "views": "510만"
+  }
+ },
+ {
+  "id": "유튜브-19",
+  "cat": "명소",
+  "title": "비스듬히 휘어 올라가는 엘리베이터",
+  "place": "독일 하노버 신시청사",
+  "hook": "이 엘리베이터는 똑바로 올라가지 않습니다",
+  "fun": "어떤 곳은 벽과 5밀리미터밖에 안 떨어진다",
+  "score": 4,
+  "story": "1913년 시청에 커다란 돔을 짓는다 → 돔 꼭대기에 사람을 올리고 싶다 → 똑바로 세우면 멋진 중앙 홀을 가로막는다 → 돔 모양을 따라 휘어진 길을 만든다 → 타고 있으면 바닥이 점점 기운다",
+  "see": "하노버 신시청사 전망대",
+  "timing": "겨울 제외",
+  "fit": "3D",
+  "check": "영상만",
+  "note": "영상 하나만 보고 정리했다. 대본 전에 다른 자료로 확인할 것. 겨울에는 쉰다고 하니 운영 기간 확인.",
+  "src": [
+   "https://www.youtube.com/watch?v=ZgDBIzClmPg"
+  ],
+  "yt": {
+   "ch": "Tom Scott",
+   "views": "650만"
+  }
+ },
+ {
+  "id": "유튜브-20",
+  "cat": "명소",
+  "title": "풍경에 그려 넣은 만화 같은 조각",
+  "place": "뉴질랜드 깁스 팜",
+  "hook": "이건 합성이 아니라 진짜로 서 있는 물건입니다",
+  "fun": "4층 건물 높이의 철 조각이다",
+  "score": 4,
+  "story": "뉴질랜드 부자가 넓은 농장을 산다 → 유명한 작가들에게 이곳에 둘 작품을 맡긴다 → 닐 도슨이 언덕 위에 선으로만 된 조각을 세운다 → 멀리서 보면 누가 하늘에 만화를 그린 것 같다 → 한 달에 한두 번만 문을 연다",
+  "see": "깁스 팜의 호라이즌스(예약 경쟁)",
+  "timing": "한정 공개(한 달 한두 번)",
+  "fit": "실사",
+  "check": "영상만",
+  "note": "영상 하나만 보고 정리했다. 대본 전에 다른 자료로 확인할 것. 조각에는 저작권이 있으니 사진과 3D로 만들 때 주의. 공개 날짜 확인.",
+  "src": [
+   "https://www.youtube.com/watch?v=j9JD9W0n7gE"
+  ],
+  "yt": {
+   "ch": "Tom Scott",
+   "views": "1,000만"
+  }
+ },
+ {
+  "id": "유튜브-21",
+  "cat": "식당",
+  "title": "배를 타고 받는 맥도날드",
+  "place": "독일 함부르크",
+  "hook": "이 맥도날드는 배를 타고 가서 햄버거를 받습니다",
+  "fun": "함부르크에서 햄버거를 배로 받는다",
+  "score": 4,
+  "story": "함부르크 운하 옆에 맥도날드가 있다 → 카약을 탄 사람이 많다 → 물가에 선착장을 만든다 → 앱으로 시키면 직원이 배까지 가져다준다",
+  "see": "운하 옆 맥보트 선착장",
+  "timing": "봄·여름",
+  "fit": "3D",
+  "check": "영상만",
+  "note": "영상 하나만 보고 정리했다. 대본 전에 다른 자료로 확인할 것. 영상은 몇 해 전 것이라 지금도 하는지 확인. 상표를 화면에 크게 쓰지 말 것.",
+  "src": [
+   "https://www.youtube.com/watch?v=A6F96xSoLPg"
+  ],
+  "yt": {
+   "ch": "Tom Scott",
+   "views": "590만"
+  }
+ },
+ {
+  "id": "유튜브-22",
+  "cat": "위험·출입금지",
+  "title": "법의 구멍, 옐로스톤 죽음의 구역",
+  "place": "미국 옐로스톤 국립공원",
+  "hook": "이 숲에서는 재판을 열 수 없을지도 모릅니다",
+  "fun": "구멍을 찾은 교수가 고치라고 하는데 그대로다",
+  "score": 4,
+  "story": "옐로스톤은 세 개 주에 걸쳐 있다 → 법원은 공원 전체를 와이오밍 구역으로 묶는다 → 헌법은 그 주와 그 구역 양쪽에 사는 배심원을 뽑으라고 한다 → 아이다호 쪽 땅에는 아무도 안 산다 → 배심원을 못 뽑으니 재판도 못 연다는 말이 나온다 → 2005년 교수가 논문으로 알린다",
+  "see": "옐로스톤 남서쪽의 외딴 숲",
+  "timing": "상시",
+  "fit": "3D",
+  "check": "영상만",
+  "note": "영상 하나만 보고 정리했다. 대본 전에 다른 자료로 확인할 것. 범죄를 부추기는 말투 금지. 실제로는 붙잡혀 재판에 넘겨질 수 있다고 꼭 말할 것.",
+  "src": [
+   "https://www.youtube.com/watch?v=hECaXfk2Wo4"
+  ],
+  "yt": {
+   "ch": "Tom Scott",
+   "views": "870만"
+  }
+ },
+ {
+  "id": "유튜브-23",
+  "cat": "마실것",
+  "title": "영국에서 금방 망한 코카콜라 물",
+  "place": "영국 런던",
+  "hook": "코카콜라가 만든 물은 영국에서 바로 망했습니다",
+  "fun": "시트콤에 나온 가짜 생수와 똑같았다",
+  "score": 5,
+  "story": "영국 시트콤에 수돗물을 병에 담아 파는 장면이 나온다 → 전국이 그 농담을 안다 → 2004년 코카콜라가 생수 다사니를 낸다 → 잡지 한 줄을 본 기자가 전화해 묻는다 → 런던 수돗물을 거른 물이라고 한다 → 신문이 한꺼번에 놀린다 → 원료에 문제까지 생겨 물건을 거둬들인다",
+  "see": "장소로 가 볼 것은 약함",
+  "timing": "상시",
+  "fit": "실사",
+  "check": "영상만",
+  "note": "영상 하나만 보고 정리했다. 대본 전에 다른 자료로 확인할 것. 브랜드를 깎아내리는 말투 피하기. 팔린 기간과 회수 까닭은 반드시 재확인.",
+  "src": [
+   "https://www.youtube.com/watch?v=wD79NZroV88"
+  ],
+  "yt": {
+   "ch": "Tom Scott",
+   "views": "1,200만"
+  }
+ },
+ {
+  "id": "유튜브-24",
+  "cat": "자연경관",
+  "title": "환각을 일으키는 히말라야 꿀",
+  "place": "네팔",
+  "hook": "이 꿀은 절벽에 매달려 땁니다. 많이 먹으면 쓰러집니다",
+  "fun": "꿀이 독을 품은 건 꽃 때문이다",
+  "score": 4,
+  "story": "히말라야 절벽에 커다란 벌집이 달린다 → 벌이 봄에 붉은 만병초 꽃에서 꿀을 모은다 → 꽃의 성분이 꿀에 남는다 → 사람들이 줄사다리를 타고 절벽에서 꿀을 딴다 → 조금은 약으로 쓰지만 많이 먹으면 토하거나 정신을 잃는다",
+  "see": "네팔 구룽족 마을의 봄 꿀 채취",
+  "timing": "봄",
+  "fit": "실사",
+  "check": "영상만",
+  "note": "영상 하나만 보고 정리했다. 대본 전에 다른 자료로 확인할 것. 먹어 보라고 권하지 말 것. 한국에 들여오는 것이 되는지도 확인 전에는 말하지 않기.",
+  "src": [
+   "https://www.youtube.com/watch?v=bSs0o7DrHeg"
+  ],
+  "yt": {
+   "ch": "Yes Theory",
+   "views": "1,500만"
+  }
+ },
+ {
+  "id": "유튜브-25",
+  "cat": "자연경관",
+  "title": "아마존의 끓는 강",
+  "place": "페루 아마존",
+  "hook": "이 강에 빠지면 큰 화상을 입습니다",
+  "fun": "화산이 가까이 없는데도 뜨겁다",
+  "score": 4,
+  "story": "아마존에 끓는 강이 있다는 말이 전해진다 → 다들 전설로 여긴다 → 밀림을 걸어가 보니 차갑던 물이 점점 뜨거워진다 → 가운데는 93도까지 잰다 → 땅속 깊은 곳의 열이 물을 데운다",
+  "see": "페루 밀림의 끓는 강",
+  "timing": "상시",
+  "fit": "3D",
+  "check": "영상만",
+  "note": "영상 하나만 보고 정리했다. 대본 전에 다른 자료로 확인할 것. 온도와 위치, 방문 방법을 다시 확인.",
+  "src": [
+   "https://www.youtube.com/watch?v=v6rlwobnkLk"
+  ],
+  "yt": {
+   "ch": "Nas Daily",
+   "views": "430만"
+  }
+ },
+ {
+  "id": "유튜브-26",
+  "cat": "위험·출입금지",
+  "title": "3달러 내고 보는 독 호수",
+  "place": "미국 몬태나 뷰트",
+  "hook": "이 호수는 새가 앉으면 죽을 수 있어 대포를 쏩니다",
+  "fun": "세계에서 가장 부자라던 언덕이 구덩이가 됐다",
+  "score": 4,
+  "story": "뷰트는 구리가 쏟아져 부자가 된다 → 언덕을 통째로 파내 거대한 구덩이를 만든다 → 1982년 광산이 닫히고 물 퍼내기를 멈춘다 → 바위와 물이 만나 산성 호수가 된다 → 2016년 기러기 수천 마리가 죽는다 → 새가 못 앉게 하루 종일 소리를 낸다",
+  "see": "버클리 피트 전망대",
+  "timing": "상시",
+  "fit": "3D",
+  "check": "영상만",
+  "note": "영상 하나만 보고 정리했다. 대본 전에 다른 자료로 확인할 것. 입장료와 새를 쫓는 방법은 바뀌었을 수 있다.",
+  "src": [
+   "https://www.youtube.com/watch?v=n-Ej2EtE744"
+  ],
+  "yt": {
+   "ch": "Tom Scott",
+   "views": "470만"
+  }
+ }
+]

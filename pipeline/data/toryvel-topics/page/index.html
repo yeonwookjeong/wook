@@ -12,7 +12,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR
 header{background:var(--top);color:#17150e;padding-block:28px 22px}
 h1{font:400 clamp(34px,7vw,52px)/1.05 "Black Han Sans","Noto Sans KR",sans-serif;margin:0 0 8px}
 header p{margin:0;max-width:60ch}
-.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+.tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:18px}
 .tools label{font-size:14px;font-weight:700}
 input,select{display:block;width:100%;height:46px;margin-top:4px;padding:0 12px;font:16px "Noto Sans KR",sans-serif;border:2px solid #17150e;border-radius:6px;background:#fff;color:#17150e;color-scheme:light}
 @media(max-width:760px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -42,7 +42,8 @@ a{color:var(--blue)}#more{display:block;margin:0 auto 40px}
 <div class="tools">
 <label for="q">검색<input id="q" type="search" placeholder="일본, 맥주, 고양이"></label>
 <label for="cat">분야<select id="cat"><option value="">전체 분야</option></select></label>
-<label for="chk">확인 상태<select id="chk"><option value="">전부</option><option value="확인">확인됨</option><option value="일부">세부가 엇갈림</option><option value="속설">속설</option></select></label>
+<label for="chk">확인 상태<select id="chk"><option value="">전부</option><option value="확인">확인됨</option><option value="일부">세부가 엇갈림</option><option value="영상만">영상으로만 확인</option><option value="속설">속설</option></select></label>
+<label for="from">모음<select id="from"><option value="">전부</option><option value="y">외국 유튜브에서</option><option value="n">직접 조사한 것</option></select></label>
 <label for="when">때<select id="when"><option value="">전부</option><option value="a">언제나 가능</option><option value="s">때가 있음</option></select></label>
 </div></div></header>
 <div class="bar"><div class="in"><span id="n" role="status">불러오는 중</span><button id="mine" aria-pressed="false">담은 것만</button><button id="copy">담은 목록 복사</button></div></div>
@@ -51,7 +52,7 @@ a{color:var(--blue)}#more{display:block;margin:0 auto 40px}
 const $=i=>document.getElementById(i),K='toryvel-picks';let D=[],lim=40,mine=false,P=new Set();
 try{P=new Set(JSON.parse(localStorage.getItem(K)||'[]'))}catch(e){}
 const E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const lab={'확인':'확인됨','일부':'세부가 엇갈림','속설':'속설'};
+const lab={'확인':'확인됨','일부':'세부가 엇갈림','영상만':'영상으로만 확인','속설':'속설'};
 const has=()=>D.filter(x=>P.has(x.id));
 function card(x){const a=E('article'),m=E('p','m');
  if(x.pick)m.append(E('span','t rec','추천'));
@@ -61,17 +62,17 @@ function card(x){const a=E('article'),m=E('p','m');
  b.onclick=()=>{P.has(x.id)?P.delete(x.id):P.add(x.id);try{localStorage.setItem(K,JSON.stringify([...P]))}catch(e){}
   if(mine)draw();else{b.textContent=P.has(x.id)?'담음':'담기';b.setAttribute('aria-pressed',P.has(x.id));count()}};
  d.append(E('summary','','이야기 보기'));const o=E('ol');x.story.split('→').forEach(s=>o.append(E('li','',s.trim())));d.append(o);
- const l=E('dl');[['가서 볼 것',x.see],['때',x.timing],['주의할 점',x.note]].forEach(([k,v])=>v&&l.append(E('dt','',k),E('dd','',v)));
+ const l=E('dl');[['참고한 영상',x.yt&&`${x.yt.ch}, 조회수 ${x.yt.views}`],['가서 볼 것',x.see],['때',x.timing],['주의할 점',x.note]].forEach(([k,v])=>v&&l.append(E('dt','',k),E('dd','',v)));
  const s=E('dd');x.src.forEach((u,i)=>{const h=E('a');h.href=u;h.rel='noopener';try{h.textContent=new URL(u).hostname.replace(/^www\./,'')}catch(e){h.textContent=u}if(i)s.append(', ');s.append(h)});
  l.append(E('dt','','출처'),s);d.append(l);r.append(d,b);
  a.append(m,E('h2','',x.hook),E('p','fun',x.title+'. '+x.fun),r);return a}
 let cur=[];
 const count=()=>$('n').textContent=`${cur.length}개 · 담은 것 ${has().length}개`;
-function draw(){const q=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean),c=$('cat').value,k=$('chk').value,w=$('when').value;
- cur=D.filter(x=>(!mine||P.has(x.id))&&(!c||x.cat===c)&&(!k||x.check===k)&&(!w||(w==='a')===x.always)&&q.every(s=>[x.title,x.hook,x.place,x.fun,x.story,x.cat].join(' ').toLowerCase().includes(s)));
+function draw(){const q=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean),c=$('cat').value,k=$('chk').value,w=$('when').value,f=$('from').value;
+ cur=D.filter(x=>(!mine||P.has(x.id))&&(!c||x.cat===c)&&(!k||x.check===k)&&(!f||(f==='y')===!!x.yt)&&(!w||(w==='a')===x.always)&&q.every(s=>[x.title,x.hook,x.place,x.fun,x.story,x.cat].join(' ').toLowerCase().includes(s)));
  $('list').replaceChildren(...(cur.length?cur.slice(0,lim).map(card):[E('p','',mine?'아직 담은 소재가 없습니다.':'맞는 소재가 없습니다. 검색어를 줄여 보세요.')]));
  $('more').hidden=cur.length<=lim;count()}
-for(const i of['q','cat','chk','when'])$(i).addEventListener('input',()=>{lim=40;draw()});
+for(const i of['q','cat','chk','from','when'])$(i).addEventListener('input',()=>{lim=40;draw()});
 $('more').onclick=()=>{lim+=40;draw()};
 $('mine').onclick=()=>{mine=!mine;$('mine').setAttribute('aria-pressed',mine);lim=40;draw()};
 $('copy').onclick=async()=>{const h=has(),b=$('copy');if(!h.length){b.textContent='먼저 담아 주세요';setTimeout(()=>b.textContent='담은 목록 복사',1600);return}
