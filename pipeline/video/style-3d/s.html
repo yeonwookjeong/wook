@@ -1,0 +1,93 @@
+<!doctype html><meta charset=utf-8><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script><script type=module>
+import * as T from 'three';
+const Q=new URLSearchParams(location.search),W=+(Q.get('w')||1080),H=Math.round(W*16/9);
+let sd=7;const R=()=>{sd=(sd*1664525+1013904223)>>>0;return sd/4294967296},rr=(a,b)=>a+(b-a)*R(),V=(x,y,z)=>new T.Vector3(x,y,z);
+const r=new T.WebGLRenderer({antialias:false,preserveDrawingBuffer:true});r.setSize(W,H,false);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.toneMapping=T.NoToneMapping;document.body.append(r.domElement);
+const S=new T.Scene(),cam=new T.PerspectiveCamera(40,W/H,2,6000);
+S.fog=new T.Fog('#cfe3f5',650,3000);
+S.add(new T.HemisphereLight('#a4c0ff','#a08fc4',1.55));
+const sun=new T.DirectionalLight('#ffe9c0',3.7);sun.position.set(-420,620,380);sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);Object.assign(sun.shadow.camera,{left:-330,right:330,top:420,bottom:-330,near:50,far:1700});sun.shadow.bias=-.0006;sun.shadow.normalBias=.6;S.add(sun);
+const L=(c,o={})=>new T.MeshLambertMaterial({color:c,...o});
+const tmp=new T.Object3D();
+// 붓질 느낌 바닥/벽 텍스처
+function tex(w,h,f,rx=1,ry=1){const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=8;return t}
+const grass=tex(1024,1024,(g,w,h)=>{g.fillStyle='#8fd24f';g.fillRect(0,0,w,h);for(let i=0;i<2600;i++){g.globalAlpha=.10;g.fillStyle=['#5fb53a','#b6ea62','#74c843','#d6f07a'][i%4];g.beginPath();g.ellipse(R()*w,R()*h,rr(12,60),rr(6,22),R()*3,0,7);g.fill()}},10,10);
+const g0=new T.Mesh(new T.PlaneGeometry(6000,6000),L('#fff',{map:grass}));g0.rotation.x=-Math.PI/2;g0.receiveShadow=true;S.add(g0);
+// ---- 탑
+const beams={o:[],w:[],d:[]};const beam=(a,b,t,k)=>beams[k].push([a,b,t]);
+const P=[[0,45],[20,36],[40,28.5],[60,22.5],[80,17.8],[100,14],[122,11],[145,8.8],[170,7.2],[200,5.6],[226,4.4],[250,3.4]];
+const wd=y=>{for(let i=1;i<P.length;i++)if(y<=P[i][0]){const[a,b]=P[i-1],[c,d]=P[i],u=(y-a)/(c-a);return b+(d-b)*u}return 3.2};
+const col=y=>y<128?'o':y<146?'w':y<172?'o':y<196?'w':y<222?'o':'w';
+const ys=[0,14,28,40,51,61,71,80,89,98,106,114,122,130,138,146,154,161,168,175,182,189,196,202,208,214,220,226,232,238,244,250];
+const cr=(y,i)=>{const w=wd(y);return V([w,w,-w,-w][i],y,[w,-w,-w,w][i])};
+for(let k=0;k<ys.length-1;k++){const y=ys[k],z=ys[k+1],c=col((y+z)/2),q=1-y/330;
+ for(let i=0;i<4;i++){const a=cr(y,i),b=cr(z,i),j=(i+1)%4,c1=cr(y,j),d=cr(z,j);
+  beam(a,b,3.1*q+.5,c);
+  if(z<=40){ // 다리: 안쪽 보조 기둥 + 트러스
+   for(const e of[j,(i+3)%4]){const A=a.clone().lerp(cr(y,e),.27+.0035*y),B=b.clone().lerp(cr(z,e),.27+.0035*z);beam(A,B,1.7,c);beam(a,B,1.05,c);beam(A,b,1.05,c);beam(b,B,1.1,c);beam(a.clone().lerp(b,.5),A.clone().lerp(B,.5),.9,c)}
+  }else{beam(b,d,1.35*q+.35,c);const m1=b.clone().lerp(d,.5),m0=a.clone().lerp(c1,.5);
+   if(y<122){beam(a,m1,1.05*q+.25,c);beam(c1,m1,1.05*q+.25,c);beam(m0,m1,.8*q+.2,c);beam(a.clone().lerp(b,.5),a.clone().lerp(m1,.5),.7*q+.2,c);beam(c1.clone().lerp(d,.5),c1.clone().lerp(m1,.5),.7*q+.2,c)}
+   else{beam(a,d,.8*q+.3,c);beam(c1,b,.8*q+.3,c)}}
+ }}
+for(let i=0;i<4;i++){const j=(i+1)%4;beam(cr(40,i),cr(40,j),2.2,'o');beam(cr(45,i),cr(45,j),1.4,'o');let pv;for(let s=0;s<=20;s++){const u=s/20,h=12+27*Math.sqrt(Math.sin(Math.PI*u)),q=.31+.38*u,p=cr(h,i).lerp(cr(h,j),q);if(pv)beam(pv,p,1.7,'o');if(s%2==0){const tp=cr(40,i).lerp(cr(40,j),q);if(tp.distanceTo(p)>2)beam(p,tp,.9,'o')}pv=p}}
+for(let k=0;k<6;k++)beam(V(0,k*42,0),V(0,k*42+42,0),7-k,'d');
+const box=new T.BoxGeometry(1,1,1),mats={o:L('#f4502a'),w:L('#fffaf0'),d:L('#8d5a56')},tower=new T.Group();S.add(tower);
+for(const k in beams){const m=new T.InstancedMesh(box,mats[k],beams[k].length);beams[k].forEach(([a,b,t],i)=>{tmp.position.copy(a).lerp(b,.5);tmp.up.set(0,1,.01);tmp.lookAt(b);tmp.scale.set(t,t,a.distanceTo(b)+t*.4);tmp.updateMatrix();m.setMatrixAt(i,tmp.matrix)});m.castShadow=m.receiveShadow=true;m.frustumCulled=false;m.userData={k,m0:beams[k].map((b,i)=>{const M=new T.Matrix4();m.getMatrixAt(i,M);return[M,(b[0].y+b[1].y)/2,(i*97%31)/31]})};tower.add(m)}
+const B=(w,h,d,x,y,z,m,p=tower)=>{const o=new T.Mesh(box,m);o.scale.set(w,h,d);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+const deckT=tex(512,128,(g,w,h)=>{g.fillStyle='#fffdf6';g.fillRect(0,0,w,h);for(const y of[16,72])for(let i=0;i<16;i++){const q=g.createLinearGradient(0,y,0,y+38);q.addColorStop(0,'#24407c');q.addColorStop(1,'#6fa3e0');g.fillStyle=q;g.fillRect(i*32+2,y,28,38);g.fillStyle='rgba(255,255,255,.35)';g.fillRect(i*32+4,y+3,8,30)}});
+const dm=L('#fff',{map:deckT}),wh=L('#fffaf0'),gy=L('#d9dcec');
+B(31,13,31,0,151,0,dm);B(33,1.6,33,0,144.2,0,wh);B(33,1.6,33,0,158,0,wh);B(24,4,24,0,141.5,0,gy);
+const cy=(a,b,h,y,m)=>{const o=new T.Mesh(new T.CylinderGeometry(a,b,h,20),m);o.position.y=y;o.castShadow=o.receiveShadow=true;tower.add(o)};
+cy(8,7,7,226,dm);cy(8.6,8.6,1,230,wh);cy(6.6,5.2,6,251,wh);
+const an=[[254,3,'w'],[272,2.6,'o'],[287,2.1,'w'],[300,1.7,'o'],[312,1.3,'w'],[322,.9,'o']];an.forEach(([y,t,k],i)=>{const y2=(an[i+1]||[333])[0];cy(t*.9,t,y2-y,(y+y2)/2,mats[k]);cy(t*1.25,t*1.25,.8,y2,wh)});
+// 푸트타운
+const winT=(a,b,n=8,m=5)=>tex(512,512,(g,w,h)=>{g.fillStyle=a;g.fillRect(0,0,w,h);const cw=w/n,ch=h/m;for(let i=0;i<n;i++)for(let j=0;j<m;j++){const q=g.createLinearGradient(0,j*ch,0,j*ch+ch);q.addColorStop(0,b);q.addColorStop(1,'#7fb0e6');g.fillStyle=q;g.fillRect(i*cw+5,j*ch+ch*.22,cw-10,ch*.58);g.fillStyle='rgba(255,255,255,.28)';g.beginPath();g.moveTo(i*cw+8,j*ch+ch*.78);g.lineTo(i*cw+cw*.45,j*ch+ch*.24);g.lineTo(i*cw+cw*.62,j*ch+ch*.24);g.lineTo(i*cw+cw*.3,j*ch+ch*.78);g.fill()}});
+B(58,19,42,0,9.5,0,L('#fff',{map:winT('#f3ead9','#31549a',12,4)}));B(60,1.4,44,0,19.5,0,wh);B(12,5,9,-14,22.5,6,gy);B(9,4,14,16,22,-4,gy);
+// ---- 도시 건물
+const wt=[winT('#f6efe4','#34589c'),winT('#e9e6f2','#2d4a8c',6,7),winT('#f3d9c4','#3b5fa3',7,6),winT('#d7e6ee','#2f5fa0',10,8),winT('#fff8ee','#4a6fb0',5,6)];
+const roofC=['#cfd6e6','#e8dccb','#9fb6c9','#c9776a','#7ea58a'];
+function bld(x,z,w,h,d,ry){const g=new T.Group();g.position.set(x,0,z);g.rotation.y=ry;S.add(g);const i=(R()*5)|0,t=wt[i].clone();t.needsUpdate=true;t.repeat.set(Math.max(1,Math.round(w/16)),Math.max(1,Math.round(h/16)));const m=L('#fff',{map:t}),top=L(roofC[(R()*5)|0]);const o=new T.Mesh(box,[m,m,top,top,m,m]);o.scale.set(w,h,d);o.position.y=h/2;o.castShadow=o.receiveShadow=true;g.add(o);
+ for(const[a,b,c,e]of[[w,1,0,d/2],[w,1,0,-d/2]]){B(a+1,1.6,1,c,h+.6,e,wh,g)}for(const s of[1,-1])B(1,1.6,d,s*w/2,h+.6,0,wh,g);
+ if(R()<.8)B(rr(3,7),rr(2.5,5),rr(3,7),rr(-.25,.25)*w,h+2,rr(-.25,.25)*d,gy,g);if(R()<.5)B(rr(2,4),2,rr(2,5),rr(-.3,.3)*w,h+1,rr(-.3,.3)*d,L('#8fb7cf'),g)}
+const road=(x,z,w,l,a)=>{const o=new T.Mesh(new T.PlaneGeometry(w,l),L('#c9cfe6'));o.rotation.set(-Math.PI/2,0,a);o.position.set(x,.25,z);o.receiveShadow=true;S.add(o);const c=new T.Mesh(new T.PlaneGeometry(.7,l),L('#fff'));c.rotation.copy(o.rotation);c.position.set(x,.4,z);S.add(c)};
+road(0,-175,17,1800,Math.PI/2);road(-165,-300,15,1700,0);road(175,-420,15,1500,0);
+for(let gx=-13;gx<=13;gx++)for(let gz=0;gz<17;gz++){const x=gx*46+rr(-7,7),z=-212-gz*50+rr(-7,7);if(Math.abs(x+165)<24||Math.abs(x-175)<24)continue;const big=R()<.13;bld(x,z,rr(22,34),big?rr(75,125):rr(16,52),rr(20,34),rr(-.05,.05))}
+for(const[x,z]of[[-235,-120],[-275,-60],[-232,-20],[-290,20],[240,-120],[285,-70],[238,-30],[300,20],[250,45]])bld(x,z,rr(26,36),rr(18,46),rr(24,32),rr(-.1,.1));
+// 먼 도시 (색띠 상자)
+{const N=1500,m=new T.InstancedMesh(box,L('#fff'),N),c=new T.Color();for(let i=0;i<N;i++){const h=R()<.08?rr(120,260):rr(25,85);tmp.position.set(rr(-1900,1900),h/2,rr(-2700,-1080));tmp.rotation.set(0,rr(-.2,.2),0);tmp.scale.set(rr(28,60),h,rr(28,60));tmp.updateMatrix();m.setMatrixAt(i,tmp.matrix);m.setColorAt(i,c.set(['#f5f7ff','#e6eefc','#fbe9dd','#d9ecf0','#c5d8f2'][i%5]))}S.add(m)}
+// ---- 나무: 잎을 한 장씩
+const leaves=[],trunks=[];
+function tree(x,z,s,n,hue=0){const base=[[0,1,0,1],[.62,.72,.25,.72],[-.6,.75,.2,.74],[.1,.7,.62,.7],[-.12,.74,-.6,.7],[.25,1.42,-.1,.62],[-.32,1.38,.12,.55]];const h=s*.75;trunks.push([x,z,s*.12,h]);
+ for(const b of base){const cx=x+b[0]*s+rr(-.1,.1)*s,cy=h+b[1]*s*.8,cz=z+b[2]*s,rad=b[3]*s*.74;const k=Math.round(n*b[3]*b[3]);for(let i=0;i<k;i++){const u=R()*2-1,a=R()*6.283,q=Math.sqrt(1-u*u),nx=q*Math.cos(a),ny=u,nz=q*Math.sin(a);if(ny<-.75)continue;const rd=rad*(.86+.2*R());leaves.push([cx+nx*rd,cy+ny*rd*.86,cz+nz*rd,nx,ny,nz,rad,hue])}}}
+for(let i=0;i<230;i++){const a=R()*6.283,d=rr(74,205),x=Math.cos(a)*d*1.15,z=Math.sin(a)*d*.8;if(z<-150||(Math.abs(x)<50&&z>-40&&z<190&&Math.abs(x)<26+z*.1))continue;tree(x,z,rr(7,11.5),170,R()<.1?1:R()<.06?2:0)}
+for(const[x,z,s]of[[-62,236,17],[-34,262,15],[66,240,18],[38,268,14],[-92,214,17],[98,216,17],[4,282,12]])tree(x,z,s,1500);
+const lg=new T.BufferGeometry();lg.setAttribute('position',new T.Float32BufferAttribute([0,-.5,0,.3,0,.09,0,.62,0,-.3,0,.09],3));lg.setIndex([0,1,2,0,2,3]);lg.setAttribute('normal',new T.Float32BufferAttribute([0,0,1,0,0,1,0,0,1,0,0,1],3));
+const lm=L('#fff',{side:T.DoubleSide});const cN=new Float32Array(leaves.length*3);
+lm.onBeforeCompile=s=>{s.vertexShader='attribute vec3 cn;\n'+s.vertexShader.replace('#include <defaultnormal_vertex>','vec3 transformedNormal=normalize(normalMatrix*cn);');s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;')};
+const lv=new T.InstancedMesh(lg,lm,leaves.length);{const c=new T.Color(),pal=[['#1f7f3c','#4fb83a','#b9e84a'],['#b83a24','#ee6a34','#ffb04a'],['#c98a1c','#f2c23a','#ffe978']];leaves.forEach((l,i)=>{const[x,y,z,a,b,d,rad,hue]=l;tmp.position.set(x,y,z);tmp.up.set(R()-.5,1,R()-.5).normalize();tmp.lookAt(x+a+rr(-.7,.7),y+b+rr(-.4,.8),z+d+rr(-.7,.7));tmp.rotateZ(R()*6.28);const s=(rad>8?rr(1.7,2.9):rr(1.9,3));tmp.scale.set(s,s,s);tmp.updateMatrix();lv.setMatrixAt(i,tmp.matrix);cN.set([a,b*.9+.15,d],i*3);const p=pal[hue],v=(b+1)/2*.75+R()*.35;c.set(p[0]).lerp(new T.Color(p[1]),Math.min(1,v*1.7));if(v>.6)c.lerp(new T.Color(p[2]),Math.min(1,(v-.6)*1.7));lv.setColorAt(i,c)})}
+lg.setAttribute('cn',new T.InstancedBufferAttribute(cN,3));lv.castShadow=lv.receiveShadow=true;lv.frustumCulled=false;S.add(lv);
+{const m=new T.InstancedMesh(new T.CylinderGeometry(.7,1,1,7),L('#7a5548'),trunks.length);trunks.forEach(([x,z,w,h],i)=>{tmp.position.set(x,h/2,z);tmp.rotation.set(0,0,0);tmp.scale.set(w,h*1.3,w);tmp.updateMatrix();m.setMatrixAt(i,tmp.matrix)});m.castShadow=true;S.add(m)}
+const pv=tex(512,512,(g,w,h)=>{g.fillStyle='#e9e4ee';g.fillRect(0,0,w,h);for(let i=0;i<8;i++)for(let j=0;j<8;j++){g.fillStyle=['#efe9ee','#e2deec','#f5efec'][(R()*3)|0];g.fillRect(i*64+1.5,j*64+1.5,61,61)}},8,14);
+{const o=new T.Mesh(new T.PlaneGeometry(56,250),L('#fff',{map:pv}));o.rotation.x=-Math.PI/2;o.position.set(0,.3,105);o.receiveShadow=true;S.add(o);const q=new T.Mesh(new T.PlaneGeometry(130,120),L('#fff',{map:pv}));q.rotation.x=-Math.PI/2;q.position.set(0,.35,0);q.receiveShadow=true;S.add(q)}
+// ---- 하늘
+const sky=new T.Mesh(new T.SphereGeometry(5000,32,24),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,vertexShader:'varying vec3 d;void main(){d=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec3 d;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}float F(vec2 p){float a=.5,s=0.;for(int i=0;i<6;i++){s+=a*n(p);p=p*2.03+7.;a*=.5;}return s;}
+void main(){float y=max(d.y,0.);vec3 c=mix(vec3(.80,.91,1.),vec3(.36,.60,.93),pow(smoothstep(0.,.62,y),.8));vec2 u=vec2(atan(d.x,-d.z)*3.6,y*7.5);float b=F(u*vec2(1.,1.25)+3.);float cov=smoothstep(.47,.60,b-.16*abs(y-.22)+.05);float lit=smoothstep(-.02,.13,b-F(u*vec2(1.,1.25)+3.+vec2(.16,-.2)));vec3 cl=mix(vec3(.72,.82,.98),vec3(1.,.995,.97),lit);c=mix(c,cl,cov*smoothstep(.02,.1,y)*.95);gl_FragColor=vec4(c,1.);}`}));sky.frustumCulled=false;S.add(sky);
+// ---- 후처리: 외곽선 + 틈 그늘 + 색
+const opt={depthTexture:new T.DepthTexture(W,H,T.FloatType),type:T.HalfFloatType};const A=new T.WebGLRenderTarget(W,H,opt),N=new T.WebGLRenderTarget(W,H,{type:T.HalfFloatType});
+const nm=new T.MeshNormalMaterial(),flat=new T.MeshBasicMaterial({color:'#8080ff',side:T.DoubleSide,fog:false});
+const post=new T.ShaderMaterial({depthTest:false,uniforms:{c:{value:A.texture},z:{value:A.depthTexture},n:{value:N.texture},px:{value:new T.Vector2(1/W,1/H)},k:{value:W/1080}},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:`varying vec2 u;uniform sampler2D c,z,n;uniform vec2 px;uniform float k;float D(vec2 p){float d=texture2D(z,p).r*2.-1.;return 2.*2.*6000./(6002.-d*5998.);}float h(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}
+void main(){vec3 col=texture2D(c,u).rgb;float d=D(u);vec2 o=px*k*1.05;float l=D(u+vec2(o.x,0)),r=D(u-vec2(o.x,0)),t=D(u+vec2(0,o.y)),b=D(u-vec2(0,o.y));float e=smoothstep(.010,.03,abs(l+r+t+b-4.*d)/d);vec3 a=texture2D(n,u).xyz;float en=length(texture2D(n,u+o).xyz-a)+length(texture2D(n,u+vec2(-o.x,o.y)).xyz-a);e=max(e,smoothstep(.35,.9,en));e*=1.-smoothstep(500.,1100.,d);
+float ao=0.;float an=h(gl_FragCoord.xy)*6.28;for(int i=0;i<16;i++){float f=float(i);float q=an+f*2.4;float R=sqrt((f+.5)/16.)*7.;vec2 s=u+vec2(cos(q),sin(q))*R/d*vec2(.78*1.777,.78);float dd=d-D(s);ao+=smoothstep(.25,1.6,dd)*smoothstep(16.,5.,dd);}ao/=16.;
+col*=mix(vec3(1.),vec3(.42,.46,.74),min(1.,ao*1.25)*(1.-smoothstep(600.,1200.,d)));col=mix(col,col*vec3(.22,.20,.36),e*.78);
+col=pow(clamp(col,0.,1.),vec3(1./2.2));float g=dot(col,vec3(.3,.59,.11));col=mix(vec3(g),col,1.16);col=mix(col,col*col*(3.-2.*col),.28);col+=vec3(.012,.01,.035)*(1.-g);gl_FragColor=vec4(col,1.);}`});
+sky.material.fragmentShader=sky.material.fragmentShader.replace('gl_FragColor=vec4(c,1.)','gl_FragColor=vec4(pow(c,vec3(2.2)),1.)');sky.material.needsUpdate=true;
+const FS=new T.Mesh(new T.PlaneGeometry(2,2),post);FS.frustumCulled=false;const FC=new T.OrthographicCamera(-1,1,1,-1,0,1),F2=new T.Scene();F2.add(FS);
+window.cam=(px,py,pz,tx,ty,tz,f)=>{cam.position.set(px,py,pz);cam.fov=f;cam.updateProjectionMatrix();cam.lookAt(tx,ty,tz)};
+window.draw=()=>{r.setRenderTarget(A);r.render(S,cam);const sv=[];const fg=S.fog;S.fog=null;S.traverse(o=>{if(o.isMesh){sv.push([o,o.material]);o.material=(o===lv||o===sky)?flat:nm}});r.shadowMap.autoUpdate=false;r.setRenderTarget(N);r.render(S,cam);sv.forEach(([o,m])=>o.material=m);S.fog=fg;r.shadowMap.autoUpdate=true;r.setRenderTarget(null);r.render(F2,FC);return leaves.length};
+const base=tower.children.filter(o=>!o.isInstancedMesh).map(o=>[o,o.position.y,o.scale.clone()]);
+const eb=x=>{x=Math.min(1,Math.max(0,x));const c=1.4;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+window.build=p=>{const f=(y,j)=>(p*1.18-(y/333)-.05*j)/.13;const O=new T.Matrix4(),P2=V(),Q2=new T.Quaternion(),S2=V();tower.children.forEach(m=>{if(!m.isInstancedMesh)return;m.userData.m0.forEach(([M,y,j],i)=>{const u=f(y,j);if(u>=1){m.setMatrixAt(i,M);return}M.decompose(P2,Q2,S2);const e=eb(u);if(u<=0)S2.set(0,0,0);else{P2.y+=(1-e)*46;S2.multiplyScalar(Math.min(1,u*3))}O.compose(P2,Q2,S2);m.setMatrixAt(i,O)});m.instanceMatrix.needsUpdate=true});
+base.forEach(([o,y,s])=>{if(y<30){return}const u=f(y,0),e=eb(u);o.visible=u>0;o.position.y=y+(1-e)*70})};
+window.ok=1;
+</script>
