@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+land.npz
+a.wav
+exr_*/
+png_*/
+seven-sisters-*.mp4
