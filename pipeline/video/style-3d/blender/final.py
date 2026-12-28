@@ -10,6 +10,7 @@ exec(compile(src, 'blockout.py', 'exec'), G)
 globals().update({k: v for k, v in G.items() if not k.startswith('__')})
 TIMES = [float(x) for x in arg('--times', '').split(',') if x]
 OUT = arg('--out', os.path.expanduser('~/Desktop/토리블/03_작업/final/f'))
+STEP = int(arg('--step', '1')); PCT = int(arg('--pct', '100')); SAMPLES = int(arg('--samples', '24'))   # 빠른 시험본: --pct 50 --samples 8
 PH = os.path.expanduser('~/Desktop/토리블/01_소재/polyhaven')
 
 # ---------- 재질 ----------
@@ -261,6 +262,7 @@ env = N.new('ShaderNodeTexEnvironment'); env.image = img(f'{PH}/sky.hdr'); mp = 
 mp.inputs['Rotation'].default_value = (0, 0, math.radians(200)); Lk.new(tc.outputs['Generated'], mp.inputs['Vector']); Lk.new(mp.outputs['Vector'], env.inputs['Vector'])
 bg = N.new('ShaderNodeBackground'); o = N.new('ShaderNodeOutputWorld'); Lk.new(env.outputs['Color'], bg.inputs['Color']); Lk.new(bg.outputs['Background'], o.inputs['Surface'])
 sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = 5.0; sun.angle = math.radians(1.2); sun.color = (1, .87, .7)
+sun.shadow_maximum_resolution = float(os.environ.get('DBG_SHRES', '.12'))  # 멀리서 볼 때 그림자를 너무 잘게 계산해 저장 공간이 넘치는 것 막기 (땅이 몇 장씩 어두워지던 원인)
 so = bpy.data.objects.new('sun', sun); col.objects.link(so); so.rotation_euler = (math.radians(60), 0, math.radians(30))
 def far_city(m):
     N = m.node_tree.nodes; L = m.node_tree.links; bs = [n for n in N if n.type == 'BSDF_PRINCIPLED'][0]
@@ -308,17 +310,21 @@ def near_clip():
     if os.environ.get('CLIPDBG'): print('CLIP', round(dmin, 2), round(clip, 2), flush=True)
 
 # ---------- 렌더 ----------
-r = sc.render; r.engine = 'BLENDER_EEVEE'; r.resolution_x = 1080; r.resolution_y = 1920; r.resolution_percentage = 100
+r = sc.render; r.engine = 'BLENDER_EEVEE'; r.resolution_x = 1080; r.resolution_y = 1920; r.resolution_percentage = PCT
 ee = sc.eevee
-for k, v in [('taa_render_samples', 24), ('use_raytracing', True), ('use_shadows', True), ('shadow_ray_count', 2), ('shadow_step_count', 8),
-             ('use_fast_gi', True), ('volumetric_tile_size', '8'), ('volumetric_start', .5), ('volumetric_end', 4000), ('use_volumetric_shadows', True), ('shadow_pool_size', '1024'), ('shadow_resolution_scale', 1.0)]:
+for k, v in [('taa_render_samples', SAMPLES), ('use_raytracing', True), ('use_shadows', True), ('shadow_ray_count', 2), ('shadow_step_count', 8),
+             ('use_fast_gi', True), ('volumetric_tile_size', '8'), ('volumetric_start', .5), ('volumetric_end', 4000), ('use_volumetric_shadows', True), ('shadow_pool_size', '2048'), ('shadow_resolution_scale', 0.5)]:
     if hasattr(ee, k):
         try: setattr(ee, k, v)
         except Exception as e: print('skip', k, e)
 sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'
+if os.environ.get('DBG_NOSUNSHADOW'): sun.use_shadow = False
+if os.environ.get('DBG_NOVOLSHADOW'): ee.use_volumetric_shadows = False
+if os.environ.get('DBG_NOHAZE'): hz.hide_render = True
+if os.environ.get('DBG_SHSCALE'): ee.shadow_resolution_scale = float(os.environ['DBG_SHSCALE'])
 r.image_settings.file_format = 'PNG'; os.makedirs(os.path.dirname(OUT), exist_ok=True)
 frames = [(round(t * FPS), OUT + f'{i + 1:02d}.png') for i, t in enumerate(TIMES)] if TIMES else \
-         [(f, OUT + f'{f:04d}.png') for f in range(0, int(round(T_END * FPS)) + 1)]
+         [(f, OUT + f'{f:04d}.png') for f in range(0, int(round(T_END * FPS)) + 1, STEP)]
 for f, path in frames:
     if os.path.exists(path) and os.path.getsize(path) > 1000: continue
     t = f / FPS; update(t); colors(t); bpy.context.view_layer.update(); near_clip(); r.filepath = path

@@ -1,9 +1,10 @@
 #!/bin/zsh
 # 도쿄타워 60초 최종 그림 렌더 (EEVEE 1080x1920). 중간에 꺼도 다시 실행하면 이어서 그린다.
-#   zsh render_final.sh
-TOTAL=1355; DIR=~/Desktop/토리블/03_작업/final; mkdir -p $DIR
+#   zsh render_final.sh                         → 본 렌더 (03_작업/final)
+#   zsh render_final.sh preview --pct 50 --samples 8  → 빠른 시험본 (03_작업/preview)
+TOTAL=${TOTAL:-1355}; NAME=${1:-final}; shift 2>/dev/null; DIR=~/Desktop/토리블/03_작업/$NAME; mkdir -p $DIR
 cd "${0:A:h}"
-blender -b -P final.py -- --out $DIR/f > $DIR/log.txt 2>&1 &
+blender -b -P final.py -- --out $DIR/f "$@" > $DIR/log.txt 2>&1 &
 BP=$!; START=$(date +%s); FIRST=0
 trap 'kill $BP 2>/dev/null; echo; echo "멈춤. 다시 실행하면 이어서 그립니다."; exit 1' INT
 while kill -0 $BP 2>/dev/null; do
@@ -21,4 +22,4 @@ while kill -0 $BP 2>/dev/null; do
 done
 echo
 if grep -q "Traceback" $DIR/log.txt; then echo "오류: $DIR/log.txt 확인"; tail -5 $DIR/log.txt; exit 1; fi
-echo "렌더 끝"
+echo "렌더 끝"; python3 check.py $DIR
