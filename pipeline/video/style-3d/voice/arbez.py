@@ -1,8 +1,4 @@
-import re,json,wave,subprocess,numpy as np
-from concurrent.futures import ThreadPoolExecutor
-from a import call
-from mix import rd,tight,SR
-V='ko-KR-Chirp3-HD-Sadaltager'
+from narrate import narrate
 # (자막용 대사, 읽는 글, 속도)
 L=[
 ('이 호텔 계단은, 프랑스에서 시작해 스위스에서 끝납니다.',None,1.14),
@@ -24,12 +20,4 @@ L=[
 ('지금은 손님들이, 그 일곱 번째 칸을 아무렇지 않게 밟고 오르죠.',None,1.08),
 ('프랑스와 스위스 사이, 아르베 호텔입니다.',None,1.04),
 ]
-R=list(ThreadPoolExecutor(4).map(lambda x:call(V,x[1] or x[0],None,None,x[2]),L));t=0;o=[];T=[]
-for i,((s,_,_),(b,e)) in enumerate(zip(L,R)):
-    if not b:raise SystemExit(e)
-    x,sr=rd(b);x=tight(x,sr,.09);x=np.interp(np.arange(int(len(x)*SR/sr))*sr/SR,np.arange(len(x)),x)
-    g=.32 if i in(3,9,13,15) else .16  # 15: 16줄 뒤 한 박자 쉬고 계단으로 돌아감;T.append({'n':i+1,'start':round(t,2),'end':round(t+len(x)/SR,2),'text':s});o+=[x,np.zeros(int(g*SR))];t+=len(x)/SR+g
-y=np.concatenate(o+[np.zeros(SR//2)]);y=np.tanh(y/np.sqrt((y[np.abs(y)>.01]**2).mean())*.15)
-w=wave.open('arbez-narration.wav','wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((y*32767).astype(np.int16).tobytes());w.close()
-json.dump(T,open('arbez-timing.json','w'),ensure_ascii=False,indent=1)
-for r in T:print(r['n'],r['start'],r['end'],round(len(re.sub(r'[\s,.]','',r['text']))/(r['end']-r['start']),1),'자/초')
+narrate(L,'arbez',pause=(4,10,14,16))  # 16줄 뒤 한 박자 쉬고 계단으로 돌아감

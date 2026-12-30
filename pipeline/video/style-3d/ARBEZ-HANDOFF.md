@@ -53,3 +53,4 @@
 - **클라우드에서 할 일:** `voice/arbez.py`는 v9 문장으로 고쳐 둠. 그대로 실행해서 `arbez-narration.mp3`와 `arbez-timing.json`을 새로 만들고 커밋·푸시. (목소리 키는 클라우드에만 있음)
 - 맥에서 할 일: 새 타이밍을 받으면 `blender/arbez_blockout.py`의 15~18줄 장면을 v9 화면 메모대로 바꾸고 회색 상자 영상을 다시 만든다.
 - '일곱 번째 칸'은 출처마다 다름(7번째 또는 13번째). 사용자 결정으로 13줄을 "스위스였다고 하거든요"로 누그러뜨림 (arbez.py 반영됨).
+- **2026-12-30 클라우드 녹음 끝:** `voice/arbez-narration.mp3`(61.6초)와 `voice/arbez-timing.json`이 v9 18줄로 바뀜. 단, 세븐시스터즈를 먼저 만든다(`SEVEN-HANDOFF.md`). 거기서 정한 그림체를 아르베에도 쓴다.
