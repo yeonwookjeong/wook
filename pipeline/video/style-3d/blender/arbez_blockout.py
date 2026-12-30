@@ -1,4 +1,4 @@
-# 아르베 호텔 대본 v8 55초 — 움직임 확정용 회색 상자 (재질·하늘·사람 디테일 없음)
+# 아르베 호텔 대본 v9 61.6초 — 움직임 확정용 회색 상자 (재질·하늘·사람 디테일 없음)
 #   blender -b -P arbez_blockout.py -- [--out 폴더/f] [--times 1.5,12,...] [--from 초] [--to 초] [--step N]
 # 세트 하나: 앞면이 열린 3층 건물. 국경은 x=0 면 (왼쪽 프랑스, 오른쪽 스위스).
 # 계단 12칸이 1층 왼쪽에서 오른쪽 위로 오르고, 국경면이 6번째와 7번째 칸 사이를 지난다.
@@ -14,7 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = arg('--out', os.path.expanduser('~/Desktop/토리블/03_작업/arbez/f'))
 TIMES = [float(x) for x in arg('--times', '').split(',') if x]
 TL = {d['n']: d for d in json.load(open(os.path.join(HERE, '..', 'voice', 'arbez-timing.json')))}
-FPS = 24; T_END = 55.9
+FPS = 24; T_END = 61.6
 T_FROM = arg('--from', 0.0); T_TO = arg('--to', T_END); STEP = arg('--step', 1)
 LEAD = .2  # 화면이 말보다 0.2초 먼저 움직인다
 
@@ -46,11 +46,13 @@ p9 = phr(9, '국경이 확정되기 전에,', '3층 건물을 후다닥 올려 �
 p10 = phr(10, '프랑스 쪽엔 술집,', '스위스 쪽엔 가게.', '양쪽 손님을 다 받을 셈이었죠.')
 p11 = phr(11, '그런데 80년쯤 뒤,', '프랑스에 걸쳐 지은 게 문제가 됩니다.', '2차 대전이 터진 거죠.')
 p12 = phr(12, '프랑스를 점령한 독일군은,', '이 호텔에도 들어올 수 있었죠.')
-p13 = phr(13, '위층까지 몇 칸만 더 가면 되는데,', '못 올라갑니다.', '일곱 번째 칸부터는,', '중립국 스위스였거든요.')
+p13 = phr(13, '위층까지 몇 칸만 더 가면 되는데,', '못 올라갑니다.', '일곱 번째 칸부터는,', '중립국 스위스였다고 하거든요.')
 p14 = phr(14, '바로 그 위층에,', '쫓기던 사람들이 숨어 있었습니다.')
-p15 = phr(15, '돈 벌려고 지은 건물이,', '사람을 살린 겁니다.')
-p16 = phr(16, '지금도 하룻밤 잘 수 있는 이곳은,', '프랑스와 스위스 사이,', '아르베 호텔입니다.')
-T6 = TL[6]['start'] - LEAD; T7 = TL[7]['start'] - LEAD; T16 = TL[16]['start'] - LEAD
+p15 = phr(15, '숨겨 준 건', '주인 막스 아르베 부부였습니다.')
+p16 = phr(16, '훗날 이스라엘은,', "그를 '열방의 의인'으로 기립니다.")
+p17 = phr(17, '지금은 손님들이,', '그 일곱 번째 칸을', '아무렇지 않게 밟고 오르죠.')
+p18 = phr(18, '프랑스와 스위스 사이,', '아르베 호텔입니다.')
+T18 = TL[18]['start'] - LEAD
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene; col = sc.collection
@@ -124,6 +126,9 @@ roomback = span('roomback', 3.2, W1 - .25, D - .32, D - .26, 0, FH, FLOOR[2], gr
 # 국경면의 앞쪽 끝 (열린 단면에서 빨간 세로줄: 계단 6·7칸 사이를 지남)
 frontline = span('frontline', -.05, .05, -.02, .04, 0, 3 * FH, hotel, grey=False)
 HIDERS = [person(f'hide{k}', (5.9 + k * .8, 3.2 + (k % 2) * 1.0, 0), FLOOR[2], crouch=True, rot=rr(-.5, .5)) for k in range(4)]
+COUPLE = [person(f'cp{k}', (6.5 + k * 1.2, 1.0, 0), FLOOR[2]) for k in range(2)]   # 15번 줄: 창가에 선 아르베 부부
+for e in COUPLE:
+    for c in e.children: GREY.remove(c)
 # 지붕 (3층 묶음)
 roof = []
 for nm, a, b in (('roofL', W0 - .6, 0), ('roofR', 0, W1 + .6)):
@@ -131,7 +136,7 @@ for nm, a, b in (('roofL', W0 - .6, 0), ('roofR', 0, W1 + .6)):
     vs = [bm.verts.new(v) for v in ((a, -.6, FH), (b, -.6, FH), (b, D / 2, FH + h), (a, D / 2, FH + h), (a, D + .6, FH), (b, D + .6, FH))]
     bm.faces.new((vs[0], vs[1], vs[2], vs[3])); bm.faces.new((vs[3], vs[2], vs[5], vs[4])); bm.faces.new((vs[0], vs[3], vs[4])); bm.faces.new((vs[1], vs[5], vs[2]))
     o = obj_from_bm(nm, bm, FLOOR[2]); (LEFT if a < 0 else RIGHT).append(o); roof.append(o)
-# 앞벽 (16번 줄에서만 닫힘: 호텔 앞모습)
+# 앞벽 (18번 줄에서만 닫힘: 호텔 앞모습)
 FRONT = []
 for k in range(3):
     for nm, a, b, z0, z1 in [(f'fA{k}', W0, -7, 0, FH), (f'fB{k}', -5.5, -1, 0, FH), (f'fC{k}', 1, 5.5, 0, FH), (f'fD{k}', 7, W1, 0, FH),
@@ -166,6 +171,7 @@ bm = bmesh.new(); bmesh.ops.create_circle(bm, cap_ends=False, segments=16, radiu
 bm.free()
 span('bagH1', -.3, -.22, -.3, -.15, .15, .45, signR); span('bagH2', .22, .3, -.3, -.15, .15, .45, signR); span('bagH3', -.3, .3, -.3, -.15, .4, .47, signR)
 GUESTS = [person(f'g{k}', (0, 0, 0)) for k in range(6)]
+CLIMB = [person(f'c{k}', (0, 0, 0), FLOOR[0]) for k in range(3)]   # 17번 줄: 지금 손님들이 계단을 오른다
 # 땅 주인의 땅 (빈 터), 말뚝, 옆의 작은 집 (국경이 지나가도 그대로)
 lot = span('lot', W0 - 1, W1 + 1, -1, D + 1, 0, .04)
 stake = span('stake', -.18, .18, -.18, .18, 0, 2.2, grey=True); stake.location = (0, -2.5, 0)
@@ -189,7 +195,7 @@ pulse = box('pulse', .6, 6, .1, (0, 0, .09), grey=False)
 cd = bpy.data.cameras.new('cam'); cam = bpy.data.objects.new('cam', cd); col.objects.link(cam); sc.camera = cam
 cd.sensor_fit = 'VERTICAL'; cd.sensor_height = 24; cd.clip_start = .05; cd.clip_end = 5000
 P = lambda cp, tg, lens: (V(*cp), V(*tg), lens)
-STAIR = P((-.3, -5.4, 1.6), (0, 1.2, 1.5), 18)          # 1번·15번: 계단을 크게, 아래 파랑 위 노랑
+STAIR = P((-.3, -5.4, 1.6), (0, 1.2, 1.5), 18)          # 1번·17번: 계단을 크게, 아래 파랑 위 노랑
 Bt = [
     (0, 0, STAIR, P((.4, -4.9, 2.3), (.3, 1.2, 1.9), 18)),
     (p2[0], .7, P((0, .4, 5.7), (0, 5.2, 3.5), 22), P((0, 1.3, 5.4), (0, 5.2, 3.5), 24)),
@@ -205,8 +211,10 @@ Bt = [
     (p12[0], .7, P((-8, -7, 2.2), (-4, 5, 1), 22), P((-5, -4.5, 1.8), (-1, 3, 1), 22)),
     (p13[0], .7, P((-.4, -5.2, 1.8), (.1, 1.2, 1.6), 20), P((-.2, -4.6, 1.9), (.1, 1.2, 1.7), 22)),
     (p14[0], .8, P((7.1, -9, 8.6), (7.1, 4, 7.9), 32), P((7.1, -7, 8.3), (7.1, 4, 7.9), 32)),
-    (p15[0], .9, STAIR, P((-.2, -5.0, 1.7), (0, 1.2, 1.55), 18)),
-    (T16, .9, P((0, -36, 4.5), (0, 5, 5.5), 30), P((0, -31, 4.6), (0, 5, 5.6), 30)),
+    (p15[0], .6, P((7.1, -5.8, 8.0), (7.1, 4, 7.7), 32), P((7.1, -5.0, 7.9), (7.1, 4, 7.7), 32)),
+    (p16[0], 1.0, P((0, -34, 9), (0, 5, 4.8), 26), P((0, -29, 7), (0, 5, 4.2), 26)),
+    (p17[0], .9, STAIR, P((.4, -4.9, 2.3), (.3, 1.2, 1.9), 18)),
+    (T18, .9, P((0, -36, 4.5), (0, 5, 5.5), 30), P((0, -31, 4.6), (0, 5, 5.6), 30)),
 ]
 def ev(p, t): return p(t) if callable(p) else p
 def mix(a, b, u): return (a[0].lerp(b[0], u), a[1].lerp(b[1], u), lp(a[2], b[2], u))
@@ -259,15 +267,25 @@ def update(t):
     for k, g in enumerate(GUESTS):
         side = -1 if k < 3 else 1; t0 = p10[2] + (k % 3) * .35; u = sm(t0, t0 + 1.6, t)
         g.location = V(side * lp(16, 3.5 + (k % 3) * .9, u), lp(-6 - (k % 3) * 1.5, -.8, u), 0); show(g, p10[2] - .1 < t < p11[0] + .4)
-    # 어둠: 11번 줄 프랑스 땅부터 건물로, 12번 줄 1층 왼쪽 안까지, 13번 줄 계단 1~6칸, 15번 줄에 걷힘
+    # 어둠: 11번 줄 프랑스 땅부터 건물로, 12번 줄 1층 왼쪽 안까지, 13번 줄 계단 1~6칸, 16번 줄에 걷힘
     xf = lp(-700, -12.5, sm(p11[0], p11[2] + 1.0, t)) if t < p12[1] else lp(-12.5, 0, sm(p12[1], p12[1] + 1.3, t))
-    lift = ss(p15[0], p15[0] + 1.0, t)
+    lift = ss(p16[0], p16[0] + 1.0, t)
     dk = (t > p11[0]) * (1 - lift)
     dark.scale = (max(.01, xf + 700), 1, 1); dark.location = ((xf - 700) / 2, 0, .07); show(dark, dk > .02 and xf > -699)
     setc(dark, (.02, .02, .025))
     inw = sm(p12[1], p12[1] + 1.3, t) * (1 - lift)
     darkin.scale = (max(.001, inw), 1, 1); darkin.location = (lp(W0 + .25, (W0 + .25) / 2, inw) if inw > 0 else W0, D / 2, .02); show(darkin, inw > .02)
     setc(darkin, (.02, .02, .025))
+    # 17번 줄: 손님 셋이 왼쪽에서 걸어와 계단을 오른다. 첫 손님이 '일곱 번째 칸을'에 7번 칸을 밟는다
+    on_step = set(); X7 = SX0 + RUN * 6.5; X0, X1 = -3.4, SX0 + RUN * NST + .8
+    ts0 = p17[0] - .1; dur = (p17[1] + .15 - ts0) / ((X7 - X0) / (X1 - X0))
+    for k, g in enumerate(CLIMB):
+        u = (t - ts0 - k * 1.0) / dur; vis = 0 <= u <= 1 and p17[0] - .3 < t < T18 + .2; show(g, vis)
+        if not vis: continue
+        x = lp(X0, X1, u); i = math.floor((x - SX0) / RUN)
+        z = 0 if x < SX0 else (RISE * (i + 1) if i < NST else FH)
+        if 0 <= i < NST: on_step.add(i)
+        g.location = (x, 1.25 - k * .15, z)
     # 계단 색: 아래 6칸 파랑, 위 6칸 노랑. 1번 줄 구절마다 한쪽씩 밝게, 3번 줄 7번 칸만 밝게, 13번 줄 어둠이 1~6칸을 오르고 7번 칸 켜짐
     for i, o in enumerate(STEPS):
         base = BLUE if i < 6 else YELLOW; k = 1.0
@@ -279,32 +297,36 @@ def update(t):
         if t > p13[0] - .3 and i < 6:
             dd = ss(p13[0] + i * .32, p13[0] + i * .32 + .25, t) * (1 - lift)
             c = tuple(lp(x, .03, dd) for x in c)
-        if i == 6 and p13[2] < t < p15[0] + .5:
+        if i == 6 and p13[2] < t < p16[0] + .5:
             c = (1, .95, .55)
+        if i in on_step: c = (1, .95, .55) if i == 6 else tuple(min(1, x * 1.3) for x in base)
         setc(o, c)
     # 침대 가운데 빨간 선 (2번 줄), 베개(머리)·발 쪽 강조
     bl = ss(p2[0] + .4, p2[0] + .8, t); bedline.scale = (1, max(.001, bl), 1); show(bedline, bl > .01); setc(bedline, RED)
     for o in BFR: setc(o, RED)
-    # 숨은 방: 14번 줄 창에 불, 웅크린 사람들. 15번 줄 불빛이 번짐
-    on = ss(p14[0], p14[0] + .4, t)
+    # 숨은 방: 14번 줄 창에 불, 웅크린 사람들. 15번 줄 창가에 부부, 16번 줄 불빛이 건물 전체로. 17번 줄(지금)부터는 없음
+    on = ss(p14[0], p14[0] + .4, t) * (1 - ss(p17[0] - .4, p17[0] - .1, t))
     setc(glass, tuple(lp(a, b, on) for a, b in zip((.18, .19, .21), (1, .82, .35))))
     setc(roomlight, tuple(lp(a, b, on) for a, b in zip((.3, .3, .32), (1, .78, .3)))); show(roomlight, on > .01)
     setc(roomback, tuple(lp(a, b, on) for a, b in zip((.3, .3, .32), (1, .85, .45)))); show(roomback, on > .01)
     setc(frontline, RED); show(frontline, FLOOR[2].scale.z > .9 and not (p5[0] < t < p9[1] + 1.2))
-    for hp in HIDERS: show(hp, t > p14[0] - .3)
+    for hp in HIDERS: show(hp, p14[0] - .3 < t < p17[0] - .3)
+    for k, e in enumerate(COUPLE):
+        u = pop(p15[0] + .15 + k * .25, t, .35); e.scale = (1, 1, max(.001, u)); show(e, u > .01 and t < p17[0] - .3)
+        for c in e.children: setc(c, (1, .9, .62))
     show(glass, on < .01)   # 불이 켜지면 창 너머 방 안이 보이게
-    # 앞벽: 16번 줄에서 아래부터 닫힘 (호텔 앞모습)
-    for k, o in enumerate(FRONT): show(o, t > T16 + .1 + (k // 9) * .12)
+    # 앞벽: 18번 줄에서 아래부터 닫힘 (호텔 앞모습)
+    for k, o in enumerate(FRONT): show(o, t > T18 + .1 + (k // 9) * .12)
     for o in HID: show(o, True)
-    # 회색: 가까운 것은 밝게, 먼 것은 어둡게. 어둠이 덮은 프랑스 쪽 1층은 더 어둡게, 15번 줄 불빛이 번지면 전체가 밝아짐
-    fd = max((tg - cp).length, 1); glow = ss(p15[0], p15[0] + 1.2, t) * (1 - ss(T16, T16 + .8, t))
+    # 회색: 가까운 것은 밝게, 먼 것은 어둡게. 어둠이 덮은 프랑스 쪽 1층은 더 어둡게, 16번 줄 불빛이 번지면 전체가 밝아짐
+    fd = max((tg - cp).length, 1); glow = ss(p16[0], p16[0] + 1.2, t) * (1 - ss(p17[0], p17[0] + .8, t))
     for o in GREY:
         if o.hide_render: continue
         c = o.matrix_world.translation; rad = max(o.dimensions) * .5
         d = max(.05, (cp - c).length - rad); u = cl((math.log2(d / fd) + 1.2) / 5.2); g = lp(.9, .22, u)
         if dk > 0 and c.x < xf and c.z < FH - .3 and c.y > -2: g *= lp(1, .25, dk)
-        g = min(1, g + glow * .12)
-        o.color = (tsrgb(g), tsrgb(g), tsrgb(g), 1)
+        g = min(1, g + glow * .2)
+        o.color = (tsrgb(g), tsrgb(g * lp(1, .9, glow)), tsrgb(g * lp(1, .62, glow)), 1)   # 불빛이 번지면 따뜻한 색
 
 # ---------- 렌더 ----------
 r = sc.render; r.engine = 'BLENDER_WORKBENCH'; r.resolution_x = 360; r.resolution_y = 640; r.resolution_percentage = 100
