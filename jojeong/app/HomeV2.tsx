@@ -51,7 +51,7 @@ const CHIPS: { href: string; hanja: string; label: string; isNew?: boolean }[] =
   { href: "/king", hanja: "王", label: "왕이 될 사주" },
   { href: "/reports/sinbun", hanja: "身分", label: "조선 신분 감정" },
   { href: "/sinsal", hanja: "神煞", label: "신살 유형" },
-  { href: "/star", hanja: "同柱", label: "같은 일주 유명인", isNew: true },
+  { href: "/star", hanja: "同柱", label: "같은 일주 유명인" },
 ];
 
 const SHOW_COUNT_FROM = 100;
@@ -60,7 +60,7 @@ const SHOW_COUNT_FROM = 100;
 // that is not there.
 function notices(ask: boolean): Notice[] {
   return [
-    { text: "나와 같은 일주 유명인", href: "/star", isNew: true },
+    { text: "나와 같은 일주 유명인", href: "/star" },
     { text: "나랑 같은 일주 조선 왕은?", href: "/king" },
     { text: "2027 정미년, 내 사주엔?", href: "/reports/gukjeong" },
     ...(ask && CHANNEL_GIFT_ON ? [{ text: `채널 추가하면 질문 ${CHANNEL_GIFT}개 선물`, href: "/ask#channel" }] : []),
