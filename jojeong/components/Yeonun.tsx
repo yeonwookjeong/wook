@@ -1,6 +1,7 @@
 import type { Mood } from "@/lib/freeReading";
 import Link from "next/link";
-import type { YearDetail, YearRow, Verdict } from "@/lib/yeonun";
+import Dot from "./Dot";
+import { thisYear, type YearDetail, type YearRow, type Verdict } from "@/lib/yeonun";
 
 // 연운's free screens: the list of years (past, this year, ahead) and the top of one year. Computed only.
 
@@ -72,7 +73,10 @@ const MOOD_WORD = { 활짝: "크게 좋은 10년", 기회: "좋은 10년", 무�
 function DecadeStrip({ name, decades, near = false }: { name: string; decades: Decade[]; near?: boolean }) {
   const good = decades.filter((d) => isGood(d.mood) && !d.young);
   const now = decades.find((d) => d.now);
-  const nextGood = good.find((d) => now && d.from > now.to && (!near || d.from <= now.to + 30));
+  // Before the first decade starts (a small child) there is no "now": counted from this year.
+  const until = now?.to ?? thisYear();
+  const ahead = good.filter((d) => d.from > until);
+  const nextGood = ahead.find((d) => !near || d.from <= until + 30);
   return (
     <div className="mt-4 rounded-2xl border border-seal/25 bg-white/60 px-4 py-4">
       <h3 className="font-myeongjo text-[16px] font-extrabold">{name}님의 대운은 언제일까</h3>
@@ -93,7 +97,9 @@ function DecadeStrip({ name, decades, near = false }: { name: string; decades: D
               ? "지금이 바로 그 10년 안이에요."
               : nextGood
                 ? `다음 좋은 10년은 ${nextGood.from}년 무렵부터 열려요.`
-                : "좋은 10년은 이미 지나왔지만, 그 안에서도 좋은 해는 따로 와요."}
+                : ahead.length
+                  ? "뒤로 갈수록 힘이 붙는 사주예요. 그 전에도 좋은 해는 따로 와요."
+                  : "좋은 10년은 이미 지나왔지만, 그 뒤에도 좋은 해는 따로 와요."}
           </>
         ) : (
           "평생 크게 치우친 10년 없이 고르게 흘러가는 사주예요. 그래서 한 해 한 해의 운이 더 크게 드러나요."
@@ -235,14 +241,14 @@ export function YearTop({ d, name, prev, next, list, care, listLabel = "연도 �
         <ul className="mt-3 flex flex-col gap-3 text-[15px] leading-[1.8]">
           {d.points.map((x) => (
             <li key={x} className="flex gap-2">
-              <span className="text-seal">, </span>
+              <Dot />
               <span>{x}</span>
             </li>
           ))}
           {/* The area the year's glance marks 조심, said here too, so the two never read against each other. */}
           {care && (
             <li className="flex gap-2">
-              <span className="text-seal">, </span>
+              <Dot />
               <span>{care}</span>
             </li>
           )}

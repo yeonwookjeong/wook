@@ -1,4 +1,4 @@
-import { sajuYear } from "./yeonun";
+import { reportYear } from "./yeonun";
 import { meetings, salsAt, stageOf } from "./deep";
 import { BRANCH_EL, chartOf, ELEMENT_HANJA, ELEMENT_KO, GROUP_OF, GYEOK_NAME, HIDDEN, readChart, stemEl, tenGod, type GodGroup, type Reading } from "./myeongri";
 import ranks from "./domainRanks.json";
@@ -14,8 +14,6 @@ export type Domain = "jaemul" | "yeonae" | "jikup";
 export const DOMAINS: Domain[] = ["jaemul", "yeonae", "jikup"];
 export const isDomain = (id: string): id is Domain => (DOMAINS as string[]).includes(id);
 
-// The ten-year tables start with this year (the chart's year, turning at 입춘).
-export const DECADE_FROM = sajuYear();
 const YEARS = 10;
 
 const EL = (e: number) => `${ELEMENT_KO[e]}(${ELEMENT_HANJA[e]})`;
@@ -267,13 +265,14 @@ const TAGS: Record<Domain, { grade: [string, string, string, string]; move: stri
   jikup: { grade: ["버티는 해", "잔잔한 해", "무난한 해", "올라가는 해"], move: "갈림길의 해" },
 };
 
-// Ten years from 2026, one line each: how the year's stem and branch meet this chart for this subject.
-export function decadeOf(domain: Domain, pillars: Pillars, gender: Gender | null): DecadeYear[] {
+// Ten years from `from`, one line each: how the year's stem and branch meet this chart for this subject. A bought
+// report passes the year it was bought in (lib/yeonun.ts reportYear), so its table stays the one its text speaks of.
+export function decadeOf(domain: Domain, pillars: Pillars, gender: Gender | null, from = reportYear()): DecadeYear[] {
   const c = ctxOf(pillars, gender);
   if (!c) return [];
   const { p, r } = c;
   return Array.from({ length: YEARS }, (_, i) => {
-    const y = DECADE_FROM + i;
+    const y = from + i;
     const s = yearStem(y);
     const b = yearBranch(y);
     const gs = GROUP_OF[tenGod(p.dayStem, s)];
@@ -374,7 +373,7 @@ export function decadeOf(domain: Domain, pillars: Pillars, gender: Gender | null
 export function decadeBrief(domain: Domain, years: DecadeYear[]): string {
   if (!years.length) return "";
   return [
-    `■ ★ 10년 달력 (${DECADE_FROM}~${DECADE_FROM + YEARS - 1}, 엔진 계산. 보고서에 표로 함께 나간다. ◎, ✕ 해는 본문에서 구체적으로 짚을 것)`,
+    `■ ★ 10년 달력 (${years[0].year}~${years.at(-1)!.year}, 엔진 계산. 보고서에 표로 함께 나간다. ◎, ✕ 해는 본문에서 구체적으로 짚을 것)`,
     ...years.map((y) => `- ${y.year} ${y.gz} ${"✕△○◎"[y.grade + 1]} ${y.tag}: ${y.why.join(", ") || "특별히 드는 기운 없음"}`),
   ].join("\n");
 }

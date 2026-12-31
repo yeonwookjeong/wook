@@ -201,13 +201,13 @@ export default function StarBoard({ board, ilju, letters, me }: { board: Board; 
           <ul className="mt-3 flex flex-col gap-2">
             {twins.slice(0, nTwin).map((h, i) => (
               <li key={`${h.name}-${h.year}-${i}`} className="flex items-center gap-3 rounded-[14px] bg-[#fffaf0] px-4 py-2.5 shadow-[inset_0_0_0_1px_rgb(134_96_26/0.16)]">
-                <span className="font-myeongjo text-[15px] font-extrabold text-seal">
+                <span className="shrink-0 font-myeongjo text-[15px] font-extrabold whitespace-nowrap text-seal">
                   {h.same}
                   <span className="text-[11px] text-ink-soft">/6</span>
                 </span>
                 <b className="shrink-0 text-[15px]">{h.name}</b>
                 <span className="min-w-0 truncate text-[12px] text-ink-soft">{sub(h)}</span>
-                {h.same === 6 && <span className="ml-auto rounded-md bg-seal px-2 py-0.5 text-[11.5px] font-bold text-white">여섯 글자 모두</span>}
+                {h.same === 6 && <span className="ml-auto shrink-0 rounded-md bg-seal px-2 py-0.5 text-[11.5px] font-bold whitespace-nowrap text-white">여섯 글자 모두</span>}
               </li>
             ))}
           </ul>

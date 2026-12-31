@@ -145,7 +145,7 @@ export default async function ColumnPage({ params, searchParams }: PageProps<"/c
   const header = (
     <header>
       <p className="text-[12px] font-extrabold text-seal">
-        <Link href="/column">훈도의 사주 이야기</Link>, <Link href={`/column?c=${c.cat}`}>{catLabel(c.cat)}</Link>
+        <Link href="/column">훈도의 사주 이야기</Link> › <Link href={`/column?c=${c.cat}`}>{catLabel(c.cat)}</Link>
       </p>
       <h1 className="mt-2 font-myeongjo text-[26px] leading-tight font-extrabold">
         <ColumnTitle title={c.title} />

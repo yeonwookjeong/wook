@@ -16,7 +16,7 @@ import type { Relation } from "./relations";
 import type { Person } from "./pairToken";
 import { freeBrief } from "./freeReading";
 import { decadeBrief, decadeOf, domainBrief, isDomain } from "./domains";
-import { newYearOf, sajuYear, thisYear, yearOf, yearName, yeonunBrief } from "./yeonun";
+import { newYearOf, reportYear, sajuYear, thisYear, yearOf, yearName, yeonunBrief } from "./yeonun";
 import { chaptersForRel, focusForRel, NEW_YEAR_CHAPTER, PROMPT_NOW, SPECS, systemPromptFor, userPrompt, yearChaptersFor, type PromptVersion } from "./reportPrompts";
 import { dayStart, KINDS, parseSearch, pickDays, searchDay, taekilBrief } from "./taekil";
 import type { Gender } from "./profile";
@@ -48,8 +48,8 @@ export type JobRequest = { product: string; court?: string; m?: string; t?: stri
 // unless the owner had it written again (lib/pay.ts rewriteReport).
 export async function jobFor(req: JobRequest, v: PromptVersion = PROMPT_NOW, oldBrief = false, at?: number, readAt = at): Promise<ReportJob | { error: string; status: number }> {
   const nowYear = thisYear(at === undefined ? undefined : new Date(at));
-  // The year the charts are read for (turning at 입춘): bought in 2026, the brief stays 2026's, and so its key.
-  const briefYear = sajuYear(at === undefined ? undefined : new Date(at));
+  // The year the charts are read for (lib/yeonun.ts reportYear): bought in 2026, the brief stays 2026's, and so its key.
+  const briefYear = reportYear(at);
   // Bought before ENGINE2_SINCE: each chart is read as it was then, so the pinned text is found under its key.
   const v2 = isEngine2(readAt);
   const chartBrief = (name: string, p: Pillars, profile: Profile | null, y: number, lover = true) => chartBriefOf(name, p, profile, y, lover, v2);
@@ -106,7 +106,7 @@ export async function jobFor(req: JobRequest, v: PromptVersion = PROMPT_NOW, old
       // v8 궁합: the two people's ten years and six months, as the report's pictures show them.
       ...(product.id === "gunghap" && (v === "v8" || v === "v9") ? pairBriefs(a, b, rel, nowYear, at ?? Date.now()) : []),
       ...(product.id === "sokgunghap" ? [intimacyBrief(a, b)] : []),
-      ...(product.id === "jaehoe" ? [reunionBrief(a, b, briefYear, at ?? Date.now())] : []),
+      ...(product.id === "jaehoe" ? [reunionBrief(a, b, sajuYear(at === undefined ? undefined : new Date(at)), at ?? Date.now())] : []),
     ].join("\n\n");
   } else if (product.id === "gwangye" || product.id === "dwitjosa" || product.id === "insa") {
     if (!req.court) return { error: "조정을 찾을 수 없사옵니다.", status: 400 };
@@ -147,7 +147,7 @@ export async function jobFor(req: JobRequest, v: PromptVersion = PROMPT_NOW, old
     briefs = [
       chartBrief(me.name, me.pillars, profileOf(me), briefYear),
       freeBrief(me.pillars, profileOf(me), briefYear, oldBrief),
-      ...deep(product.id, me.pillars, me.gender),
+      ...deep(product.id, me.pillars, me.gender, briefYear),
       ...nextBrief(me.pillars, profileOf(me)),
       ...(y !== null ? [yeonunBrief(me.pillars, profileOf(me), y, nowYear)] : []),
     ].join("\n\n");
@@ -159,7 +159,7 @@ export async function jobFor(req: JobRequest, v: PromptVersion = PROMPT_NOW, old
     subjectLine = product.modern
       ? `[대상] ${subject.name} ('${subject.name}님'이라 부를 것)`
       : `[대상] ${subject.name}${subject.king ? " (조정의 왕이므로 '전하'라 부를 것)" : " ('그대'라 부를 것)"}`;
-    briefs = [chartBrief(subject.name, subject.pillars, profile, briefYear), freeBrief(subject.pillars, profile, briefYear, oldBrief), ...deep(product.id, subject.pillars, profile?.gender ?? null), ...nextBrief(subject.pillars, profile)].join("\n\n");
+    briefs = [chartBrief(subject.name, subject.pillars, profile, briefYear), freeBrief(subject.pillars, profile, briefYear, oldBrief), ...deep(product.id, subject.pillars, profile?.gender ?? null, briefYear), ...nextBrief(subject.pillars, profile)].join("\n\n");
   }
 
   const system = systemPromptFor(product, v);
@@ -210,9 +210,9 @@ function pairBriefs(a: Person, b: Person, rel: Relation, year: number, at: numbe
 }
 
 // The deep reports (재물·연애·직업) get their own evidence and ten-year calendar (lib/domains.ts).
-function deep(id: string, pillars: Pillars, gender: Gender | null): string[] {
+function deep(id: string, pillars: Pillars, gender: Gender | null, from: number): string[] {
   if (!isDomain(id)) return [];
-  return [domainBrief(id, pillars, gender), decadeBrief(id, decadeOf(id, pillars, gender))].filter(Boolean);
+  return [domainBrief(id, pillars, gender), decadeBrief(id, decadeOf(id, pillars, gender, from))].filter(Boolean);
 }
 
 let client: Anthropic | null = null;

@@ -42,7 +42,7 @@ import SinbunReport from "@/components/SinbunReport";
 import FreeSeen from "@/components/FreeSeen";
 import { YearList, YearTop } from "@/components/Yeonun";
 import YearGlance from "@/components/YearGlance";
-import { newYearOf, newYearProduct, sajuYear, thisYear, yearDetail, yearOf, yearRange, yearRows } from "@/lib/yeonun";
+import { newYearOf, newYearProduct, reportYear, sajuYear, thisYear, yearDetail, yearOf, yearRange, yearRows } from "@/lib/yeonun";
 import { josa } from "@/lib/josa";
 import { hanjaKo } from "@/lib/saju";
 import { ownedCourts } from "@/lib/load";
@@ -365,7 +365,7 @@ async function OpenReport({
     // ones its pinned text was written with.
     const boughtAt = unlock?.id ? (unlock.paidAt ?? unlock.createdAt) : undefined;
     const readAt = unlock?.id ? readAtOf(unlock, product.id) : undefined;
-    const couple = product.id === "gunghap" ? coupleOf(a, b, boughtAt ? sajuYear(new Date(boughtAt)) : undefined, REL_OF[relationOf(pair.rel)], isEngine2(readAt)) : null;
+    const couple = product.id === "gunghap" ? coupleOf(a, b, reportYear(boughtAt), REL_OF[relationOf(pair.rel)], isEngine2(readAt)) : null;
     // The free card's years are the first five rows of the bought report's ten-year table, so the two never disagree.
     const coupleYears = couple ? (pairYearsAt(a, b, relationOf(pair.rel), thisYear(boughtAt ? new Date(boughtAt) : undefined), 5, readAt)?.rows ?? []) : [];
     const closeness = product.id === "sokgunghap" ? intimacyOf(a, b) : null;
@@ -930,6 +930,8 @@ async function OpenReport({
   const unlock = paid ?? (locked ? await ownedOrderFor(product.id, { product: product.id, p: me?.token }) : asOwner(request));
   const freeYear = newYearOf() ?? thisYear();
   const domain = isDomain(product.id) ? product.id : null;
+  // A bought report keeps the ten years its text was written with.
+  const tableFrom = reportYear(unlock?.id ? paidAtOf(unlock) : undefined);
   const gender = me ? me.person.gender : (profile?.gender ?? null);
   const card = domain && domainCard(domain, pillars, gender);
   const chartFold = (
@@ -949,7 +951,7 @@ async function OpenReport({
     domain && card ? (
       <>
         <DomainCard name={name} domain={domain} card={card} ranked={renew} />
-        <DecadeTable name={name} domain={domain} years={decadeOf(domain, pillars, gender)} locked={!unlocked && locked} plain={renew} />
+        <DecadeTable name={name} domain={domain} years={decadeOf(domain, pillars, gender, tableFrom)} locked={!unlocked && locked} plain={renew} />
         {intro && (
           <details className="group mt-4">
             <summary className="doc-paper flex cursor-pointer list-none items-center justify-between px-5 py-4 [&::-webkit-details-marker]:hidden">
@@ -979,9 +981,9 @@ async function OpenReport({
       const from = thisYear(new Date(paidAtOf(o)));
       const ahead = yearRows(pillars, profile, from, from + 9, from);
       return {
-        3: <DecadeTable inline name={name} domain="jaemul" years={decadeOf("jaemul", pillars, gender)} locked={false} plain={r2(o)} />,
-        4: <DecadeTable inline name={name} domain="jikup" years={decadeOf("jikup", pillars, gender)} locked={false} plain={r2(o)} />,
-        5: <DecadeTable inline name={name} domain="yeonae" years={decadeOf("yeonae", pillars, gender)} locked={false} plain={r2(o)} />,
+        3: <DecadeTable inline name={name} domain="jaemul" years={decadeOf("jaemul", pillars, gender, tableFrom)} locked={false} plain={r2(o)} />,
+        4: <DecadeTable inline name={name} domain="jikup" years={decadeOf("jikup", pillars, gender, tableFrom)} locked={false} plain={r2(o)} />,
+        5: <DecadeTable inline name={name} domain="yeonae" years={decadeOf("yeonae", pillars, gender, tableFrom)} locked={false} plain={r2(o)} />,
         ...(ahead && { 11: <YearsAheadFigure rows={ahead} name={name} /> }),
       };
     };
@@ -1005,7 +1007,7 @@ async function OpenReport({
         ]);
       if (!domain) return {};
       // The ten-year table is open above the report (the free card): the 'when' chapters show only its answer.
-      const when = <WhenFigure key="w" years={decadeOf(domain, pillars, gender)} title={domain === "yeonae" ? "인연이 닿기 좋은 해" : domain === "jaemul" ? "돈이 트이는 해" : "움직이기 좋은 해"} />;
+      const when = <WhenFigure key="w" years={decadeOf(domain, pillars, gender, tableFrom)} title={domain === "yeonae" ? "인연이 닿기 좋은 해" : domain === "jaemul" ? "돈이 트이는 해" : "움직이기 좋은 해"} />;
       const yd = yearDetail(pillars, profile, y0, y0);
       const yp = yearPreviewOf(pillars, profile, y0);
       return figuresFor(chs, [

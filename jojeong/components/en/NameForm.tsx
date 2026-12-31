@@ -9,7 +9,8 @@ import { searchCities, type City } from "@/lib/cities";
 // phone shows "오후"), and a month written as a word reads the same to a US reader and a UK one.
 // Nothing is stored: the answers go to the result page in its address, and the chart is worked out there.
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-const THIS_YEAR = new Date().getFullYear();
+// By Korean time, on the server and in the browser alike, so the first paint matches.
+const THIS_YEAR = new Date(Date.now() + 9 * 3600000).getUTCFullYear();
 const YEARS = Array.from({ length: THIS_YEAR - 1920 + 1 }, (_, i) => THIS_YEAR - i);
 const pad = (n: number) => String(n).padStart(2, "0");
 const field = "w-full rounded-lg border border-ink/20 bg-white/80 px-3 py-2.5 text-[15px] font-normal disabled:opacity-40";

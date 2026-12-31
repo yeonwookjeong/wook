@@ -93,7 +93,14 @@ export default function PersonFields({
           required
           inputMode="numeric"
           pattern="[0-9]{8}"
-          maxLength={8}
+          onInput={(e) => {
+            // Pasted or typed with dashes or dots (1990-05-15): keep the digits.
+            const el = e.currentTarget;
+            const d = el.value.replace(/\D/g, "").slice(0, 8);
+            if (d !== el.value) el.value = d;
+          }}
+          onInvalid={(e) => e.currentTarget.setCustomValidity(e.currentTarget.value ? "19950312처럼 여덟 자리로 적어 주세요." : "")}
+          onChange={(e) => e.currentTarget.setCustomValidity("")}
           placeholder="19950312"
           className="rounded-xl border border-ink/15 bg-white/70 px-4 py-3 text-base tracking-widest outline-none focus:border-seal"
         />
