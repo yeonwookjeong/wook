@@ -2,7 +2,7 @@
 // page first where there is one, the paid report after (무료 → 무료 → 유료). The pages and their steps live here,
 // so a new free page is one more line. Each click is counted as `to:<from>` as well as `to_saju`, for the
 // owner's dashboard (which page actually sends people on).
-export const STEP_FROM = ["king", "court", "minister", "sinbun", "reading", "gukjeong", "ranking", "samjae", "today", "ilju", "column", "sinsal", "byeoseul", "december", "star"] as const;
+export const STEP_FROM = ["king", "court", "minister", "sinbun", "reading", "gukjeong", "ranking", "samjae", "today", "ilju", "column", "sinsal", "byeoseul", "december", "month", "star"] as const;
 export type StepFrom = (typeof STEP_FROM)[number];
 // The free pages that carry a result card to save or send (components/SaveCard.tsx), counted per page.
 export const SHARE_FROM: StepFrom[] = ["sinbun", "reading", "ilju", "sinsal", "star"];
@@ -14,7 +14,7 @@ export const STEP_LABEL: Record<StepFrom, string> = {
   minister: "신하 결과",
   sinbun: "조선 신분 감정",
   reading: "무료 사주 분석",
-  gukjeong: "2026 신년 운세",
+  gukjeong: "내 사주 무료 풀이",
   ranking: "이달의 일주 랭킹",
   samjae: "삼재",
   today: "오늘의 운세",
@@ -22,7 +22,8 @@ export const STEP_LABEL: Record<StepFrom, string> = {
   column: "사주 이야기 (칼럼)",
   sinsal: "신살 유형 테스트",
   byeoseul: "벼슬길",
-  december: "내 12월 피할 날, 잡을 날",
+  december: "내 12월 피할 날, 잡을 날 (2026)",
+  month: "이달의 피할 날, 잡을 날",
   star: "나와 같은 일주 유명인",
 };
 
@@ -52,7 +53,7 @@ export const STEPS = {
   }),
   samjae: (year: number): Steps => ({
     ask: "삼재는 띠 한 글자만 보는 풀이예요",
-    main: { href: "/reports/gukjeong", seal: "八字", kicker: "무료", title: `여덟 글자로 보는 내 ${year}년 운세`, line: "삼재인지보다, 내 사주에 올해가 어떤 해인지", free: true },
+    main: { href: "/reports/gukjeong", seal: "八字", kicker: "무료", title: `여덟 글자로 보는 내 ${year}년`, line: "삼재인지보다, 내 사주에 올해가 어떤 해인지", free: true },
     more: [{ href: `/reports/yeonun?y=${year + 1}`, title: `${year + 1}년 미리 보기` }],
   }),
   ranking: (year: number, known: boolean): Steps =>
@@ -72,10 +73,10 @@ export const STEPS = {
     main: { href: "/reports/sinbun", seal: "身分", kicker: "무료", title: "조선에 태어났다면 나는? 내 호패 받기", line: "백 가지가 넘는 삶 가운데 하나, 상아부터 나무까지 다섯 가지 호패로", free: true },
     more: [{ href: "/reports/gukjeong", title: "내 사주 무료 풀이" }, { href: "/reports/pyeongsaeng", title: "평생 사주" }],
   }),
-  // A month's days lead on to the year ahead, read from the same eight characters.
-  december: (): Steps => ({
-    ask: "12월 다음은, 2027년 한 해",
-    main: { href: "/reports/gukjeong", seal: "國運", kicker: "무료", title: "내 사주, 2027년 열두 달까지", line: "여덟 글자와 만세력, 그리고 내년 달마다의 흐름", free: true },
+  // A month's days lead on to the whole year, read from the same eight characters.
+  month: (year: number): Steps => ({
+    ask: `이번 달 다음은, ${year}년 한 해`,
+    main: { href: "/reports/gukjeong", seal: "國運", kicker: "무료", title: `내 사주, ${year}년까지`, line: "여덟 글자와 만세력, 그리고 한 해의 흐름", free: true },
     more: [{ href: "/reports/yeonun", title: "연운, 해마다의 운" }, { href: "/reports/pyeongsaeng", title: "평생 사주" }],
   }),
   // A day pillar is two of the eight characters: the step is the other six.

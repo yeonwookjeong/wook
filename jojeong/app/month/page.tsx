@@ -5,16 +5,21 @@ import NextStep from "@/components/NextStep";
 import AdSlot from "@/components/AdSlot";
 import { josa } from "@/lib/josa";
 import { readMe } from "@/lib/me";
-import { monthRead, type MonthDay } from "@/lib/monthDays";
+import { monthRead, monthSpan, type MonthDay } from "@/lib/monthDays";
 import { STEPS } from "@/lib/nextStep";
+import { ANIMALS, BRANCHES } from "@/lib/saju";
+import { thisYear } from "@/lib/yeonun";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "내 생일로 보는 12월, 피할 하루와 잡을 하루",
-  description: "띠로만 보면 같은 날이어도, 생일로 보면 피할 날이 달라요. 생일만 넣으면 남은 12월과 1월 5일까지, 내 사주로 피할 하루와 잡을 하루를 날짜로 알려 드려요. 무료.",
-  alternates: { canonical: "/december" },
-};
+export function generateMetadata(): Metadata {
+  const { m } = monthSpan();
+  return {
+    title: `내 생일로 보는 ${m}월, 피할 하루와 잡을 하루`,
+    description: `띠로만 보면 같은 날이어도, 생일로 보면 피할 날이 달라요. 생일만 넣으면 ${m}월에 피할 하루와 잡을 하루를 내 사주로 날짜까지 알려 드려요. 무료.`,
+    alternates: { canonical: "/month" },
+  };
+}
 
 const MARK_CLS: Record<MonthDay["mark"], string> = {
   "◎": "bg-seal text-hanji",
@@ -31,17 +36,19 @@ function ttiSaid(days: MonthDay[]) {
 }
 const dateOf = (x: MonthDay) => `${x.m}월 ${x.d}일 ${x.wd}요일`;
 
-// The Threads 띠 chains (12월에 딱 하루) promise "내 여덟 글자로 본 12월": this is where that lands. The birth date
+// The Threads 띠 chains (1월에 딱 하루) promise the month by the reader's own eight characters: this is where that lands. The birth date
 // once (remembered in this browser as on every free page), then the days. Rule-based (lib/monthDays.ts), no writer.
-export default async function DecemberPage({ searchParams }: { searchParams: Promise<{ new?: string }> }) {
+export default async function MonthPage({ searchParams }: { searchParams: Promise<{ new?: string }> }) {
   const me = (await searchParams).new ? null : await readMe();
   const r = me ? monthRead(me.person) : null;
+  const { m, d, season } = monthSpan();
+  const md = (t: Date) => `${t.getUTCMonth() + 1}월 ${t.getUTCDate()}일`;
   return (
     <>
       <header className="pt-6 text-center">
-        <p className="font-myeongjo text-[12px] font-extrabold tracking-[0.4em] text-seal">子 月</p>
+        <p className="font-myeongjo text-[12px] font-extrabold tracking-[0.4em] text-seal">{BRANCHES[m % 12]} 月</p>
         <h1 className="mt-1 font-myeongjo text-3xl font-extrabold leading-tight">
-          내 생일로 보는 12월
+          내 생일로 보는 {m}월
         </h1>
         <p className="mt-2 text-[15px] leading-relaxed">피할 하루와 잡을 하루, 날짜로 알려 드려요</p>
         <p className="mt-1 text-xs text-ink-soft">무료, 생년월일은 저장하지 않아요</p>
@@ -49,7 +56,7 @@ export default async function DecemberPage({ searchParams }: { searchParams: Pro
 
       {me && r ? (
         <>
-          <FreeSeen k="december" />
+          <FreeSeen k="month" />
           <section className="doc-paper mt-5 px-5 py-5">
             <p className="text-center text-[12px] font-extrabold tracking-[0.2em] text-ink-soft">{me.person.name}님이 피할 하루</p>
             <p className="mt-1 text-center font-myeongjo text-[28px] font-extrabold text-ink">{dateOf(r.worst)}</p>
@@ -98,20 +105,20 @@ export default async function DecemberPage({ searchParams }: { searchParams: Pro
           )}
 
           <section className="doc-paper mt-4 px-4 py-5">
-            <h2 className="text-center font-myeongjo text-lg font-extrabold">1월 5일까지 하루하루</h2>
+            <h2 className="text-center font-myeongjo text-lg font-extrabold">{m}월 {d}일까지 하루하루</h2>
             <Calendar days={r.days} worst={r.worst.key} best={r.best.key} />
             <p className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-[12px] text-ink-soft">
               <span><b className="text-seal">◎</b> 잘 맞물리는 날</span>
               <span><b>○</b> 무난한 날</span>
               <span><b>△</b> 조심할 날</span>
             </p>
-            <p className="mt-2 text-center text-[12px] text-ink-soft">홈의 오늘의 운세와 같은 계산이에요. 12월 7일부터 1월 5일까지는 쥐의 달이에요.</p>
+            <p className="mt-2 text-center text-[12px] text-ink-soft">홈의 오늘의 운세와 같은 계산이에요.{season.until && ` ${md(season.from)}부터 ${md(season.until)}까지는 ${ANIMALS[season.branch]}의 달이에요.`}</p>
           </section>
 
           <details className="card mt-4 px-5 py-4">
             <summary className="cursor-pointer text-center text-[14px] font-bold text-seal">다른 생일로 보기</summary>
             <div className="mt-4">
-              <MeForm next="/december" submit="이 생일로 12월 보기" />
+              <MeForm next="/month" submit={`이 생일로 ${m}월 보기`} />
             </div>
           </details>
         </>
@@ -119,14 +126,14 @@ export default async function DecemberPage({ searchParams }: { searchParams: Pro
         <>
           <section className="card mt-5 px-5 py-5 text-[14px] leading-relaxed">
             <p>띠로만 보면 같은 띠는 모두 같은 날을 피해요. 하지만 같은 띠라도 태어난 날 기둥이 다르면 피할 날이 달라져요.</p>
-            <p className="mt-2">생일을 넣으면 남은 12월과 1월 5일까지, 내 사주로 본 피할 하루와 잡을 하루를 날짜로 알려 드려요.</p>
+            <p className="mt-2">생일을 넣으면 {m}월 {d}일까지, 내 사주로 본 피할 하루와 잡을 하루를 날짜로 알려 드려요.</p>
           </section>
           <section className="card mt-4 px-5 pt-5 pb-6">
-            <MeForm next="/december" submit="내 12월 보기" />
+            <MeForm next="/month" submit={`내 ${m}월 보기`} />
           </section>
         </>
       )}
-      <NextStep from="december" steps={STEPS.december()} />
+      <NextStep from="month" steps={STEPS.month(thisYear())} />
       <AdSlot />
     </>
   );

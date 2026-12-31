@@ -167,9 +167,12 @@ const gz = (stem: number, branch: number) => `${STEMS[stem]}${BRANCHES[branch]}`
 const el = (e: number) => `${ELEMENT_KO[e]}(${ELEMENT_HANJA[e]})`;
 
 // 合沖: this year's and this month's characters against each seat of the chart.
-export type Touch = { from: "올해" | "이달"; part: "천간" | "지지"; kind: string; good: boolean };
+// Before 입춘 the chart still reads the old year while the calendar says the new one: that year is called "입춘 전", so it
+// never sits beside "올해와 내년" (calendar years) as a different 올해.
+const yearWord = (calendar: number, saju: number) => (calendar === saju ? "올해" : "입춘 전");
+export type Touch = { from: string; part: "천간" | "지지"; kind: string; good: boolean };
 export type ClashFig = {
-  incoming: { label: "올해" | "이달"; gz: string; stem: number; branch: number; god: string }[];
+  incoming: { label: string; gz: string; stem: number; branch: number; god: string }[];
   cols: { pos: Slot["pos"]; stem: number | null; branch: number | null; touches: Touch[] }[];
 };
 const MEET_WORD: Partial<Record<Meeting, [string, boolean]>> = {
@@ -197,8 +200,8 @@ function clashOf(p: Person["pillars"], at: number): ClashFig | null {
   );
   const mp = months.findLast((x) => x.t <= nowT) ?? months[0];
   const incoming = [
-    { label: "올해" as const, gz: gz(yp.stem, yp.branch), stem: yp.stem, branch: yp.branch, god: tenGod(p.dayStem, yp.stem) },
-    { label: "이달" as const, gz: gz(mp.stem, mp.branch), stem: mp.stem, branch: mp.branch, god: tenGod(p.dayStem, mp.stem) },
+    { label: yearWord(y, sy), gz: gz(yp.stem, yp.branch), stem: yp.stem, branch: yp.branch, god: tenGod(p.dayStem, yp.stem) },
+    { label: "이달", gz: gz(mp.stem, mp.branch), stem: mp.stem, branch: mp.branch, god: tenGod(p.dayStem, mp.stem) },
   ];
   const cols = chartOf(p).map((s) => {
     const touches: Touch[] = [];
@@ -236,7 +239,7 @@ export type SeatFig = {
   hidden: { stem: number; god: string; main: boolean }[];
   stage: string;
   sals: string[];
-  year: { gz: string; kinds: string[] };
+  year: { word: string; gz: string; kinds: string[] };
 };
 function seatOf(p: Person["pillars"], pos: Slot["pos"], manse: ManseCol[], at: number): SeatFig | null {
   if (!isFull(p)) return null;
@@ -256,7 +259,7 @@ function seatOf(p: Person["pillars"], pos: Slot["pos"], manse: ManseCol[], at: n
     hidden: HIDDEN[s.branch].map(([h], i, all) => ({ stem: h, god: tenGod(p.dayStem, h), main: i === all.length - 1 })),
     stage: stageOf(p.dayStem, s.branch),
     sals: col.sals,
-    year: { gz: gz(yp.stem, yp.branch), kinds: meetings(yp.branch, s.branch).map((m) => MEET_WORD[m]?.[0] ?? m) },
+    year: { word: yearWord(kst.getUTCFullYear(), sy), gz: gz(yp.stem, yp.branch), kinds: meetings(yp.branch, s.branch).map((m) => MEET_WORD[m]?.[0] ?? m) },
   };
 }
 
@@ -428,7 +431,7 @@ export function figureMenu(kit: FigureKit): string {
       : `여섯 달 ${b.months.map((m) => `${m.label}${MARK[m.rating]}${m.tags.length ? `(${m.tags.join(", ")})` : ""}${m.star ? "★" : ""}`).join(" ")}`,
     稀貴: b.rare.map((x) => `${x.plain}(${x.term}, ${x.rate})`).join(" / "),
     合沖: kit.clash
-      ? `올해 ${kit.clash.incoming[0].gz}, 이달 ${kit.clash.incoming[1].gz}가 만나는 자리: ${
+      ? `${kit.clash.incoming[0].label} ${kit.clash.incoming[0].gz}, 이달 ${kit.clash.incoming[1].gz}가 만나는 자리: ${
           kit.clash.cols
             .filter((c) => c.touches.length)
             .map((c) => `${c.pos}주(${c.touches.map((t) => `${t.from} ${t.part} ${t.kind.split(", ")[0]}`).join(", ")})`)
@@ -436,7 +439,7 @@ export function figureMenu(kit: FigureKit): string {
         }`
       : "",
     宮位: kit.seat
-      ? `${kit.seat.name}(${kit.seat.pos}주) ${kit.seat.stem !== null ? STEMS[kit.seat.stem] : ""}${BRANCHES[kit.seat.branch]}, 지장간 ${kit.seat.hidden.map((h) => `${STEMS[h.stem]}${h.god}`).join(" ")}, ${kit.seat.stage}${kit.seat.sals.length ? `, ${kit.seat.sals.join(", ")}` : ""}, 올해 ${kit.seat.year.gz}와 ${kit.seat.year.kinds.join(", ") || "만남 없음"}`
+      ? `${kit.seat.name}(${kit.seat.pos}주) ${kit.seat.stem !== null ? STEMS[kit.seat.stem] : ""}${BRANCHES[kit.seat.branch]}, 지장간 ${kit.seat.hidden.map((h) => `${STEMS[h.stem]}${h.god}`).join(" ")}, ${kit.seat.stage}${kit.seat.sals.length ? `, ${kit.seat.sals.join(", ")}` : ""}, ${kit.seat.year.word} ${kit.seat.year.gz}와 ${kit.seat.year.kinds.join(", ") || "만남 없음"}`
       : "",
     大運:
       kit.decades && kit.decades.nowIndex >= 0

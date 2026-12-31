@@ -1,13 +1,33 @@
 import type { Person } from "@/lib/pairToken";
 import { ANIMALS } from "@/lib/saju";
 import { dayPillar, todayFor } from "@/lib/today";
+import { monthsOf } from "@/lib/yeonun";
 
-// 내 12월 (app/december): every day from today to the end of the 子월 (2027 소한, 1월 5일), read with the daily
+// 이달 (app/month): every day from today to the end of the calendar month, read with the daily
 // card's own engine (lib/today.ts todayFor), so a day here says what the home's 오늘의 운세 says on that day.
 // From it: the one day to keep clear (the lowest), the one day to use (the highest), and what the 띠 alone would have
 // said (the day whose branch faces the year branch), the Threads chains' rule, so the reader sees that the same 띠
 // gets different days by the eight characters (2026-12-01). Nothing is stored.
-export const MONTH_END = { y: 2027, m: 1, d: 5 };
+//
+// The month shown: this one, or the next when under four days are left (with too few days there is nothing to choose
+// between), so the page turns by itself. `last` is its last day; the 절기 month that starts in it is named under the days.
+const MIN_LEFT = 4;
+export function monthSpan(now = new Date()) {
+  const kst = new Date(now.getTime() + 9 * 3600000);
+  const start = Date.UTC(kst.getUTCFullYear(), kst.getUTCMonth(), kst.getUTCDate());
+  const endOf = (k: number) => new Date(Date.UTC(kst.getUTCFullYear(), kst.getUTCMonth() + 1 + k, 0));
+  const last = (endOf(0).getTime() - start) / 86400000 + 1 < MIN_LEFT ? endOf(1) : endOf(0);
+  const y = last.getUTCFullYear();
+  const m = last.getUTCMonth() + 1;
+  const list = [y - 1, y].flatMap((yy) => monthsOf(yy).map((x, i) => {
+    const [a, b] = x.from.split("/").map(Number);
+    return { t: Date.UTC(a === 1 && i > 0 ? yy + 1 : yy, a - 1, b), branch: x.branch };
+  }));
+  const at = list.findIndex((x) => x.t >= Date.UTC(y, m - 1, 1));
+  const until = list[at + 1] ? new Date(list[at + 1].t - 86400000) : null;
+  const from = new Date(list[at].t);
+  return { start, end: last.getTime(), y, m, d: last.getUTCDate(), season: { branch: list[at].branch, from, until } };
+}
 
 export type MonthDay = {
   key: string; // 2026-12-18
@@ -40,9 +60,7 @@ const asDay = (s: string) =>
     .replace(/[목화토금수]\([木火土金水]\)/g, (m) => PLAIN_EL[m] ?? m);
 
 export function monthRead(me: Person, now = new Date()): MonthRead | null {
-  const kst = new Date(now.getTime() + 9 * 3600000);
-  const start = Date.UTC(kst.getUTCFullYear(), kst.getUTCMonth(), kst.getUTCDate());
-  const end = Date.UTC(MONTH_END.y, MONTH_END.m - 1, MONTH_END.d);
+  const { start, end } = monthSpan(now);
   const days: MonthDay[] = [];
   for (let t = start; t <= end; t += 86400000) {
     const at = new Date(t);

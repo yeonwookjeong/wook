@@ -47,7 +47,7 @@ const CHIPS: { href: string; hanja: string; label: string; isNew?: boolean }[] =
   { href: "/reports/gukjeong", hanja: "命", label: "내 사주, 2027" },
   { href: "/#today", hanja: "日", label: "오늘의 운세" },
   { href: "/ranking", hanja: "月", label: "이달 일주 랭킹" },
-  { href: "/samjae", hanja: "三災", label: "2026, 2027 삼재" },
+  { href: "/samjae", hanja: "三災", label: "2027 삼재" },
   { href: "/king", hanja: "王", label: "왕이 될 사주" },
   { href: "/reports/sinbun", hanja: "身分", label: "조선 신분 감정" },
   { href: "/sinsal", hanja: "神煞", label: "신살 유형" },
@@ -164,7 +164,7 @@ function HeroMe({
         href={ny ? `/reports/yeonun?y=${ny}` : "/reports/gukjeong"}
         className="relative mt-3 block rounded-2xl bg-[#e2bc68] py-3.5 text-center font-myeongjo text-[16px] font-extrabold text-[#17304a] shadow-[0_5px_0_#9c7a2e]"
       >
-        {ny ? `내 ${ny}년 신년운세 미리 보기` : "내 사주 풀이 다시 보기"}
+        {ny ? `내 ${ny}년 신년운세 ${isPreview(ny) ? "미리 보기" : "보기"}` : "내 사주 풀이 다시 보기"}
       </Link>
       {ny && (
         <Link href="/reports/gukjeong" className="relative mt-2 block text-center text-[12.5px] text-[#f3ead0]/75 underline underline-offset-4">

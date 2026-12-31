@@ -228,7 +228,7 @@ export function ClashFigure({ c }: { c: NonNullable<FigureKit["clash"]> }) {
   return (
     <Frame
       title="지금 들어온 글자가 만나는 자리"
-      sub="올해와 이달의 기운이 그대 사주 어디를 건드리는지"
+      sub="지금 해와 이달의 기운이 그대 사주 어디를 건드리는지"
       note="금색은 합(끌어당겨 묶임), 붉은색은 충, 형(부딪혀 움직임)이에요. 충은 나쁜 일이 아니라 바뀌는 자리예요."
     >
       <div className="flex justify-center gap-3">
@@ -300,7 +300,7 @@ export function SeatFigure({ s }: { s: NonNullable<FigureKit["seat"]> }) {
               <dd>{s.sals.join(", ")}</dd>
             </>
           )}
-          <dt className="font-bold text-ink-soft">올해</dt>
+          <dt className="font-bold text-ink-soft">{s.year.word}</dt>
           <dd>
             <span className="font-myeongjo">{s.year.gz}</span>
             {s.year.kinds.length ? (
