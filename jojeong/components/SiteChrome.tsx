@@ -196,7 +196,7 @@ export function SiteFooter() {
       </nav>
       <p className="mt-5 text-center text-[11px] leading-relaxed text-ink-soft/70">
         사주 풀이는 나를 돌아보는 참고용이에요. 중요한 결정은 스스로 내려 주세요.
-        <br />© {new Date().getFullYear()} {BUSINESS.name || "훈도사주"}. All rights reserved.
+        <br />© {new Date(Date.now() + 9 * 3600000).getUTCFullYear()} {BUSINESS.name || "훈도사주"}. All rights reserved.
       </p>
     </footer>
   );
