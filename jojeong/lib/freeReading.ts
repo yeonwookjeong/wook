@@ -5,6 +5,7 @@ import type { Profile } from "./profile";
 import { godRank, salRate } from "./rarity";
 import { isFull, type Pillars } from "./saju";
 import { luckFit } from "./yearly";
+import { thisYear } from "./yeonun";
 import { decadeLine, decadeSeen, type Level } from "./decadeLine";
 
 // The free reading's extra blocks, computed only (no writer, no cost): what the chart is, in numbers and one-line
@@ -88,7 +89,7 @@ export type FreeReading = {
   flow: { from: number; to: number; age: string; mood: Mood; level: Level; fit: number; theme: string; line: string; why: string; tech: string; young: boolean; now: boolean; past: boolean }[] | null;
 };
 
-export function freeReadingOf(p: Pillars, profile: Profile | null, now = 2026): FreeReading | null {
+export function freeReadingOf(p: Pillars, profile: Profile | null, now = thisYear()): FreeReading | null {
   const r = readChart(p);
   if (!r || !isFull(p)) return null;
   const gender = profile?.gender ?? null;
@@ -155,7 +156,7 @@ export function freeReadingOf(p: Pillars, profile: Profile | null, now = 2026): 
 // The same verdicts for the writer: a paid report must never say otherwise than the free screen the reader has
 // already seen (the decade marks above all).
 const MARK: Record<Mood, string> = { 활짝: "◎◎", 기회: "◎", 무난: "○", 다지기: "△", 버티기: "▽" };
-export function freeBrief(p: Pillars, profile: Profile | null, now = 2026, legacy = false): string {
+export function freeBrief(p: Pillars, profile: Profile | null, now = thisYear(), legacy = false): string {
   const r = freeReadingOf(p, profile, now);
   if (!r) return "";
   const cur = r.flow?.find((f) => f.now);

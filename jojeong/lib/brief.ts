@@ -45,7 +45,7 @@ export function chartBrief(name: string, p: Pillars, profile: Profile | null, y 
       by ? `${by.year}년생${by.certain ? "" : "(추정)"}, ${y}년 만 ${y - by.year - 1}~${y - by.year}세` : "나이 미상"
     }, 태어난 시각 ${p.hourBranch === null ? "모름(시주 없음)" : "앎"}`,
   );
-  lines.push(...distinctLines(p, profile, lover, v2));
+  lines.push(...distinctLines(p, profile, y, lover, v2));
   const slots = chartOf(p);
   lines.push("- 원국 (시, 일, 월, 연):");
   for (const s of slots) {
@@ -201,7 +201,7 @@ export function nextYearBrief(p: Pillars, profile: Profile | null, y: number): s
 }
 
 // What sets this chart apart from others with the same day pillar, rarest first, and past years worth naming.
-function distinctLines(p: Pillars, profile: Profile | null, lover = true, v2 = true): string[] {
+function distinctLines(p: Pillars, profile: Profile | null, now: number, lover = true, v2 = true): string[] {
   const d = distinctOf(p, profile?.gender ?? null, v2);
   if (!d) return [];
   const lines = ["- ★ 이 사람만의 특징 (드문 순. 보고서는 이것부터 풀 것. '가이드'는 방향일 뿐, 이 사람의 다른 글자와 엮어 구체적으로 쓸 것):"];
@@ -216,18 +216,17 @@ function distinctLines(p: Pillars, profile: Profile | null, lover = true, v2 = t
     );
   if (d.ilju)
     lines.push(`- ★ 같은 일주 안에서: ${d.ilju.build} ${d.ilju.name}일주는 ${d.ilju.name}일주 가운데 약 ${Math.max(1, Math.round(d.ilju.rate * 100))}%`);
-  const past = pastYears(p, profile).filter((x) => lover || !x.includes("배우자"));
+  const past = pastYears(p, profile, now - 1).filter((x) => lover || !x.includes("배우자"));
   if (past.length) lines.push(`- ★ 과거 확인용 연도 (이 가운데 2~3개를 골라 '이 무렵 이런 일이 있었을 가능성이 커요'로 짚을 것):\n${past.map((x) => `, ${x}`).join("\n")}`);
   return lines;
 }
 
 // Years since the late teens when the chart was shaken: a new decade (대운), the spouse seat or the
 // month seat clashed, the spouse seat combined.
-function pastYears(p: Pillars, profile: Profile | null): string[] {
+function pastYears(p: Pillars, profile: Profile | null, to: number): string[] {
   const by = birthYearOf(p, profile);
   if (!by) return [];
   const from = by.year + 16;
-  const to = 2025;
   const gz = (y: number) => `${STEMS[(y - 4) % 10]}${BRANCHES[(y - 4) % 12]}`;
   const years = (branch: number) => {
     const out: number[] = [];

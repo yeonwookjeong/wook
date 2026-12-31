@@ -40,7 +40,6 @@ import RoyalDoc from "@/components/RoyalDoc";
 import SajuChart from "@/components/SajuChart";
 import SinbunReport from "@/components/SinbunReport";
 import FreeSeen from "@/components/FreeSeen";
-import YearReport from "@/components/YearReport";
 import { YearList, YearTop } from "@/components/Yeonun";
 import YearGlance from "@/components/YearGlance";
 import { newYearOf, newYearProduct, sajuYear, thisYear, yearDetail, yearOf, yearRange, yearRows } from "@/lib/yeonun";
@@ -645,8 +644,10 @@ async function OpenReport({
   // 시안: the 만세력 rows, where each 신살 sits, the decades' characters, and 2027 after the flow of life.
   // The renewed free screen (2026-10-13): the 만세력 rows, where each 신살 sits, the decades' characters, and 2027.
   const draft = product.id === "pyeongsaeng" || product.id === "gukjeong";
+  // The year shown: next year from September on, this year otherwise.
+  const aheadYear = newYearOf() ?? thisYear();
   const ahead = draft
-    ? { y: yearPreviewOf(pillars, profile, 2027), d: yearDetail(pillars, profile, 2027, 2026), layers: layersOf(pillars, profile, 2027) }
+    ? { y: yearPreviewOf(pillars, profile, aheadYear), d: yearDetail(pillars, profile, aheadYear, thisYear()), layers: layersOf(pillars, profile, aheadYear) }
     : null;
   const fullIntro = intro && (
     <>
@@ -711,7 +712,7 @@ async function OpenReport({
         <RoyalDoc className="mt-3" paperClassName="px-5">
           <p className="text-center font-myeongjo text-sm font-extrabold tracking-[0.4em] text-seal">命 盤</p>
           <h1 className="mt-2 text-center font-myeongjo text-2xl font-extrabold">{name}님의 사주</h1>
-          <p className="mt-2 text-center text-sm leading-snug text-ink-soft">여덟 글자와 만세력, 100명 중 몇 명인지, 그리고 2027년까지, 무료</p>
+          <p className="mt-2 text-center text-sm leading-snug text-ink-soft">여덟 글자와 만세력, 100명 중 몇 명인지, 그리고 {aheadYear}년까지, 무료</p>
         </RoyalDoc>
         {ilju && topPower && free && (
           <IdentityCard
@@ -756,13 +757,14 @@ async function OpenReport({
     return (
       <>
         <FreeSeen k="gukjeong" />
-        <YearReport
-          reading={reading}
-          heading={`${name}님의 2026년 운세`}
-          deepen={!me && subject!.self ? { courtId: subject!.courtId, who: subject!.who } : null}
-          query={query}
-          intro={self ? fullIntro : undefined}
-        />
+        <RoyalDoc className="mt-3" paperClassName="px-5">
+          <p className="text-center font-myeongjo text-sm font-extrabold tracking-[0.4em] text-seal">命 盤</p>
+          <h1 className="mt-2 text-center font-myeongjo text-2xl font-extrabold">{name}님의 사주</h1>
+          <div className="mt-4">
+            <SajuChart {...reading.chart} kingdom={false} />
+          </div>
+        </RoyalDoc>
+        {ahead?.y && ahead.d && <YearTeaser name={name} y={ahead.y} d={ahead.d} />}
         {shareEnd}
         {meDeepen}
         {other}
@@ -1065,7 +1067,7 @@ async function OpenReport({
               <span>
                 <b className="block font-myeongjo">{r2(unlock) ? "결제 전에 본 무료 분석" : "내 사주 분석 다시 보기"}</b>
                 <span className="text-[12px] text-ink-soft">
-                  {r2(unlock) ? "성향 지도, 사주 속 별, 인생 흐름, 2027년 미리 보기" : "사주팔자, 성향 지도, 사주 속 별, 인생 흐름, 결제 전에 본 무료 분석"}
+                  {r2(unlock) ? `성향 지도, 사주 속 별, 인생 흐름, ${aheadYear}년 한눈에` : "사주팔자, 성향 지도, 사주 속 별, 인생 흐름, 결제 전에 본 무료 분석"}
                 </span>
               </span>
               <span className="text-ink-soft transition group-open:rotate-180" aria-hidden="true">

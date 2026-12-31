@@ -1,4 +1,4 @@
-import { ClassicLine } from "@/components/YearReport";
+import { ClassicLine } from "@/components/ClassicLine";
 import { CLASSICS } from "@/lib/classics";
 import type { AreaGrade, Layers, YearPreview } from "@/lib/freePreview";
 import { yearNickname, type YearDetail } from "@/lib/yeonun";
@@ -253,7 +253,8 @@ function Stack({
 
 // The free screen's look at the coming year, kept short: its theme, the twelve months as bars, the months that lift
 // and the ones to go easy in, and the way on to the year's own report (the rest of YearAhead is that report's).
-export function YearTeaser({ name, y, d, href }: { name: string; y: YearPreview; d: YearDetail; href: string }) {
+// Without href (someone else's chart in a court) it stops at the months: the full report is the owner's to open.
+export function YearTeaser({ name, y, d, href }: { name: string; y: YearPreview; d: YearDetail; href?: string }) {
   const at = (i: number) => d.months[i]?.from;
   return (
     <section className="doc-paper mt-4 px-5 pt-5 pb-5">
@@ -283,9 +284,11 @@ export function YearTeaser({ name, y, d, href }: { name: string; y: YearPreview;
         <b className="text-seal">힘이 붙는 달</b> {d.best.map(at).join(", ")}부터 <span className="mx-1 text-ink-soft">|</span>
         <b>쉬어 갈 달</b> {d.worst.map(at).join(", ")}부터
       </p>
-      <a href={href} className="mt-4 block rounded-full border-2 border-seal py-2.5 text-center text-[14px] font-bold text-seal">
-        {y.year}년 달마다 할 일까지 전체 풀이 보기 →
-      </a>
+      {href && (
+        <a href={href} className="mt-4 block rounded-full border-2 border-seal py-2.5 text-center text-[14px] font-bold text-seal">
+          {y.year}년 달마다 할 일까지 전체 풀이 보기 →
+        </a>
+      )}
     </section>
   );
 }
