@@ -1,5 +1,6 @@
 import { birthYearOf } from "./brief";
 import type { Profile } from "./profile";
+import { thisYear } from "./yeonun";
 import { BRANCHES, BRANCHES_KO, STEMS, STEMS_KO, type Pillars } from "./saju";
 
 // "Was it like this in that year?": the free screen's guess at the reader's own past, from the same marks the
@@ -8,7 +9,7 @@ import { BRANCHES, BRANCHES_KO, STEMS, STEMS_KO, type Pillars } from "./saju";
 // birth year the reader gave (never a guessed one), from age 16 to last year, the latest of each kind, three at most.
 export type PastHit = { year: number; ask: string; why: string };
 
-export function pastHits(p: Pillars, profile: Profile | null, lastYear = 2025): PastHit[] {
+export function pastHits(p: Pillars, profile: Profile | null, lastYear = thisYear() - 1): PastHit[] {
   const by = birthYearOf(p, profile);
   if (!by?.certain) return [];
   const from = by.year + 16;
