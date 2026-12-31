@@ -68,6 +68,12 @@ p, li, dd, blockquote {
   animation: stamp 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.2) 0.25s both;
 }
 
+/* 벼슬길 game mode: while a game is on, the page intro and the site footer step aside. */
+html[data-game="byeoseul"] .byeoseul-intro,
+html[data-game="byeoseul"] main > footer {
+  display: none;
+}
+
 @keyframes rise {
   from { transform: translateY(12px); opacity: 0; }
   to { transform: translateY(0); opacity: 1; }

@@ -51,6 +51,7 @@ const CHIPS: { href: string; hanja: string; label: string; isNew?: boolean }[] =
   { href: "/king", hanja: "王", label: "왕이 될 사주" },
   { href: "/reports/sinbun", hanja: "身分", label: "조선 신분 감정" },
   { href: "/sinsal", hanja: "神煞", label: "신살 유형" },
+  { href: "/byeoseul", hanja: "官路", label: "내 사주 벼슬길", isNew: true },
   { href: "/star", hanja: "同柱", label: "같은 일주 유명인", isNew: true },
 ];
 
@@ -60,6 +61,7 @@ const SHOW_COUNT_FROM = 100;
 // that is not there.
 function notices(ask: boolean): Notice[] {
   return [
+    { text: "내 사주로 조선 벼슬길, 어디까지 오를까?", href: "/byeoseul", isNew: true },
     { text: "나와 같은 일주 유명인", href: "/star", isNew: true },
     { text: "나랑 같은 일주 조선 왕은?", href: "/king" },
     { text: "2027 정미년, 내 사주엔?", href: "/reports/gukjeong" },
