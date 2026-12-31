@@ -4,16 +4,25 @@ import { STEPS } from "@/lib/nextStep";
 import AdSlot from "@/components/AdSlot";
 import { readMe } from "@/lib/me";
 import { samjaeOf, TTI } from "@/lib/samjae";
+import { thisYear } from "@/lib/yeonun";
 
-const YEAR = 2026;
+// The year in Korea, read on every request, so the page turns with the year by itself.
+export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: `${YEAR}, ${YEAR + 1} 삼재 띠 확인`,
-  description: `${YEAR}년 삼재 띠는 토끼띠, 양띠, 돼지띠(눌삼재), ${YEAR + 1}년에는 같은 띠가 날삼재로 끝나요. 띠별 삼재 연도와 들삼재, 눌삼재, 날삼재를 한눈에 확인하세요.`,
-};
+const inYear = (year: number) => TTI.filter((_, i) => samjaeOf(i, year).stage).map((t) => `${t}띠`).join(", ");
+const stageOfYear = (year: number) => TTI.map((_, i) => samjaeOf(i, year).stage).find(Boolean);
+
+export function generateMetadata(): Metadata {
+  const y = thisYear();
+  return {
+    title: `${y}, ${y + 1} 삼재 띠 확인`,
+    description: `${y}년 삼재 띠는 ${inYear(y)}(${stageOfYear(y)}), ${y + 1}년은 ${inYear(y + 1)}(${stageOfYear(y + 1)})예요. 띠별 삼재 연도와 들삼재, 눌삼재, 날삼재를 한눈에 확인하세요.`,
+  };
+}
 
 // Free: every 띠's 삼재 this year and next, and the reader's own when a chart is saved. Rule-based, no writer.
 export default async function SamjaePage() {
+  const YEAR = thisYear();
   const me = await readMe();
   const mine = me ? me.person.pillars.yearBranch : null;
   const inSamjae = TTI.flatMap((name, i) => (samjaeOf(i, YEAR).stage ? [name] : []));

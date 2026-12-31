@@ -12,9 +12,12 @@ const nextConfig: NextConfig = {
   // Once the own domain works, CANONICAL_HOST (e.g. hundosaju.com) sends the old vercel.app address there,
   // path and query kept, so links already shared keep working. Unset: no redirect.
   async redirects() {
+    // 내 12월 became 이달 (app/month), which turns with the month; posts still link to the old address.
+    const moved = [{ source: "/december", destination: "/month", permanent: false }];
     const canonical = process.env.CANONICAL_HOST?.trim();
-    if (!canonical || !/^[a-z0-9.-]+\.[a-z]{2,}$/.test(canonical)) return [];
+    if (!canonical || !/^[a-z0-9.-]+\.[a-z]{2,}$/.test(canonical)) return moved;
     return [
+      ...moved,
       {
         source: "/:path*",
         has: [{ type: "host", value: "wangsaju.vercel.app" }],

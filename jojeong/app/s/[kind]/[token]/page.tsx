@@ -9,7 +9,7 @@ import MeForm from "@/components/MeForm";
 import HopaePair, { sideOf } from "@/components/HopaePair";
 import SinbunReport from "@/components/SinbunReport";
 import SinsalShared from "@/components/SinsalShared";
-import YearReport from "@/components/YearReport";
+import RoyalDoc from "@/components/RoyalDoc";
 import { freeReadingOf } from "@/lib/freeReading";
 import { josa } from "@/lib/josa";
 import { readMe } from "@/lib/me";
@@ -169,20 +169,16 @@ export default async function SharedPage({ params }: PageProps<"/s/[kind]/[token
       {person && kind === "sinbun" && pillars ? (
         <SinbunReport pillars={pillars} gender={person.gender} heading={`${josa(name, "이/가")} 조선에 태어났다면`} query="" />
       ) : reading ? (
-        <YearReport
-          reading={reading}
-          heading={`${name}님의 2026년 운세`}
-          deepen={null}
-          query=""
-          intro={
-            distinct && (
-              <>
-                <ChartIntro name={name} d={distinct} slots={reading.chart.slots} chips={!free} />
-                {free && <FreeReading name={name} r={free} query="" addGender="#mine" />}
-              </>
-            )
-          }
-        />
+        // The chart and its free reading, as on the sender's own free screen: no year section, which would be the
+        // 2026 text called "올해" (2027-01).
+        <>
+          <RoyalDoc className="mt-3" paperClassName="px-5">
+            <p className="text-center font-myeongjo text-sm font-extrabold tracking-[0.4em] text-seal">命 盤</p>
+            <h1 className="mt-2 text-center font-myeongjo text-2xl font-extrabold">{name}님의 사주</h1>
+          </RoyalDoc>
+          {distinct && <ChartIntro name={name} d={distinct} slots={reading.chart.slots} chips={!free} />}
+          {free && <FreeReading name={name} r={free} query="" addGender="#mine" />}
+        </>
       ) : null}
 
       <section className="mt-6">
