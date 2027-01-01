@@ -254,7 +254,7 @@ export const sajuYear = (now = new Date()) => {
 // The year a written report calls 올해. By the chart the year turns at 입춘, so in January 올해 was still the year just
 // gone: "올해 연애운과 인연이 오는 달" bought on 1 January read a year with a month left. From this moment a report is
 // written for the calendar year; one bought before keeps the year its text was written with.
-export const REPORT_YEAR_SINCE = Date.parse("2027-01-01T15:00:00Z");
+export const REPORT_YEAR_SINCE = Date.parse("2027-01-01T01:41:00Z");
 export const reportYear = (at?: number) => {
   const t = at ?? Date.now();
   return t >= REPORT_YEAR_SINCE ? thisYear(new Date(t)) : sajuYear(new Date(t));
