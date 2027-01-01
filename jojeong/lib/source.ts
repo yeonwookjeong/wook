@@ -3,7 +3,7 @@
 // the person. The road is read once, on the first visit: the page they landed on, then the app they opened it in
 // (Instagram, Threads and 카카오톡 name themselves in the browser's user agent), then the site that sent them.
 // "toss": bought in the Apps in Toss mini app (lib/tossApps.ts); written on its orders, never read from a visit.
-export const SOURCES = ["game", "share", "instagram", "threads", "x", "search", "kakao", "other", "direct", "toss"] as const;
+export const SOURCES = ["game", "share", "instagram", "threads", "x", "search", "kakao", "other", "direct", "toss", "deokdam"] as const;
 export type Source = (typeof SOURCES)[number];
 export const isSource = (v: unknown): v is Source => SOURCES.includes(v as Source);
 export const SOURCE_LABEL: Record<Source, string> = {
@@ -17,6 +17,7 @@ export const SOURCE_LABEL: Record<Source, string> = {
   other: "다른 사이트",
   direct: "직접, 알 수 없음",
   toss: "토스 미니앱",
+  deokdam: "새해 덕담 카드 (친구가 보낸 링크)",
 };
 export const SRC_COOKIE = "jj_src";
 
@@ -27,6 +28,7 @@ export function classify({ path, referrer, ua, query }: { path: string; referrer
   // pasted into Safari it carries no referrer, but the address itself says it was shared (대표님 11/16).
   if (/^\/(l|s)\//.test(path)) return "share";
   const tag = new URLSearchParams(query).get("utm_source")?.toLowerCase() ?? "";
+  if (tag === "deokdam") return "deokdam";
   if (/^(ig|insta)/.test(tag)) return "instagram";
   if (tag.startsWith("thread")) return "threads";
   if (tag === "x" || tag === "twitter") return "x";

@@ -11,6 +11,7 @@ import NoticeBar, { type Notice } from "@/components/NoticeBar";
 import TodayCard from "@/components/TodayCard";
 import { StarChart } from "@/components/StoreHero";
 import { publishedColumns } from "@/lib/columns";
+import { deokdamOpen } from "@/lib/deokdam";
 import { hanjaNum } from "@/lib/hanjaNum";
 import { monthPillarNow, rankMonth } from "@/lib/iljuRank";
 import { readMe } from "@/lib/me";
@@ -62,6 +63,7 @@ const SHOW_COUNT_FROM = 100;
 function notices(ask: boolean): Notice[] {
   return [
     { text: "나와 같은 일주 유명인", href: "/star", isNew: true },
+    ...(deokdamOpen() ? [{ text: "새해 덕담 카드 보내기, 무료", href: "/deokdam" }] : []),
     { text: "나랑 같은 일주 조선 왕은?", href: "/king" },
     { text: "2027 정미년, 내 사주엔?", href: "/reports/gukjeong" },
     ...(ask && CHANNEL_GIFT_ON ? [{ text: `채널 추가하면 질문 ${CHANNEL_GIFT}개 선물`, href: "/ask#channel" }] : []),

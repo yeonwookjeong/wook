@@ -83,7 +83,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
   const open = inquiries.filter((q) => !q.done);
   const when = (t: number) => new Date(t + 9 * 3600000).toISOString().slice(5, 16).replace("T", " ");
   const stats = await readStats([
-    ...["uv", "pv", "reading", "me_try", "me_err", "me_same", "king", "join", "appoint", "share_court", "share_result", "save_image", "own_court", "to_saju", "ask_pop", "to_ask", "to_channel", "sinsal_pop", "sinsal_open", "sinsal_view", "sinsal_friend_open", "sinsal_friend_view", "askflow_join", "askflow_sent", "askflow_buy", "star_search"],
+    ...["uv", "pv", "reading", "me_try", "me_err", "me_same", "king", "join", "appoint", "share_court", "share_result", "save_image", "own_court", "to_saju", "ask_pop", "to_ask", "to_channel", "sinsal_pop", "sinsal_open", "sinsal_view", "sinsal_friend_open", "sinsal_friend_view", "askflow_join", "askflow_sent", "askflow_buy", "star_search", "dd_pop", "dd_open", "dd_bar", "dd_card", "dd_ilju", "dd_share", "dd_land", "dd_friend_card", "dd_yeonun"],
     ...CH_FROM.map((f) => `ch:${f}`),
     ...ASK_FROM.map((f) => `ask:${f}`),
     ...STEP_FROM.flatMap((f) => [`to:${f}`, `tp:${f}`]),
@@ -513,6 +513,16 @@ const ROWS: { key: string; label: string; group?: string }[] = [
   { key: "sinsal_friend_open", label: "　└ 친구 링크를 연 친구 (보낸 사람 본인 제외)" },
   { key: "sinsal_friend_view", label: "　└ 친구 링크로 와서 내 카드까지 본 친구" },
   { key: "star_search", label: "유명인 이름으로 궁합 찾아본 수 (화면을 열 때마다 한 번)", group: "나와 같은 일주 유명인" },
+  // 2027-01: the 일주 upgrade rate is dd_ilju out of dd_card.
+  { key: "dd_pop", label: "복주머니 팝업이 뜬 수", group: "새해 덕담 카드" },
+  { key: "dd_open", label: "　└ 팝업에서 열어보기 누름" },
+  { key: "dd_bar", label: "상단 띠 배너 누름" },
+  { key: "dd_card", label: "카드 만든 수 (전체)" },
+  { key: "dd_ilju", label: "　└ 그중 생일까지 넣어 일주 덕담을 받음" },
+  { key: "dd_share", label: "카톡으로 보내기 누름" },
+  { key: "dd_land", label: "친구 링크로 들어옴" },
+  { key: "dd_friend_card", label: "　└ 들어와서 자기 카드까지 만듦" },
+  { key: "dd_yeonun", label: "내 2027년 판정 보기 누름" },
   { key: "reading", label: "무료 사주 분석" },
   { key: "me_try", label: "　└ 생일 입력 보냄 (전체)" },
   { key: "me_err", label: "　└ 입력 오류로 되돌아감" },

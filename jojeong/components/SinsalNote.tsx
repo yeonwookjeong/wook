@@ -6,6 +6,8 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import AskLink from "./AskLink";
 import Modal from "./Modal";
+import { BokjuSheet } from "./Bokju";
+import { bokjuOn } from "@/lib/deokdam";
 import { trackEvent } from "./VisitBeacon";
 
 // The one notice, as soon as a page opens: one of the two free games at random, 왕이 될 사주 or the 신분 감정's 호패
@@ -13,11 +15,14 @@ import { trackEvent } from "./VisitBeacon";
 // over paying, a bought report, the room, the owner's pages, a friend's link or a reading on screen, nor on the 도감
 // game itself (seeing it counts as seen). `gift`: the questions a Kakao sign-up brings, shown under it to non-members.
 // 벼슬길은 팝업 없이 바로 게임으로 (대표님 11/17).
-const QUIET = ["/byeoseul", "/star", "/month", "/ask", "/pay", "/admin", "/login", "/r/", "/my", "/leave", "/logout", "/e/", "/s/"];
+const QUIET = ["/byeoseul", "/star", "/month", "/ask", "/pay", "/admin", "/login", "/r/", "/my", "/leave", "/logout", "/e/", "/s/", "/deokdam"];
 // Shown once per visit: kept in sessionStorage, so the next visit (a new tab or a new day) shows it again.
 const SEEN = "pop-visit";
 const LAST = "pop-last";
-type Pick = "king" | "hopae" | "star";
+type Pick = "king" | "hopae" | "star" | "bokju";
+// 새해 복주머니 (1 to 3 January, lib/deokdam.ts): the first notice then, once; not again for three days.
+const BOKJU_SEEN = "pop-bokju27";
+const BOKJU_REST = 3 * 86400000;
 // Three games, a third each (대표님 12/03: 1/3). The one shown last time is skipped, so a visitor sees the others first.
 const PICKS: Pick[] = ["king", "hopae", "star"];
 const STAR_FACES = ["아이유", "지민", "쯔양", "송혜교", "박보검", "제니", "손흥민", "유재석"];
@@ -26,6 +31,8 @@ const IMG = ["a", "g", "y", "m", "m"] as const;
 export default function SinsalNote({ gift }: { gift: number }) {
   const path = usePathname();
   const [show, setShow] = useState<Pick | null>(null);
+  // The 복주머니 sheet leaves the page usable, so it must not follow the visitor to the next page.
+  const [at, setAt] = useState("");
   useEffect(() => {
     // On a game's own page, only the other one is offered.
     const onKing = path.startsWith("/king") || path.startsWith("/court");
@@ -46,7 +53,11 @@ export default function SinsalNote({ gift }: { gift: number }) {
     } catch {}
     const pool = PICKS.filter((x) => x !== last && !(onKing && x === "king"));
     const from = pool.length ? pool : PICKS.filter((x) => !(onKing && x === "king"));
-    const pick: Pick = from[Math.floor(Math.random() * from.length)];
+    let bokju = bokjuOn();
+    try {
+      if (Date.now() - Number(localStorage.getItem(BOKJU_SEEN) ?? 0) < BOKJU_REST) bokju = false;
+    } catch {}
+    const pick: Pick = bokju ? "bokju" : from[Math.floor(Math.random() * from.length)];
     // Right as the page opens (대표님 11/14: 홈에 들어오자마자), but never over someone typing: if a field already has
     // the cursor, this visit is skipped and the notice waits for the next one. Never over a reading on screen.
     const t = setTimeout(() => {
@@ -55,15 +66,18 @@ export default function SinsalNote({ gift }: { gift: number }) {
       if (el && /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) return;
       try {
         sessionStorage.setItem(SEEN, "1");
-        localStorage.setItem(LAST, pick);
+        if (bokju) localStorage.setItem(BOKJU_SEEN, String(Date.now()));
+        else localStorage.setItem(LAST, pick);
       } catch {}
+      setAt(path);
       setShow(pick);
-      trackEvent(pick === "king" ? "king_pop" : pick === "hopae" ? "hopae_pop" : "star_pop");
+      trackEvent(pick === "bokju" ? "dd_pop" : pick === "king" ? "king_pop" : pick === "hopae" ? "hopae_pop" : "star_pop");
     }, 700);
     return () => clearTimeout(t);
   }, [path]);
   if (!show) return null;
   const close = () => setShow(null);
+  if (show === "bokju") return path === at ? <BokjuSheet onClose={close} /> : null;
   const king = show === "king";
   if (show === "star")
     return (
