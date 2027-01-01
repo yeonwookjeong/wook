@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useActionState, useEffect, useRef, useState } from "react";
 import { deokdamAction, type DeokdamState } from "@/app/deokdam/actions";
-import { DEOKDAM_ART, deokdamText, TTI, type DeokdamCard } from "@/lib/deokdam";
+import { DEOKDAM_ART, DEOKDAM_WISH, deokdamText, TTI, type DeokdamCard } from "@/lib/deokdam";
 import { keepValues } from "@/lib/keepForm";
 import PersonFields from "./PersonFields";
 import { trackEvent } from "./VisitBeacon";
@@ -15,25 +15,29 @@ const seal = "rounded-2xl bg-seal py-4 text-center font-myeongjo text-lg font-ex
 // The card, 3:4: the words stand in the empty middle of the picture.
 function Card({ card }: { card: DeokdamCard }) {
   const t = deokdamText(card);
+  const short = card.kind === "tti";
   return (
     <article className="@container relative mx-auto aspect-3/4 w-full max-w-[380px] animate-rise overflow-hidden rounded-3xl bg-[#fbf5e6] text-ink shadow-[0_10px_30px_rgb(33_27_23/0.22)]">
       <Image src={DEOKDAM_ART.card} alt="" fill priority sizes="380px" className="object-cover" />
-      {/* Under the plum branch, above the hills. */}
-      <div className="absolute inset-x-[11%] top-[23%] bottom-[25%] flex flex-col items-center justify-center text-center break-keep">
+      {/* One block from just under the plum branch, clear of the hills; it ends on the year's wish, not on a sale. */}
+      <div className="absolute inset-x-[7.5%] top-[22%] bottom-[27%] flex flex-col items-center text-center break-keep">
         <h2 className="font-myeongjo text-[5.8cqw] leading-snug font-extrabold">
           {card.name}님,
           <br />
           <span className="text-seal">{t.to}</span>
         </h2>
         {t.lines.map((l) => (
-          <p key={l} className="mt-[3cqw] font-myeongjo text-[4.3cqw] leading-[1.65] font-bold text-balance">
-            {l}
+          <p key={l} className={`mt-[2.6cqw] font-myeongjo leading-[1.6] font-bold ${short ? "px-[3.5%] text-[5cqw]" : "text-[4cqw]"}`}>
+            {/* Broken where the sentence breathes. */}
+            {l.split(/(?<=[.,]) /).map((s) => (
+              <span key={s} className="block text-balance">
+                {s}
+              </span>
+            ))}
           </p>
         ))}
-      </div>
-      <div className="absolute inset-x-[24%] top-[76%] text-center whitespace-nowrap">
-        <p className="text-[3cqw] text-ink-soft">내 사주 전체 판정은 따로 있사옵니다</p>
-        <p className="font-myeongjo text-[3.9cqw] leading-snug font-extrabold text-seal">훈도사주</p>
+        <p className={`font-myeongjo leading-[1.6] ${short ? "mt-[5cqw] text-[4.8cqw]" : "mt-[3.4cqw] text-[4.2cqw]"} font-extrabold text-seal`}>{DEOKDAM_WISH}</p>
+        <p className="mt-[1.6cqw] text-[3cqw] text-ink-soft">훈도사주 정 훈도 올림</p>
       </div>
     </article>
   );
