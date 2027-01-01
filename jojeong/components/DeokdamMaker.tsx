@@ -17,26 +17,23 @@ function Card({ card }: { card: DeokdamCard }) {
   const t = deokdamText(card);
   return (
     <article className="@container relative mx-auto aspect-3/4 w-full max-w-[380px] animate-rise overflow-hidden rounded-3xl bg-[#fbf5e6] text-ink shadow-[0_10px_30px_rgb(33_27_23/0.22)]">
-      {DEOKDAM_ART.card ? (
-        <Image src={DEOKDAM_ART.card} alt="" fill priority sizes="380px" className="object-cover" />
-      ) : (
-        <span aria-hidden className="absolute inset-3 rounded-2xl border-2 border-seal/50 shadow-[inset_0_0_0_4px_#fbf5e6,inset_0_0_0_5px_rgb(179_38_30/0.3)]" />
-      )}
-      <div className="absolute inset-x-[15%] top-[15%] bottom-[7%] flex flex-col items-center text-center break-keep">
-        <div className="my-auto">
-          <h2 className="font-myeongjo text-[6cqw] leading-snug font-extrabold">
-            {card.name}님,
-            <br />
-            <span className="text-seal">{t.to}</span>
-          </h2>
-          {t.lines.map((l) => (
-            <p key={l} className="mt-[3.5cqw] font-myeongjo text-[4.5cqw] leading-[1.75] font-bold">
-              {l}
-            </p>
-          ))}
-        </div>
-        <p className="mt-[2cqw] text-[3.1cqw] text-ink-soft">내 사주 전체 판정은 따로 있사옵니다</p>
-        <p className="mt-0.5 font-myeongjo text-[3.9cqw] font-extrabold text-seal">훈도사주</p>
+      <Image src={DEOKDAM_ART.card} alt="" fill priority sizes="380px" className="object-cover" />
+      {/* Under the plum branch, above the hills. */}
+      <div className="absolute inset-x-[11%] top-[23%] bottom-[25%] flex flex-col items-center justify-center text-center break-keep">
+        <h2 className="font-myeongjo text-[5.8cqw] leading-snug font-extrabold">
+          {card.name}님,
+          <br />
+          <span className="text-seal">{t.to}</span>
+        </h2>
+        {t.lines.map((l) => (
+          <p key={l} className="mt-[3cqw] font-myeongjo text-[4.3cqw] leading-[1.65] font-bold text-balance">
+            {l}
+          </p>
+        ))}
+      </div>
+      <div className="absolute inset-x-[24%] top-[76%] text-center whitespace-nowrap">
+        <p className="text-[3cqw] text-ink-soft">내 사주 전체 판정은 따로 있사옵니다</p>
+        <p className="font-myeongjo text-[3.9cqw] leading-snug font-extrabold text-seal">훈도사주</p>
       </div>
     </article>
   );

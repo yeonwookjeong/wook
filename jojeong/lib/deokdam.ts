@@ -14,9 +14,8 @@ export const bokjuOn = (now = Date.now()) => now >= POP_FROM && now < POP_UNTIL;
 export const bokjuHello = (now = Date.now()) => (now < POP_FROM + 86400000 ? "새해 첫날이옵니다." : "새해 첫 사흘이옵니다.");
 export const deokdamOpen = (now = Date.now()) => now < PAGE_UNTIL;
 
-// The two pictures (public/deokdam): the notice's, 4:3, and the card's background, 3:4 with an empty middle. Until
-// a file is in place its entry is null and the page draws a plain one.
-export const DEOKDAM_ART: { popup: string | null; card: string | null } = { popup: null, card: null };
+// The two pictures (그림 대표님): the notice's, 4:3, and the card's background, 3:4 with an empty middle.
+export const DEOKDAM_ART = { popup: "/deokdam/popup.webp", card: "/deokdam/card.webp" };
 
 export const TTI = ["쥐", "소", "호랑이", "토끼", "용", "뱀", "말", "양", "원숭이", "닭", "개", "돼지"] as const;
 

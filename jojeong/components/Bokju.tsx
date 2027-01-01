@@ -25,13 +25,7 @@ export function BokjuSheet({ onClose }: { onClose: () => void }) {
       <button type="button" onClick={onClose} aria-label="닫기" className="absolute top-2 right-2 z-10 flex size-11 items-center justify-center text-[17px] text-ink-soft">
         ✕
       </button>
-      {DEOKDAM_ART.popup ? (
-        <Image src={DEOKDAM_ART.popup} alt="새해 복주머니" width={800} height={600} className="mx-auto h-[clamp(110px,21dvh,190px)] w-auto rounded-2xl object-contain" />
-      ) : (
-        <span aria-hidden className="mx-auto flex size-20 items-center justify-center rounded-full bg-seal font-myeongjo text-[40px] font-extrabold text-hanji">
-          福
-        </span>
-      )}
+      <Image src={DEOKDAM_ART.popup} alt="꽃잎이 피어나는 붉은 복주머니와 곁에 앉은 붉은 양" width={960} height={720} className="mx-auto h-[clamp(110px,21dvh,190px)] w-auto rounded-2xl" />
       <p className="mt-2.5 font-myeongjo text-[16.5px] leading-relaxed font-extrabold break-keep">
         {bokjuHello()}
         <br />
