@@ -176,6 +176,10 @@ export default function DeokdamMaker({ saved, sender }: { saved: string | null; 
           {birthForm}
         </section>
       )}
+      {/* A plain load, so the page starts over. */}
+      <a href="/deokdam" className="self-center px-4 py-2 text-[13px] text-ink-soft underline">
+        다른 이름으로 다시 만들기
+      </a>
       {toast && <div role="status" className="fixed inset-x-0 bottom-8 z-50 mx-auto w-fit rounded-full bg-ink px-5 py-2.5 text-sm text-hanji shadow-lg">{toast}</div>}
     </div>
   );

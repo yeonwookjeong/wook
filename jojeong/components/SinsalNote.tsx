@@ -31,6 +31,8 @@ const IMG = ["a", "g", "y", "m", "m"] as const;
 export default function SinsalNote({ gift }: { gift: number }) {
   const path = usePathname();
   const [show, setShow] = useState<Pick | null>(null);
+  // The 복주머니 sheet leaves the page usable, so it must not follow the visitor to the next page.
+  const [at, setAt] = useState("");
   useEffect(() => {
     // On a game's own page, only the other one is offered.
     const onKing = path.startsWith("/king") || path.startsWith("/court");
@@ -67,6 +69,7 @@ export default function SinsalNote({ gift }: { gift: number }) {
         if (bokju) localStorage.setItem(BOKJU_SEEN, String(Date.now()));
         else localStorage.setItem(LAST, pick);
       } catch {}
+      setAt(path);
       setShow(pick);
       trackEvent(pick === "bokju" ? "dd_pop" : pick === "king" ? "king_pop" : pick === "hopae" ? "hopae_pop" : "star_pop");
     }, 700);
@@ -74,7 +77,7 @@ export default function SinsalNote({ gift }: { gift: number }) {
   }, [path]);
   if (!show) return null;
   const close = () => setShow(null);
-  if (show === "bokju") return <BokjuSheet onClose={close} />;
+  if (show === "bokju") return path === at ? <BokjuSheet onClose={close} /> : null;
   const king = show === "king";
   if (show === "star")
     return (

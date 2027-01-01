@@ -13,23 +13,32 @@ import { trackEvent } from "./VisitBeacon";
 export function BokjuSheet({ onClose }: { onClose: () => void }) {
   useEffect(() => {
     const esc = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    // Someone starting to type below it needs the room.
+    const typing = (e: FocusEvent) => e.target instanceof Element && /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName) && onClose();
     addEventListener("keydown", esc);
-    return () => removeEventListener("keydown", esc);
+    addEventListener("focusin", typing);
+    return () => {
+      removeEventListener("keydown", esc);
+      removeEventListener("focusin", typing);
+    };
   }, [onClose]);
+  // The picture is the whole sheet (대표님): the 복주머니 scene across its width, and the same paper on down under the
+  // words. Its scene is 60% as tall as it is wide; on a short screen the sky is slid out of sight.
   return (
     <section
       role="dialog"
       aria-label="정 훈도의 새해 복주머니"
-      className="fixed inset-x-0 bottom-0 z-40 mx-auto w-full max-w-[440px] animate-rise rounded-t-3xl bg-[#fbf5e6] px-5 pt-4 pb-[max(0.9rem,env(safe-area-inset-bottom))] text-center text-ink shadow-[0_-10px_40px_rgb(33_27_23/0.35),inset_0_0_0_1px_rgb(168_122_34/0.4)]"
+      className="fixed inset-x-0 bottom-0 z-40 mx-auto w-full max-w-[440px] animate-rise overflow-hidden rounded-t-3xl bg-[#f6efe0] px-5 pt-[min(61vw,268px)] pb-[max(0.7rem,env(safe-area-inset-bottom))] text-center text-ink shadow-[0_-10px_40px_rgb(33_27_23/0.35)] [--sky:0px] [@media(max-height:700px)]:pt-[calc(61vw-76px)] [@media(max-height:700px)]:[--sky:-76px]"
     >
-      <button type="button" onClick={onClose} aria-label="닫기" className="absolute top-2 right-2 z-10 flex size-11 items-center justify-center text-[17px] text-ink-soft">
-        ✕
+      <Image src={DEOKDAM_ART.popup} alt="꽃잎이 피어나는 붉은 복주머니와 곁에 앉은 붉은 양" width={1068} height={1420} priority className="absolute inset-x-0 top-(--sky) h-auto w-full max-w-none" />
+      <span aria-hidden className="pointer-events-none absolute inset-0 rounded-t-3xl shadow-[inset_0_0_0_1px_rgb(168_122_34/0.4)]" />
+      <button type="button" onClick={onClose} aria-label="닫기" className="absolute top-2 right-2 z-10 flex size-11 items-center justify-center">
+        <span aria-hidden className="flex size-8 items-center justify-center rounded-full bg-[#fbf5e6]/85 text-[15px] text-ink">
+          ✕
+        </span>
       </button>
-      <Image src={DEOKDAM_ART.popup} alt="꽃잎이 피어나는 붉은 복주머니와 곁에 앉은 붉은 양" width={960} height={720} className="mx-auto h-[clamp(110px,21dvh,190px)] w-auto rounded-2xl" />
-      <p className="mt-2.5 font-myeongjo text-[16.5px] leading-relaxed font-extrabold break-keep">
-        {bokjuHello()}
-        <br />
-        빈손으로 보내긴 아쉬워,
+      <p className="relative font-myeongjo text-[15.5px] leading-[1.55] font-extrabold break-keep max-[374px]:text-[14.5px]">
+        {bokjuHello()} 빈손으로 보내긴 아쉬워,
         <br />
         복주머니 하나 챙겨 왔사옵니다.
       </p>
@@ -39,11 +48,11 @@ export function BokjuSheet({ onClose }: { onClose: () => void }) {
           trackEvent("dd_open");
           onClose();
         }}
-        className="mt-3 block rounded-2xl bg-seal py-3.5 font-myeongjo text-[17px] font-extrabold text-hanji shadow-[0_5px_0_#7d1a14]"
+        className="relative mt-2.5 block rounded-2xl bg-seal py-3 font-myeongjo text-[17px] font-extrabold text-hanji shadow-[0_5px_0_#7d1a14]"
       >
         복주머니 열어보기
       </Link>
-      <button type="button" onClick={onClose} className="mt-2.5 px-4 py-1.5 text-[13px] text-ink-soft underline">
+      <button type="button" onClick={onClose} className="relative mt-2 px-4 py-1.5 text-[13px] text-ink-soft underline">
         오늘은 그냥 볼게요
       </button>
     </section>
