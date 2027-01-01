@@ -10,8 +10,6 @@ const POP_FROM = Date.parse("2026-12-31T15:00:00Z");
 const POP_UNTIL = Date.parse("2027-01-03T15:00:00Z");
 const PAGE_UNTIL = Date.parse("2027-01-31T15:00:00Z");
 export const bokjuOn = (now = Date.now()) => now >= POP_FROM && now < POP_UNTIL;
-// The notice's first words: 첫날 is true on the 1st only.
-export const bokjuHello = (now = Date.now()) => (now < POP_FROM + 86400000 ? "새해 첫날이옵니다." : "새해 첫 사흘이옵니다.");
 export const deokdamOpen = (now = Date.now()) => now < PAGE_UNTIL;
 
 // The two pictures (그림 대표님): the notice's, 4:3, and the card's background, 3:4 with an empty middle.

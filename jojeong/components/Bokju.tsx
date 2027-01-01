@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
-import { bokjuHello, DEOKDAM_ART } from "@/lib/deokdam";
+import { DEOKDAM_ART } from "@/lib/deokdam";
 import { trackEvent } from "./VisitBeacon";
 
 // 정 훈도의 복주머니 (대표님 2027-01-01), 1 to 3 January: a low sheet at the foot of the screen and a thin strip at the
@@ -37,11 +37,8 @@ export function BokjuSheet({ onClose }: { onClose: () => void }) {
           ✕
         </span>
       </button>
-      <p className="relative font-myeongjo text-[15.5px] leading-[1.55] font-extrabold break-keep max-[374px]:text-[14.5px]">
-        {bokjuHello()} 빈손으로 보내긴 아쉬워,
-        <br />
-        복주머니 하나 챙겨 왔사옵니다.
-      </p>
+      <h2 className="relative font-myeongjo text-[20px] leading-snug font-extrabold break-keep">정미년 새해가 밝았사옵니다</h2>
+      <p className="relative mt-1 text-[14px] leading-snug font-bold break-keep text-ink-soft max-[374px]:text-[13px]">새해를 기념하여 그대 몫의 덕담을 담았사옵니다</p>
       <Link
         href="/deokdam"
         onClick={() => {
