@@ -17,6 +17,8 @@ const AREA_W = { 좋음: 92, 보통: 58, 조심: 26 } as const;
 const AREA_BAR = { 좋음: "bg-seal", 보통: "bg-seal/45", 조심: "bg-ink/35" } as const;
 const AREA_WHAT: Record<string, string> = { 돈: "돈과 재물", 일: "일과 자리", 사랑: "사랑과 인연", 사람: "사람과 귀인", 몸: "몸과 마음" };
 
+const MOOD_AS: Record<string, string> = { 활짝: "활짝 피는", 기회: "기회가 오는", 무난: "무난한", 다지기: "다지는", 버티기: "버티는", 성장기: "자라는" };
+
 export type GlanceDecade = { from: number; to: number; mood: string; theme: string } | null;
 
 // `five` (the second pass, lib/open.ts RENEW2): the areas in five grades on the shared scale (lib/scale5.ts), and
@@ -35,6 +37,8 @@ export default function YearGlance({ name, y, rows, preview, decade, five = fals
   const lowOn = Boolean(worst && g5(worst) >= 3 && (!best || g5(worst) > g5(best)));
   const low = lowOn ? <b>{join(lows)}</b> : null;
   const lowTopic = lowOn ? <b>{josa(join(lows), "은/는")}</b> : null;
+  // The year itself graded 조심 or 인내: the areas' line must not call it an untroubled year.
+  const hard = ["조심", "인내"].includes(rows.find((r) => r.year === y)?.verdict ?? "");
   const fiveLine =
     best && worst ? (
       g5(best) <= 1 ? (
@@ -48,7 +52,7 @@ export default function YearGlance({ name, y, rows, preview, decade, five = fals
           {low ? <>, 가장 아껴 쓸 곳은 {low}예요.</> : <>예요.</>}
         </>
       ) : g5(best) === 2 ? (
-        <>대부분의 영역이 보통인, 크게 흔들리지 않는 해예요.{lowTopic && <> 다만 {lowTopic} 아껴 쓰세요.</>}</>
+        <>{hard ? "대부분의 영역은 보통이에요. 다만 한 해 전체로는 힘이 드는 해라, 크게 벌이기보다 고르게 가는 편이 좋아요." : "대부분의 영역이 보통인, 크게 흔들리지 않는 해예요."}{lowTopic && <> {hard ? "특히" : "다만"} {lowTopic} 아껴 쓰세요.</>}</>
       ) : (
         <>대부분의 영역이 조심 쪽에 있는 해예요. 벌이기보다 지키는 데 힘을 쓰세요.{lowTopic && <> 특히 {lowTopic} 많이 아껴 쓰세요.</>}</>
       )
@@ -118,7 +122,7 @@ export default function YearGlance({ name, y, rows, preview, decade, five = fals
             {y}년은 <b>
               {decade.from}~{decade.to}년
             </b>{" "}
-            10년 안에 있어요. 이 10년은 <b className="text-seal">{decade.mood}</b>의 흐름, {decade.theme}
+            10년 안에 있어요. 이 10년은 <b className="text-seal">{MOOD_AS[decade.mood] ?? decade.mood}</b> 흐름, {decade.theme}
             {/[가-힣]$/.test(decade.theme) && (decade.theme.charCodeAt(decade.theme.length - 1) - 0xac00) % 28 ? "이에요." : "예요."}
           </p>
         </>

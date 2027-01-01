@@ -17,7 +17,7 @@ export default function DeepenForm({ courtId, who }: { courtId: string; who: str
     <form data-clarity-mask="true" action={action} onSubmit={keepValues(action)} className="flex flex-col gap-3">
       <input type="hidden" name="courtId" value={courtId} />
       <input type="hidden" name="who" value={who} />
-      <input name="birth" required inputMode="numeric" pattern="[0-9]{8}" maxLength={8} placeholder="생년월일 8자리 (19950312)" className={`${field} tracking-widest`} />
+      <input name="birth" required inputMode="numeric" pattern="[0-9]{8}" onInput={(e) => { const el = e.currentTarget; const d = el.value.replace(/\D/g, "").slice(0, 8); if (d !== el.value) el.value = d; }} placeholder="생년월일 8자리 (19950312)" className={`${field} tracking-widest`} />
       <fieldset className="grid grid-cols-3 gap-2">
         <legend className="sr-only">달력</legend>
         {[

@@ -1,3 +1,4 @@
+import Dot from "./Dot";
 import { sillok, type Cast } from "@/lib/sillok";
 import type { Pillars } from "@/lib/saju";
 import RoyalDoc from "./RoyalDoc";
@@ -108,12 +109,12 @@ export default function Sillok({ kingName, pillars, cast = {} }: { kingName: str
             <ul className="mt-1.5 flex flex-col gap-1 text-[13px] leading-snug text-ink-soft">
               {s.reasons.map((r) => (
                 <li key={r} className="flex gap-1">
-                  <span aria-hidden="true">, </span>
+                  <Dot className="bg-ink/40" />
                   <span>{r}</span>
                 </li>
               ))}
               <li className="flex gap-1 font-bold text-ink">
-                <span aria-hidden="true">, </span>
+                <Dot className="bg-ink/40" />
                 <span>
                   하여 {s.tierLabel}의 사주이옵니다. {s.lifeVerdict}.
                 </span>

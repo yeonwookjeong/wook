@@ -1,3 +1,4 @@
+import { yearChaptersFor } from "@/lib/reportPrompts";
 import { Plaque } from "./ask/Hall";
 import Image from "next/image";
 import Link from "next/link";
@@ -51,7 +52,7 @@ const CHIPS: { href: string; hanja: string; label: string; isNew?: boolean }[] =
   { href: "/king", hanja: "王", label: "왕이 될 사주" },
   { href: "/reports/sinbun", hanja: "身分", label: "조선 신분 감정" },
   { href: "/sinsal", hanja: "神煞", label: "신살 유형" },
-  { href: "/star", hanja: "同柱", label: "같은 일주 유명인", isNew: true },
+  { href: "/star", hanja: "同柱", label: "같은 일주 스타", isNew: true },
 ];
 
 const SHOW_COUNT_FROM = 100;
@@ -262,6 +263,8 @@ export default async function HomeV2() {
   const owned = ownedByProduct(orders);
   const ny = newYearOf();
   const nyProduct = ny ? newYearProduct(productById("yeonun")!, ny) : null;
+  // The coming year's report has one chapter more than a plain 연운 (새해 첫 석 달).
+  const nyToc = yearChaptersFor(true);
   const nyTheme = ny && me ? yearDetail(me.person.pillars, profileOf(me.person), ny, thisYear())?.theme : null;
   const nyOwned = ny && me ? orders.find((o) => (o.bundle ?? [o.product]).includes("yeonun") && o.req.y === String(ny) && o.req.p === me.token) : undefined;
   const mp = monthPillarNow();
@@ -390,7 +393,7 @@ export default async function HomeV2() {
               </p>
             )}
             <ol className="mt-3 flex flex-col divide-y divide-ink/10 text-[14px]">
-              {nyProduct.toc.slice(0, 3).map((item, i) => (
+              {nyToc.slice(0, 3).map((item, i) => (
                 <li key={item} className="flex gap-2 py-1.5">
                   <span className="w-7 shrink-0 font-myeongjo font-extrabold text-gold">{hanjaNum(i + 1)}</span>
                   {item}
@@ -399,11 +402,11 @@ export default async function HomeV2() {
             </ol>
             <details className="group">
               <summary className="cursor-pointer list-none py-1.5 text-[13px] font-bold text-ink-soft">
-                <span className="group-open:hidden">목차 {nyProduct.toc.length}장 모두 보기 ▾</span>
+                <span className="group-open:hidden">목차 {nyToc.length}장 모두 보기 ▾</span>
                 <span className="hidden group-open:inline">접기 ▴</span>
               </summary>
               <ol className="flex flex-col divide-y divide-ink/10 text-[14px]">
-                {nyProduct.toc.slice(3).map((item, i) => (
+                {nyToc.slice(3).map((item, i) => (
                   <li key={item} className="flex gap-2 py-1.5">
                     <span className="w-7 shrink-0 font-myeongjo font-extrabold text-gold">{hanjaNum(i + 4)}</span>
                     {item}
