@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useActionState, useEffect, useRef, useState } from "react";
 import { deokdamAction, type DeokdamState } from "@/app/deokdam/actions";
-import { DEOKDAM_ART, DEOKDAM_WISH, deokdamText, TTI, type DeokdamCard } from "@/lib/deokdam";
+import { DEOKDAM_ART, DEOKDAM_WISH, deokdamText, SEND_WISHES, TTI, type DeokdamCard } from "@/lib/deokdam";
 import { keepValues } from "@/lib/keepForm";
 import PersonFields from "./PersonFields";
 import { trackEvent } from "./VisitBeacon";
@@ -13,20 +13,18 @@ const MINE = "dd-mine";
 const seal = "rounded-2xl bg-seal py-4 text-center font-myeongjo text-lg font-extrabold text-hanji shadow-[0_6px_0_#7d1a14] transition active:translate-y-1 active:shadow-[0_2px_0_#7d1a14] disabled:opacity-60";
 
 // The card, 3:4: the words stand in the empty middle of the picture.
-function Card({ card }: { card: DeokdamCard }) {
-  const t = deokdamText(card);
-  const short = card.kind === "tti";
+function Paper({ head, to, lines, end, sign, short }: { head: string; to: string; lines: string[]; end: string; sign: string; short: boolean }) {
   return (
     <article className="@container relative mx-auto aspect-3/4 w-full max-w-[380px] animate-rise overflow-hidden rounded-3xl bg-[#fbf5e6] text-ink shadow-[0_10px_30px_rgb(33_27_23/0.22)]">
       <Image src={DEOKDAM_ART.card} alt="" fill priority sizes="380px" className="object-cover" />
       {/* One block from just under the plum branch, clear of the hills; it ends on the year's wish, not on a sale. */}
       <div className="absolute inset-x-[7.5%] top-[22%] bottom-[27%] flex flex-col items-center text-center break-keep">
         <h2 className="font-myeongjo text-[5.8cqw] leading-snug font-extrabold">
-          {card.name}님,
+          {head}
           <br />
-          <span className="text-seal">{t.to}</span>
+          <span className="text-seal">{to}</span>
         </h2>
-        {t.lines.map((l) => (
+        {lines.map((l) => (
           <p key={l} className={`mt-[2.6cqw] font-myeongjo leading-[1.6] font-bold ${short ? "px-[3.5%] text-[5cqw]" : "text-[4cqw]"}`}>
             {/* Broken where the sentence breathes. */}
             {l.split(/(?<=[.,]) /).map((s) => (
@@ -36,20 +34,29 @@ function Card({ card }: { card: DeokdamCard }) {
             ))}
           </p>
         ))}
-        <p className={`font-myeongjo leading-[1.6] ${short ? "mt-[5cqw] text-[4.8cqw]" : "mt-[3.4cqw] text-[4.2cqw]"} font-extrabold text-seal`}>{DEOKDAM_WISH}</p>
-        <p className="mt-[1.6cqw] text-[3cqw] text-ink-soft">훈도사주 정 훈도 올림</p>
+        <p className={`font-myeongjo leading-[1.6] ${short ? "mt-[5cqw] text-[4.8cqw]" : "mt-[3.4cqw] text-[4.2cqw]"} font-extrabold text-seal`}>{end}</p>
+        <p className="mt-[1.6cqw] text-[3cqw] text-ink-soft">{sign}</p>
       </div>
     </article>
   );
 }
+const Card = ({ card }: { card: DeokdamCard }) => {
+  const t = deokdamText(card);
+  return <Paper head={`${card.name}님,`} to={t.to} lines={t.lines} end={DEOKDAM_WISH} sign="훈도사주 정 훈도 올림" short={card.kind === "tti"} />;
+};
+// What a friend's link opens on: the greeting its sender picked.
+const Sent = ({ from, wish }: { from: string; wish: number }) => <Paper head={`${from}님이 보낸`} to="새해 덕담이옵니다" lines={[SEND_WISHES[wish].text]} end="새해 복 많이 받으시옵소서" sign={`${from} 드림`} short />;
 
 // Make a card from a name and a 띠, then, with a birth date, trade it for the 일주 one; then send it on or go to the
-// 신년운세. `saved`: the name on the chart this browser keeps; `sender`: the name of the friend whose link this is.
-export default function DeokdamMaker({ saved, sender }: { saved: string | null; sender: string | null }) {
+// 신년운세. `saved`: the name on the chart this browser keeps; `sender`: the name of the friend whose link this is, `wish`: the greeting they picked.
+export default function DeokdamMaker({ saved, sender, wish }: { saved: string | null; sender: string | null; wish: number }) {
   const [state, act, pending] = useActionState<DeokdamState, FormData>(deokdamAction, { card: null, share: null, error: null });
   const [toast, setToast] = useState<string | null>(null);
   // The saved chart as it was when the page opened: making a 일주 card saves one, and the button must not appear then.
   const [savedAtStart] = useState(saved);
+  const [pick, setPick] = useState(0);
+  // A friend reads the greeting first and then asks for their own.
+  const [opened, setOpened] = useState(!sender);
   const top = useRef<HTMLDivElement>(null);
   const made = useRef({ any: false, ilju: false });
   const { card, share } = state;
@@ -86,8 +93,10 @@ export default function DeokdamMaker({ saved, sender }: { saved: string | null; 
     try {
       localStorage.setItem(MINE, card.name);
     } catch {}
-    const url = new URL(share, location.origin).toString();
-    const text = `${card.name}님이 새해 복주머니를 보냈사옵니다. 그대 몫의 덕담도 들어 있사옵니다.`;
+    const to = new URL(share, location.origin);
+    to.searchParams.set("w", String(pick));
+    const url = to.toString();
+    const text = `${card.name}님이 새해 복주머니를 보냈사옵니다. 열어 보시면 덕담 한 장이 들어 있사옵니다.`;
     if (navigator.share) {
       try {
         await navigator.share({ text, url });
@@ -130,9 +139,20 @@ export default function DeokdamMaker({ saved, sender }: { saved: string | null; 
     </form>
   );
 
+  if (!card && !opened && sender)
+    return (
+      <div className="mt-5 flex flex-col gap-5">
+        <Sent from={sender} wish={wish} />
+        <button type="button" onClick={() => setOpened(true)} className={seal}>
+          내 덕담도 꺼내기
+        </button>
+      </div>
+    );
+
   if (!card)
     return (
-      <section className="doc-paper mt-5 flex flex-col gap-4 px-5 py-5">
+      <section className={`doc-paper mt-5 flex flex-col gap-4 px-5 py-5 ${sender ? "animate-rise" : ""}`}>
+        {sender && <h2 className="text-center font-myeongjo text-[18px] leading-snug font-extrabold break-keep">이름과 띠만 고르면 그대의 덕담이 나오옵니다</h2>}
         {savedForm && (
           <>
             {savedForm}
@@ -167,7 +187,22 @@ export default function DeokdamMaker({ saved, sender }: { saved: string | null; 
   return (
     <div ref={top} className="mt-5 flex scroll-mt-4 flex-col gap-3.5">
       <Card key={`${card.kind}${card.name}`} card={card} />
-      <button type="button" onClick={send} className="mt-2 rounded-2xl bg-[#fee500] py-4 font-myeongjo text-lg font-extrabold text-[#191600] shadow-[0_6px_0_#c9b400] transition active:translate-y-1 active:shadow-[0_2px_0_#c9b400]">
+      <fieldset className="doc-paper mt-2 px-4 pt-4 pb-4">
+        <legend className="sr-only">친구에게 보낼 덕담</legend>
+        <p aria-hidden className="text-center font-myeongjo text-[17px] font-extrabold">친구에게 보낼 덕담을 고르시옵소서</p>
+        <div className="mt-3 grid grid-cols-3 gap-2">
+          {SEND_WISHES.map((w, i) => (
+            <label key={w.label} className="cursor-pointer">
+              <input type="radio" name="wish" checked={pick === i} onChange={() => setPick(i)} className="peer sr-only" />
+              <span className="block rounded-xl border border-ink/15 bg-white/50 py-2.5 text-center text-[14px] font-bold peer-checked:border-seal peer-checked:bg-seal peer-checked:text-hanji peer-focus-visible:ring-2 peer-focus-visible:ring-seal">{w.label}</span>
+            </label>
+          ))}
+        </div>
+        <p aria-live="polite" className="mt-3 flex min-h-[4.9em] flex-col justify-center text-center text-[14px] leading-relaxed break-keep text-ink-soft">
+          {SEND_WISHES[pick].text}
+        </p>
+      </fieldset>
+      <button type="button" onClick={send} className="rounded-2xl bg-[#fee500] py-4 font-myeongjo text-lg font-extrabold text-[#191600] shadow-[0_6px_0_#c9b400] transition active:translate-y-1 active:shadow-[0_2px_0_#c9b400]">
         카톡으로 덕담 보내기
       </button>
       <Link href="/reports/yeonun?y=2027&utm_source=deokdam&utm_medium=card" onClick={() => trackEvent("dd_yeonun")} className="mt-1 rounded-2xl border-2 border-ink py-3.5 text-center font-myeongjo text-base font-extrabold">

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import DeokdamMaker from "@/components/DeokdamMaker";
-import { deokdamOpen } from "@/lib/deokdam";
+import { deokdamOpen, wishNo } from "@/lib/deokdam";
 import { readMe } from "@/lib/me";
 import { openSender } from "@/lib/shareToken";
 
@@ -21,7 +21,8 @@ export async function generateMetadata({ searchParams }: PageProps<"/deokdam">):
 // making one's own card.
 export default async function DeokdamPage({ searchParams }: PageProps<"/deokdam">) {
   if (!deokdamOpen()) redirect("/");
-  const from = openSender((await searchParams).f);
+  const { f, w } = await searchParams;
+  const from = openSender(f);
   const me = await readMe();
   return (
     <>
@@ -29,10 +30,10 @@ export default async function DeokdamPage({ searchParams }: PageProps<"/deokdam"
         <p className="font-myeongjo text-[12px] font-extrabold tracking-[0.4em] text-seal">新 年 德 談</p>
         <h1 className="mt-1 font-myeongjo text-[26px] leading-snug font-extrabold break-keep">{from ? `${from}님이 복주머니를 보냈사옵니다` : "새해 덕담 카드"}</h1>
         <p className="mt-2 text-[14px] leading-relaxed break-keep text-ink-soft">
-          {from ? "그대 몫의 덕담도 들어 있사옵니다. 이름과 띠만 고르면 바로 나오옵니다" : "이름과 띠만 고르시면 정 훈도가 새해 덕담을 써 드리옵니다"}
+          {from ? "열어 보니 새해 덕담 한 장이 들어 있사옵니다" : "이름과 띠만 고르시면 정 훈도가 새해 덕담을 써 드리옵니다"}
         </p>
       </header>
-      <DeokdamMaker saved={me?.person.name ?? null} sender={from} />
+      <DeokdamMaker saved={me?.person.name ?? null} sender={from} wish={wishNo(w)} />
     </>
   );
 }

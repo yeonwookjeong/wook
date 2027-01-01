@@ -17,6 +17,18 @@ export const DEOKDAM_ART = { popup: "/deokdam/popup.webp", card: "/deokdam/card.
 // How every card ends, whoever it is for.
 export const DEOKDAM_WISH = "올 한 해, 바라는 일마다 이루시옵소서";
 
+// What a card sent to a friend says: the sender picks one, since nobody knows the friend's 띠 or birth date. The link
+// carries only its number (?w=). The first is what goes when nothing is picked. Order is the address: add at the end.
+export const SEND_WISHES: { label: string; text: string }[] = [
+  { label: "만사형통", text: "바라는 일마다 이루시옵소서. 어려운 일은 비켜 가고, 반가운 일은 먼저 찾아오시옵소서." },
+  { label: "건강", text: "아픈 데 없이 지내시옵소서. 밥맛도 좋고 잠도 달고, 아침마다 몸이 가벼우시옵소서." },
+  { label: "재물", text: "지갑이 두둑하시옵소서. 들어올 돈은 제때 들어오고, 나갈 돈은 줄어드시옵소서." },
+  { label: "인연", text: "사람 복이 넘치시옵소서. 마음 맞는 이는 가까이 오고, 웃으며 마주 앉는 날이 많으시옵소서." },
+  { label: "일", text: "애쓴 만큼 인정받으시옵소서. 하는 일은 술술 풀리고, 이름값은 쑥쑥 오르시옵소서." },
+  { label: "합격", text: "기다리던 소식을 들으시옵소서. 공들인 시간이 빛을 보고, 마침내 활짝 웃으시옵소서." },
+];
+export const wishNo = (v: unknown) => (typeof v === "string" && /^\d$/.test(v) && Number(v) < SEND_WISHES.length ? Number(v) : 0);
+
 export const TTI = ["쥐", "소", "호랑이", "토끼", "용", "뱀", "말", "양", "원숭이", "닭", "개", "돼지"] as const;
 
 export const TTI_WORDS: string[] = [
