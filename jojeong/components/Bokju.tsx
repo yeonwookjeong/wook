@@ -32,10 +32,12 @@ export function BokjuSheet({ onClose }: { onClose: () => void }) {
           福
         </span>
       )}
-      <p className="mt-2.5 font-myeongjo text-[16.5px] leading-relaxed font-extrabold text-balance break-keep">
+      <p className="mt-2.5 font-myeongjo text-[16.5px] leading-relaxed font-extrabold break-keep">
         {bokjuHello()}
         <br />
-        빈손으로 보내긴 아쉬워, 복주머니 하나 챙겨 왔사옵니다.
+        빈손으로 보내긴 아쉬워,
+        <br />
+        복주머니 하나 챙겨 왔사옵니다.
       </p>
       <Link
         href="/deokdam"
