@@ -4,6 +4,7 @@ import DeokdamMaker from "@/components/DeokdamMaker";
 import { deokdamOpen, wishNo } from "@/lib/deokdam";
 import { readMe } from "@/lib/me";
 import { openSender } from "@/lib/shareToken";
+import { getLine } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
@@ -21,8 +22,8 @@ export async function generateMetadata({ searchParams }: PageProps<"/deokdam">):
 // the 복주머니 that friend sent, shut.
 export default async function DeokdamPage({ searchParams }: PageProps<"/deokdam">) {
   if (!deokdamOpen()) redirect("/");
-  const { f, w } = await searchParams;
+  const { f, w, m } = await searchParams;
   const from = openSender(f);
-  const me = await readMe();
-  return <DeokdamMaker saved={me?.person.name ?? null} sender={from} wish={wishNo(w)} />;
+  const [me, line] = await Promise.all([readMe(), from && m ? getLine(m, from).catch(() => null) : null]);
+  return <DeokdamMaker saved={me?.person.name ?? null} sender={from} wish={wishNo(w)} line={line} />;
 }

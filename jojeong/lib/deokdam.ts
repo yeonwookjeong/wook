@@ -29,6 +29,16 @@ export const SEND_WISHES: { label: string; text: string }[] = [
 ];
 export const wishNo = (v: unknown) => (typeof v === "string" && /^\d$/.test(v) && Number(v) < SEND_WISHES.length ? Number(v) : 0);
 
+// The sender's own words under the greeting, one line and optional. Kept in the store, never in the address (an address
+// ends up in visit logs). No links, no numbers to call: the page is ours and the words are a stranger's.
+export const LINE_MAX = 30;
+export const tidyLine = (v: unknown) => (typeof v === "string" ? v.replace(/[\p{C}\u2028\u2029]/gu, " ").replace(/\s+/g, " ").trim() : "");
+export function lineError(line: string): string | null {
+  if ([...line].length > LINE_MAX) return `${LINE_MAX}자까지 적을 수 있사옵니다.`;
+  if (/:\/\/|www\.|[a-z0-9-]\.[a-z]{2,}|@|(\d[\s.\-]*){8,}/i.test(line)) return "링크나 연락처는 담을 수 없사옵니다.";
+  return null;
+}
+
 export const TTI = ["쥐", "소", "호랑이", "토끼", "용", "뱀", "말", "양", "원숭이", "닭", "개", "돼지"] as const;
 
 export const TTI_WORDS: string[] = [

@@ -83,7 +83,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
   const open = inquiries.filter((q) => !q.done);
   const when = (t: number) => new Date(t + 9 * 3600000).toISOString().slice(5, 16).replace("T", " ");
   const stats = await readStats([
-    ...["uv", "pv", "reading", "me_try", "me_err", "me_same", "king", "join", "appoint", "share_court", "share_result", "save_image", "own_court", "to_saju", "ask_pop", "to_ask", "to_channel", "sinsal_pop", "sinsal_open", "sinsal_view", "sinsal_friend_open", "sinsal_friend_view", "askflow_join", "askflow_sent", "askflow_buy", "star_search", "dd_pop", "dd_open", "dd_bar", "dd_card", "dd_ilju", "dd_share", "dd_land", "dd_friend_card", "dd_yeonun"],
+    ...["uv", "pv", "reading", "me_try", "me_err", "me_same", "king", "join", "appoint", "share_court", "share_result", "save_image", "own_court", "to_saju", "ask_pop", "to_ask", "to_channel", "sinsal_pop", "sinsal_open", "sinsal_view", "sinsal_friend_open", "sinsal_friend_view", "askflow_join", "askflow_sent", "askflow_buy", "star_search", "dd_pop", "dd_open", "dd_bar", "dd_card", "dd_ilju", "dd_share", "dd_line", "dd_land", "dd_friend_card", "dd_yeonun"],
     ...CH_FROM.map((f) => `ch:${f}`),
     ...ASK_FROM.map((f) => `ask:${f}`),
     ...STEP_FROM.flatMap((f) => [`to:${f}`, `tp:${f}`]),
@@ -520,6 +520,7 @@ const ROWS: { key: string; label: string; group?: string }[] = [
   { key: "dd_card", label: "카드 만든 수 (전체)" },
   { key: "dd_ilju", label: "　└ 그중 생일까지 넣어 일주 덕담을 받음" },
   { key: "dd_share", label: "카톡으로 보내기 누름" },
+  { key: "dd_line", label: "　└ 내 말 한 줄을 적어 보냄" },
   { key: "dd_land", label: "친구 링크로 들어옴" },
   { key: "dd_friend_card", label: "　└ 들어와서 자기 카드까지 만듦" },
   { key: "dd_yeonun", label: "내 2027년 판정 보기 누름" },
