@@ -6,6 +6,8 @@ import { SITE_NAME, SITE_SUMMARY, SITE_TAGLINE, SNS_URLS, siteUrl } from "@/lib/
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import VisitBeacon from "@/components/VisitBeacon";
 import SinsalNote from "@/components/SinsalNote";
+import { BokjuBar } from "@/components/Bokju";
+import { bokjuOn } from "@/lib/deokdam";
 import ClarityTag from "@/components/ClarityTag";
 import ChannelNudge from "@/components/ChannelNudge";
 import ChromeGate from "@/components/ChromeGate";
@@ -77,6 +79,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full">
         <main className="mx-auto flex min-h-dvh w-full max-w-[440px] flex-col px-4 pb-8">
           <ChromeGate>
+            {bokjuOn() && <BokjuBar />}
             <SiteHeader />
           </ChromeGate>
           {children}

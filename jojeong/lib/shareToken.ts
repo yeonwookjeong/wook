@@ -61,3 +61,18 @@ export function openCard<K extends ShareKind>(kind: K, token: string): SummaryOf
     return null;
   }
 }
+
+// 새해 덕담 (app/deokdam): a friend's link carries only the sender's name, signed, so the page can say who sent it and
+// nobody can put other words in that place. No chart and no 띠 goes with it.
+export function sealSender(name: string): string {
+  const body = Buffer.from(name).toString("base64url");
+  return `${body}.${sign("deokdam", body)}`;
+}
+export function openSender(token: unknown): string | null {
+  if (typeof token !== "string" || token.length > 200) return null;
+  const [body, sig, ...rest] = token.split(".");
+  if (!body || !sig || rest.length) return null;
+  const want = sign("deokdam", body);
+  if (sig.length !== want.length || !timingSafeEqual(Buffer.from(sig), Buffer.from(want))) return null;
+  return Buffer.from(body, "base64url").toString();
+}

@@ -1,0 +1,185 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useActionState, useEffect, useRef, useState } from "react";
+import { deokdamAction, type DeokdamState } from "@/app/deokdam/actions";
+import { DEOKDAM_ART, deokdamText, TTI, type DeokdamCard } from "@/lib/deokdam";
+import { keepValues } from "@/lib/keepForm";
+import PersonFields from "./PersonFields";
+import { trackEvent } from "./VisitBeacon";
+
+const MINE = "dd-mine";
+const seal = "rounded-2xl bg-seal py-4 text-center font-myeongjo text-lg font-extrabold text-hanji shadow-[0_6px_0_#7d1a14] transition active:translate-y-1 active:shadow-[0_2px_0_#7d1a14] disabled:opacity-60";
+
+// The card, 3:4: the words stand in the empty middle of the picture.
+function Card({ card }: { card: DeokdamCard }) {
+  const t = deokdamText(card);
+  return (
+    <article className="@container relative mx-auto aspect-3/4 w-full max-w-[380px] animate-rise overflow-hidden rounded-3xl bg-[#fbf5e6] text-ink shadow-[0_10px_30px_rgb(33_27_23/0.22)]">
+      {DEOKDAM_ART.card ? (
+        <Image src={DEOKDAM_ART.card} alt="" fill priority sizes="380px" className="object-cover" />
+      ) : (
+        <span aria-hidden className="absolute inset-3 rounded-2xl border-2 border-seal/50 shadow-[inset_0_0_0_4px_#fbf5e6,inset_0_0_0_5px_rgb(179_38_30/0.3)]" />
+      )}
+      <div className="absolute inset-x-[15%] top-[15%] bottom-[7%] flex flex-col items-center text-center break-keep">
+        <div className="my-auto">
+          <h2 className="font-myeongjo text-[6cqw] leading-snug font-extrabold">
+            {card.name}님,
+            <br />
+            <span className="text-seal">{t.to}</span>
+          </h2>
+          {t.lines.map((l) => (
+            <p key={l} className="mt-[3.5cqw] font-myeongjo text-[4.5cqw] leading-[1.75] font-bold">
+              {l}
+            </p>
+          ))}
+        </div>
+        <p className="mt-[2cqw] text-[3.1cqw] text-ink-soft">내 사주 전체 판정은 따로 있사옵니다</p>
+        <p className="mt-0.5 font-myeongjo text-[3.9cqw] font-extrabold text-seal">훈도사주</p>
+      </div>
+    </article>
+  );
+}
+
+// Make a card from a name and a 띠, then, with a birth date, trade it for the 일주 one; then send it on or go to the
+// 신년운세. `saved`: the name on the chart this browser keeps; `sender`: the name of the friend whose link this is.
+export default function DeokdamMaker({ saved, sender }: { saved: string | null; sender: string | null }) {
+  const [state, act, pending] = useActionState<DeokdamState, FormData>(deokdamAction, { card: null, share: null, error: null });
+  const [toast, setToast] = useState<string | null>(null);
+  // The saved chart as it was when the page opened: making a 일주 card saves one, and the button must not appear then.
+  const [savedAtStart] = useState(saved);
+  const top = useRef<HTMLDivElement>(null);
+  const made = useRef({ any: false, ilju: false });
+  const { card, share } = state;
+
+  // A friend's link opened by someone other than the one who sent it.
+  useEffect(() => {
+    if (!sender) return;
+    try {
+      if (localStorage.getItem(MINE) === sender || sessionStorage.getItem("dd-land")) return;
+      sessionStorage.setItem("dd-land", "1");
+    } catch {}
+    trackEvent("dd_land");
+  }, [sender]);
+
+  // Counted once a page: a card made, and a card made from a birth date.
+  useEffect(() => {
+    if (!card) return;
+    if (!made.current.any) {
+      made.current.any = true;
+      trackEvent("dd_card");
+      if (sender) trackEvent("dd_friend_card");
+    }
+    if (card.kind === "ilju" && !made.current.ilju) {
+      made.current.ilju = true;
+      trackEvent("dd_ilju");
+    }
+    top.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+  }, [card, sender]);
+
+  async function send() {
+    if (!card || !share) return;
+    trackEvent("dd_share");
+    // Opening one's own link later is not a friend's visit.
+    try {
+      localStorage.setItem(MINE, card.name);
+    } catch {}
+    const url = new URL(share, location.origin).toString();
+    const text = `${card.name}님이 새해 복주머니를 보냈사옵니다. 그대 몫의 덕담도 들어 있사옵니다.`;
+    if (navigator.share) {
+      try {
+        await navigator.share({ text, url });
+        return;
+      } catch (e) {
+        if ((e as Error).name === "AbortError") return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(`${text}\n${url}`);
+      setToast("링크를 복사했사옵니다. 카톡에 붙여 넣으시옵소서");
+      setTimeout(() => setToast(null), 2600);
+    } catch {
+      window.prompt("이 링크를 복사해 주시옵소서", url);
+    }
+  }
+
+  const error = state.error && (
+    <p role="alert" className="rounded-xl bg-seal/10 px-4 py-3 text-sm text-seal">
+      {state.error}
+    </p>
+  );
+  const birthForm = (
+    <form data-clarity-mask="true" action={act} onSubmit={keepValues(act)} className="flex flex-col gap-4">
+      <input type="hidden" name="how" value="birth" />
+      <PersonFields nameLabel="이름" unknownHour="모름" defaultName={card?.name} foldExtras />
+      {card?.kind === "tti" && error}
+      <button type="submit" disabled={pending} className={seal}>
+        {pending ? "덕담을 쓰는 중…" : "내 일주 덕담 받기"}
+      </button>
+      <p className="text-center text-xs leading-relaxed text-ink-soft">생년월일은 사주 계산에만 쓰고 저장하지 않사옵니다</p>
+    </form>
+  );
+  const savedForm = savedAtStart && (
+    <form action={act}>
+      <input type="hidden" name="how" value="saved" />
+      <button type="submit" disabled={pending} className={`w-full ${seal}`}>
+        {savedAtStart}님 일주 덕담 바로 받기
+      </button>
+    </form>
+  );
+
+  if (!card)
+    return (
+      <section className="doc-paper mt-5 flex flex-col gap-4 px-5 py-5">
+        {savedForm && (
+          <>
+            {savedForm}
+            <p className="text-center text-[12.5px] text-ink-soft">다른 이름으로 만들려면 아래에 적어 주시옵소서</p>
+          </>
+        )}
+        <form action={act} onSubmit={keepValues(act)} className="flex flex-col gap-4">
+          <input type="hidden" name="how" value="tti" />
+          <label className="flex flex-col gap-1.5">
+            <span className="text-sm font-semibold text-ink-soft">이름</span>
+            <input name="name" required maxLength={10} autoComplete="nickname" placeholder="이름 또는 별명 (10자 이내)" className="rounded-xl border border-ink/15 bg-white/70 px-4 py-3 text-base outline-none focus:border-seal" />
+          </label>
+          <fieldset>
+            <legend className="mb-1.5 text-sm font-semibold text-ink-soft">띠</legend>
+            <div className="grid grid-cols-4 gap-2">
+              {TTI.map((t, i) => (
+                <label key={t} className="cursor-pointer">
+                  <input type="radio" name="tti" value={i} required className="peer sr-only" />
+                  <span className="block rounded-xl border border-ink/15 bg-white/50 py-2.5 text-center text-sm peer-checked:border-ink peer-checked:bg-ink peer-checked:text-hanji peer-focus-visible:ring-2 peer-focus-visible:ring-seal">{t}띠</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          {error}
+          <button type="submit" disabled={pending} className={seal}>
+            {pending ? "덕담을 쓰는 중…" : "내 덕담 꺼내기"}
+          </button>
+        </form>
+      </section>
+    );
+
+  return (
+    <div ref={top} className="mt-5 flex scroll-mt-4 flex-col gap-3.5">
+      <Card key={`${card.kind}${card.name}`} card={card} />
+      <button type="button" onClick={send} className="mt-2 rounded-2xl bg-[#fee500] py-4 font-myeongjo text-lg font-extrabold text-[#191600] shadow-[0_6px_0_#c9b400] transition active:translate-y-1 active:shadow-[0_2px_0_#c9b400]">
+        카톡으로 덕담 보내기
+      </button>
+      <Link href="/reports/yeonun?y=2027&utm_source=deokdam&utm_medium=card" onClick={() => trackEvent("dd_yeonun")} className="mt-1 rounded-2xl border-2 border-ink py-3.5 text-center font-myeongjo text-base font-extrabold">
+        내 2027년 판정 보기
+      </Link>
+      {card.kind === "tti" && (
+        <section className="doc-paper mt-3 px-5 py-5">
+          <h2 className="text-center font-myeongjo text-[18px] leading-snug font-extrabold break-keep">생일을 넣으면 그대의 일주에 맞춘 덕담으로 바꿔 드리옵니다</h2>
+          <p className="mt-1.5 mb-4 text-center text-[13px] break-keep text-ink-soft">일주는 태어난 날의 두 글자로, 예순 가지가 있사옵니다</p>
+          {birthForm}
+        </section>
+      )}
+      {toast && <div role="status" className="fixed inset-x-0 bottom-8 z-50 mx-auto w-fit rounded-full bg-ink px-5 py-2.5 text-sm text-hanji shadow-lg">{toast}</div>}
+    </div>
+  );
+}
