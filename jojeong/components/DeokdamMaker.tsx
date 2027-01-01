@@ -47,6 +47,22 @@ const Card = ({ card }: { card: DeokdamCard }) => {
 // What a friend's link opens on: the greeting its sender picked.
 const Sent = ({ from, wish }: { from: string; wish: number }) => <Paper head={`${from}님이 보낸`} to="새해 덕담이옵니다" lines={[SEND_WISHES[wish].text]} end="새해 복 많이 받으시옵소서" sign={`${from} 드림`} short />;
 
+// What a friend's link opens on: the 복주머니, shut, and nothing to read but who sent it.
+const Pouch = ({ from, onOpen }: { from: string; onOpen: () => void }) => (
+  <section className="@container relative mx-auto mt-5 aspect-3/4 w-full max-w-[380px] animate-rise overflow-hidden rounded-3xl bg-[#f6efe0] text-center text-ink shadow-[0_10px_30px_rgb(33_27_23/0.22)]">
+    <Image src={DEOKDAM_ART.popup} alt="붉은 복주머니와 곁에 앉은 붉은 양" fill priority sizes="380px" className="object-cover object-top" />
+    <h1 className={`absolute inset-x-[4%] top-[53%] font-myeongjo leading-snug font-extrabold break-keep ${from.length > 7 ? "text-[6.1cqw]" : "text-[7.4cqw]"}`}>
+      {from}님이 보낸
+      <br />
+      <span className="text-seal">복주머니이옵니다</span>
+    </h1>
+    {/* The whole picture opens it, not the button alone. */}
+    <button type="button" onClick={onOpen} className="absolute inset-0 flex items-end justify-center px-[8%] pb-[9%]">
+      <span className={`block w-full ${seal}`}>복주머니 열어보기</span>
+    </button>
+  </section>
+);
+
 // Make a card from a name and a 띠, then, with a birth date, trade it for the 일주 one; then send it on or go to the
 // 신년운세. `saved`: the name on the chart this browser keeps; `sender`: the name of the friend whose link this is, `wish`: the greeting they picked.
 export default function DeokdamMaker({ saved, sender, wish }: { saved: string | null; sender: string | null; wish: number }) {
@@ -55,8 +71,8 @@ export default function DeokdamMaker({ saved, sender, wish }: { saved: string | 
   // The saved chart as it was when the page opened: making a 일주 card saves one, and the button must not appear then.
   const [savedAtStart] = useState(saved);
   const [pick, setPick] = useState(0);
-  // A friend reads the greeting first and then asks for their own.
-  const [opened, setOpened] = useState(!sender);
+  // A friend opens the 복주머니, reads the greeting, and then asks for their own.
+  const [step, setStep] = useState<"shut" | "read" | "make">(sender ? "shut" : "make");
   const top = useRef<HTMLDivElement>(null);
   const made = useRef({ any: false, ilju: false });
   const { card, share } = state;
@@ -96,7 +112,7 @@ export default function DeokdamMaker({ saved, sender, wish }: { saved: string | 
     const to = new URL(share, location.origin);
     to.searchParams.set("w", String(pick));
     const url = to.toString();
-    const text = `${card.name}님이 새해 복주머니를 보냈사옵니다. 열어 보시면 덕담 한 장이 들어 있사옵니다.`;
+    const text = `${card.name}님이 보낸 복주머니이옵니다. 눌러서 열어 보시옵소서.`;
     if (navigator.share) {
       try {
         await navigator.share({ text, url });
@@ -139,20 +155,26 @@ export default function DeokdamMaker({ saved, sender, wish }: { saved: string | 
     </form>
   );
 
-  if (!card && !opened && sender)
+  if (!card && sender && step === "shut") return <Pouch from={sender} onOpen={() => setStep("read")} />;
+  if (!card && sender && step === "read")
     return (
       <div className="mt-5 flex flex-col gap-5">
         <Sent from={sender} wish={wish} />
-        <button type="button" onClick={() => setOpened(true)} className={seal}>
-          내 덕담도 꺼내기
+        <button type="button" onClick={() => setStep("make")} className={seal}>
+          내 복주머니도 열어보기
         </button>
       </div>
     );
 
   if (!card)
     return (
-      <section className={`doc-paper mt-5 flex flex-col gap-4 px-5 py-5 ${sender ? "animate-rise" : ""}`}>
-        {sender && <h2 className="text-center font-myeongjo text-[18px] leading-snug font-extrabold break-keep">이름과 띠만 고르면 그대의 덕담이 나오옵니다</h2>}
+      <>
+      <header className="pt-6 text-center">
+        <p className="font-myeongjo text-[12px] font-extrabold tracking-[0.4em] text-seal">新 年 德 談</p>
+        <h1 className="mt-1 font-myeongjo text-[26px] leading-snug font-extrabold break-keep">{sender ? "그대의 복주머니" : "새해 덕담 카드"}</h1>
+        <p className="mt-2 text-[14px] leading-relaxed break-keep text-ink-soft">이름과 띠만 고르시면 새해 덕담이 나오옵니다</p>
+      </header>
+      <section className="doc-paper mt-5 flex flex-col gap-4 px-5 py-5">
         {savedForm && (
           <>
             {savedForm}
@@ -182,15 +204,15 @@ export default function DeokdamMaker({ saved, sender, wish }: { saved: string | 
           </button>
         </form>
       </section>
+      </>
     );
 
   return (
     <div ref={top} className="mt-5 flex scroll-mt-4 flex-col gap-3.5">
       <Card key={`${card.kind}${card.name}`} card={card} />
-      <fieldset className="doc-paper mt-2 px-4 pt-4 pb-4">
-        <legend className="sr-only">친구에게 보낼 덕담</legend>
-        <p aria-hidden className="text-center font-myeongjo text-[17px] font-extrabold">친구에게 보낼 덕담을 고르시옵소서</p>
-        <div className="mt-3 grid grid-cols-3 gap-2">
+      <section className="doc-paper mt-2 px-4 pt-4 pb-5">
+        <h2 id="wish" className="text-center font-myeongjo text-[18px] font-extrabold">친구에게 복주머니 보내기</h2>
+        <div role="radiogroup" aria-labelledby="wish" className="mt-3 grid grid-cols-3 gap-2">
           {SEND_WISHES.map((w, i) => (
             <label key={w.label} className="cursor-pointer">
               <input type="radio" name="wish" checked={pick === i} onChange={() => setPick(i)} className="peer sr-only" />
@@ -198,13 +220,10 @@ export default function DeokdamMaker({ saved, sender, wish }: { saved: string | 
             </label>
           ))}
         </div>
-        <p aria-live="polite" className="mt-3 flex min-h-[4.9em] flex-col justify-center text-center text-[14px] leading-relaxed break-keep text-ink-soft">
-          {SEND_WISHES[pick].text}
-        </p>
-      </fieldset>
-      <button type="button" onClick={send} className="rounded-2xl bg-[#fee500] py-4 font-myeongjo text-lg font-extrabold text-[#191600] shadow-[0_6px_0_#c9b400] transition active:translate-y-1 active:shadow-[0_2px_0_#c9b400]">
-        카톡으로 덕담 보내기
-      </button>
+        <button type="button" onClick={send} className="mt-4 w-full rounded-2xl bg-[#fee500] py-4 font-myeongjo text-lg font-extrabold text-[#191600] shadow-[0_6px_0_#c9b400] transition active:translate-y-1 active:shadow-[0_2px_0_#c9b400]">
+          {SEND_WISHES[pick].label} 복주머니 보내기
+        </button>
+      </section>
       <Link href="/reports/yeonun?y=2027&utm_source=deokdam&utm_medium=card" onClick={() => trackEvent("dd_yeonun")} className="mt-1 rounded-2xl border-2 border-ink py-3.5 text-center font-myeongjo text-base font-extrabold">
         내 2027년 판정 보기
       </Link>
