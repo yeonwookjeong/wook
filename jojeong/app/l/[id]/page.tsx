@@ -10,7 +10,7 @@ export const metadata: Metadata = { robots: { index: false } };
 export default async function ShortShare({ params, searchParams }: PageProps<"/l/[id]">) {
   const path = await getShare((await params).id).catch(() => null);
   if (!path) notFound();
-  // 새해 덕담: which greeting the sender picked (lib/deokdam.ts SEND_WISHES) is chosen after the address is made.
-  const { w } = await searchParams;
-  redirect(path.startsWith("/deokdam?") && w ? `${path}&w=${wishNo(w)}` : path);
+  // 새해 덕담: the greeting the sender picked (lib/deokdam.ts SEND_WISHES) and the line they wrote are chosen after the address is made.
+  const { w, m } = await searchParams;
+  redirect(path.startsWith("/deokdam?") && w ? `${path}&w=${wishNo(w)}${typeof m === "string" && /^[\w-]{8}$/.test(m) ? `&m=${m}` : ""}` : path);
 }

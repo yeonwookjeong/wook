@@ -3,8 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useActionState, useEffect, useRef, useState } from "react";
-import { deokdamAction, type DeokdamState } from "@/app/deokdam/actions";
-import { DEOKDAM_ART, DEOKDAM_WISH, deokdamText, SEND_WISHES, TTI, type DeokdamCard } from "@/lib/deokdam";
+import { deokdamAction, keepLineAction, type DeokdamState } from "@/app/deokdam/actions";
+import { DEOKDAM_ART, DEOKDAM_WISH, deokdamText, LINE_MAX, lineError, SEND_WISHES, tidyLine, TTI, type DeokdamCard } from "@/lib/deokdam";
 import { keepValues } from "@/lib/keepForm";
 import PersonFields from "./PersonFields";
 import { trackEvent } from "./VisitBeacon";
@@ -15,7 +15,7 @@ const seal = "rounded-2xl bg-seal py-4 text-center font-myeongjo text-lg font-ex
 // The card, 3:4: the words stand in the empty middle of the picture.
 function Paper({ head, to, lines, end, sign, short }: { head: string; to: string; lines: string[]; end: string; sign: string; short: boolean }) {
   return (
-    <article className="@container relative mx-auto aspect-3/4 w-full max-w-[380px] animate-rise overflow-hidden rounded-3xl bg-[#fbf5e6] text-ink shadow-[0_10px_30px_rgb(33_27_23/0.22)]">
+    <article data-clarity-mask="true" className="@container relative mx-auto aspect-3/4 w-full max-w-[380px] animate-rise overflow-hidden rounded-3xl bg-[#fbf5e6] text-ink shadow-[0_10px_30px_rgb(33_27_23/0.22)]">
       <Image src={DEOKDAM_ART.card} alt="" fill priority sizes="380px" className="object-cover" />
       {/* One block from just under the plum branch, clear of the hills; it ends on the year's wish, not on a sale. */}
       <div className="absolute inset-x-[7.5%] top-[22%] bottom-[27%] flex flex-col items-center text-center break-keep">
@@ -34,7 +34,7 @@ function Paper({ head, to, lines, end, sign, short }: { head: string; to: string
             ))}
           </p>
         ))}
-        <p className={`font-myeongjo leading-[1.6] ${short ? "mt-[5cqw] text-[4.8cqw]" : "mt-[3.4cqw] text-[4.2cqw]"} font-extrabold text-seal`}>{end}</p>
+        <p className={`font-myeongjo leading-[1.6] ${short ? "mt-[5cqw] text-[4.8cqw]" : "mt-[3.4cqw] text-[4.2cqw]"} font-extrabold text-balance wrap-anywhere text-seal`}>{end}</p>
         <p className="mt-[1.6cqw] text-[3cqw] text-ink-soft">{sign}</p>
       </div>
     </article>
@@ -44,8 +44,8 @@ const Card = ({ card }: { card: DeokdamCard }) => {
   const t = deokdamText(card);
   return <Paper head={`${card.name}님,`} to={t.to} lines={t.lines} end={DEOKDAM_WISH} sign="훈도사주 정 훈도 올림" short={card.kind === "tti"} />;
 };
-// What a friend's link opens on: the greeting its sender picked.
-const Sent = ({ from, wish }: { from: string; wish: number }) => <Paper head={`${from}님이 보낸`} to="새해 덕담이옵니다" lines={[SEND_WISHES[wish].text]} end="새해 복 많이 받으시옵소서" sign={`${from} 드림`} short />;
+// What a friend's link opens on: the greeting its sender picked, ending on their own line if they wrote one.
+const Sent = ({ from, wish, line }: { from: string; wish: number; line: string | null }) => <Paper head={`${from}님이 보낸`} to="새해 덕담이옵니다" lines={[SEND_WISHES[wish].text]} end={line ? `“${line}”` : "새해 복 많이 받으시옵소서"} sign={`${from} 드림`} short />;
 
 // What a friend's link opens on: the 복주머니, shut, and nothing to read but who sent it.
 const Pouch = ({ from, onOpen }: { from: string; onOpen: () => void }) => (
@@ -64,13 +64,23 @@ const Pouch = ({ from, onOpen }: { from: string; onOpen: () => void }) => (
 );
 
 // Make a card from a name and a 띠, then, with a birth date, trade it for the 일주 one; then send it on or go to the
-// 신년운세. `saved`: the name on the chart this browser keeps; `sender`: the name of the friend whose link this is, `wish`: the greeting they picked.
-export default function DeokdamMaker({ saved, sender, wish }: { saved: string | null; sender: string | null; wish: number }) {
+// 신년운세. `saved`: the name on the chart this browser keeps; `sender`: the name of the friend whose link this is, `wish`, `line`: the greeting they picked
+// and what they wrote.
+export default function DeokdamMaker({ saved, sender, wish, line }: { saved: string | null; sender: string | null; wish: number; line: string | null }) {
   const [state, act, pending] = useActionState<DeokdamState, FormData>(deokdamAction, { card: null, share: null, error: null });
   const [toast, setToast] = useState<string | null>(null);
   // The saved chart as it was when the page opened: making a 일주 card saves one, and the button must not appear then.
   const [savedAtStart] = useState(saved);
   const [pick, setPick] = useState(0);
+  const [own, setOwn] = useState("");
+  // The line is kept as soon as the writer leaves the field: a phone opens its share sheet only right after a tap.
+  const kept = useRef<{ text: string; code: Promise<string | null> } | null>(null);
+  const keep = (name: string) => {
+    const text = tidyLine(own);
+    if (!text || lineError(text)) return null;
+    if (kept.current?.text !== name + text) kept.current = { text: name + text, code: keepLineAction(name, text).catch(() => null) };
+    return kept.current.code;
+  };
   // A friend opens the 복주머니, reads the greeting, and then asks for their own.
   const [step, setStep] = useState<"shut" | "read" | "make">(sender ? "shut" : "make");
   const top = useRef<HTMLDivElement>(null);
@@ -103,14 +113,23 @@ export default function DeokdamMaker({ saved, sender, wish }: { saved: string | 
   }, [card, sender]);
 
   async function send() {
-    if (!card || !share) return;
+    if (!card || !share || lineError(tidyLine(own))) return;
+    const code = await keep(card.name);
+    if (tidyLine(own) && !code) {
+      kept.current = null;
+      setToast("적으신 한 줄을 담지 못했사옵니다. 다시 눌러 주시옵소서");
+      setTimeout(() => setToast(null), 2600);
+      return;
+    }
     trackEvent("dd_share");
+    if (code) trackEvent("dd_line");
     // Opening one's own link later is not a friend's visit.
     try {
       localStorage.setItem(MINE, card.name);
     } catch {}
     const to = new URL(share, location.origin);
     to.searchParams.set("w", String(pick));
+    if (code) to.searchParams.set("m", code);
     const url = to.toString();
     const text = `${card.name}님이 보낸 복주머니이옵니다. 눌러서 열어 보시옵소서.`;
     if (navigator.share) {
@@ -159,7 +178,7 @@ export default function DeokdamMaker({ saved, sender, wish }: { saved: string | 
   if (!card && sender && step === "read")
     return (
       <div className="mt-5 flex flex-col gap-5">
-        <Sent from={sender} wish={wish} />
+        <Sent from={sender} wish={wish} line={line} />
         <button type="button" onClick={() => setStep("make")} className={seal}>
           내 복주머니도 열어보기
         </button>
@@ -220,6 +239,24 @@ export default function DeokdamMaker({ saved, sender, wish }: { saved: string | 
             </label>
           ))}
         </div>
+        <input
+          value={own}
+          onChange={(e) => setOwn(e.target.value)}
+          onBlur={() => void keep(card.name)}
+          maxLength={LINE_MAX}
+          data-clarity-mask="true"
+          autoComplete="off"
+          enterKeyHint="done"
+          aria-label="친구에게 내 말 한 줄, 안 적어도 됨"
+          aria-invalid={!!lineError(tidyLine(own))}
+          placeholder="내 말 한 줄 (안 적어도 돼요)"
+          className="mt-3 w-full rounded-xl border border-ink/15 bg-white/70 px-4 py-3 text-center text-base outline-none focus:border-seal"
+        />
+        {lineError(tidyLine(own)) && (
+          <p role="alert" className="mt-1.5 text-center text-[13px] text-seal">
+            {lineError(tidyLine(own))}
+          </p>
+        )}
         <button type="button" onClick={send} className="mt-4 w-full rounded-2xl bg-[#fee500] py-4 font-myeongjo text-lg font-extrabold text-[#191600] shadow-[0_6px_0_#c9b400] transition active:translate-y-1 active:shadow-[0_2px_0_#c9b400]">
           {SEND_WISHES[pick].label} 복주머니 보내기
         </button>

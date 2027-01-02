@@ -1,13 +1,13 @@
 "use server";
 
-import { deokdamOpen, type DeokdamCard } from "@/lib/deokdam";
+import { deokdamOpen, lineError, tidyLine, type DeokdamCard } from "@/lib/deokdam";
 import { readMe, rememberMe } from "@/lib/me";
 import type { Person } from "@/lib/pairToken";
 import { personOf } from "@/lib/personForm";
 import { BirthInputError } from "@/lib/saju";
 import { sealSender } from "@/lib/shareToken";
 import { track } from "@/lib/stats";
-import { noteReading, putShare } from "@/lib/store";
+import { noteReading, putLine, putShare } from "@/lib/store";
 
 export type DeokdamState = { card: DeokdamCard | null; share: string | null; error: string | null };
 
@@ -49,4 +49,12 @@ export async function deokdamAction(prev: DeokdamState, formData: FormData): Pro
     .then((code) => `/l/${code}`)
     .catch(() => path);
   return { card, share, error: null };
+}
+
+// The sender's own line, kept before the link goes out. Null when it may not be sent or the store is down.
+export async function keepLineAction(name: unknown, line: unknown): Promise<string | null> {
+  const by = typeof name === "string" ? name.trim().slice(0, 10) : "";
+  const text = tidyLine(line);
+  if (!deokdamOpen() || !by || !text || lineError(text)) return null;
+  return putLine(by, text).catch(() => null);
 }

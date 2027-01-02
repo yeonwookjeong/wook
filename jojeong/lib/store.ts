@@ -123,6 +123,20 @@ export async function putShare(path: string): Promise<string> {
   await backend().set(`share:${code}`, path, SHARE_DAYS * 86400);
   return code;
 }
+// The one line a sender wrote to a friend (lib/deokdam.ts), kept with their name for two months.
+const LINE_DAYS = 60;
+export async function putLine(name: string, line: string): Promise<string> {
+  const code = randomBytes(6).toString("base64url");
+  await backend().set(`ddline:${code}`, JSON.stringify([name, line]), LINE_DAYS * 86400);
+  return code;
+}
+export async function getLine(code: unknown, name: string): Promise<string | null> {
+  if (typeof code !== "string" || !/^[\w-]{8}$/.test(code)) return null;
+  const raw = await backend().get(`ddline:${code}`);
+  if (!raw) return null;
+  const [by, line] = JSON.parse(raw) as [string, string];
+  return by === name ? line : null;
+}
 export async function getShare(code: string): Promise<string | null> {
   if (!/^[\w-]{8}$/.test(code)) return null;
   return backend().get(`share:${code}`);
